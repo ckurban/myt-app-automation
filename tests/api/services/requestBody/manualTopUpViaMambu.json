@@ -1,0 +1,19 @@
+{
+  "externalId": "82c92239-0b8e-48fe-b2f4-e205dd134804",
+  "amount": 100,
+  "currencyCode": "AUD",
+  "notes": "Hay Automation",
+  "_customTransactionDetails": {
+    "txDescription": "HayUI Automation",
+    "txCategory": "a category",
+    "txTransactionTime": "2019-12-17T10:01+11:00",
+    "txType": "INTERBANK_TRANSFER_IN",
+    "txHayId": "82c92239-0b8e-48fe-b2f4-e205dd13480d"
+  },
+  "_customTransactionCounterpart": {
+    "cpName": "Hay Bank",
+    "cpType": "BASIC_ACCOUNT_NUMBER",
+    "cpAccountNumber": "1245678",
+    "cpBranchCode": "321654"
+  }
+}

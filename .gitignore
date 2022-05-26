@@ -1,0 +1,34 @@
+# OSX
+#
+.DS_Store
+
+# IntelliJ
+#
+.idea
+*.iml
+.tmp
+.env
+.env*
+.env.staging
+.env.development
+.github
+
+# node.js
+#
+node_modules/
+npm-debug.log
+
+# custom
+apps/
+chromeDriver
+package-lock.json
+app
+test.json
+*testData.json*
+test-report/
+test-report/screenShots/actual
+test-report/junitReport
+test-report/appium-logs
+/local.log
+/wdio-appium.log
+/.env.test
