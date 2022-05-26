@@ -1,8 +1,8 @@
-# Vanilla Appium  Framework
+# MyT App AutomationFramework
 
 > **NOTE:**
 
-The Vanilla Appium  Framework project to run Appium tests together with WebdriverIO for:
+The MyT App AutomationFramework project to run Appium tests together with WebdriverIO for:
 
 - iOS/Android Native Apps
 - iOS/Android Hybrid Apps
