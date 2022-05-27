@@ -1,4 +1,4 @@
-# MyT App AutomationFramework
+# MyT App Automation
 
 > **NOTE:**
 
