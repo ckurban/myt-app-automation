@@ -1,9 +1,3 @@
-import {
-    DEFAULT_PAUSE_TIME_5000_MILLISECOND,
-    DEFAULT_PAUSE_TIME_2000_MILLISECOND,
-    DEFAULT_TIMEOUT_MILLISECOND
-} from "../constants";
-
 export const CONTEXT_REF = {
     NATIVE: 'native',
     WEBVIEW: 'webview',
@@ -29,13 +23,13 @@ class WebView {
         driver.waitUntil(
             () => {
                 const currentContexts = this.getCurrentContexts();
-                driver.pause(DEFAULT_PAUSE_TIME_5000_MILLISECOND);
+                driver.pause(process.env.DEFAULT_PAUSE_TIME_5000_MILLISECOND);
                 webContext = currentContexts.length > 1 && currentContexts.find(context => context.toLowerCase().includes(CONTEXT_REF.WEBVIEW));
                 return webContext;
             },
-            DEFAULT_TIMEOUT_MILLISECOND,
+            process.env.DEFAULT_TIMEOUT_MILLISECOND,
             'Webview context not loaded',
-            DEFAULT_PAUSE_TIME_2000_MILLISECOND
+            process.env.DEFAULT_PAUSE_TIME_2000_MILLISECOND
         );
     }
 
@@ -71,9 +65,9 @@ class WebView {
     waitForDocumentFullyLoaded() {
         driver.waitUntil(
             () => driver.execute(() => document.readyState) === DOCUMENT_READY_STATE.COMPLETE,
-            DEFAULT_TIMEOUT_MILLISECOND,
+            process.env.DEFAULT_TIMEOUT_MILLISECOND,
             'Website not loaded',
-            DEFAULT_PAUSE_TIME_2000_MILLISECOND
+            process.env.DEFAULT_PAUSE_TIME_2000_MILLISECOND
         );
     }
 
@@ -82,9 +76,9 @@ class WebView {
      */
     waitForWebsiteLoaded(url) {
         this.waitForWebViewContextLoaded();
-        driver.pause(DEFAULT_PAUSE_TIME_5000_MILLISECOND);
+        driver.pause(process.env.DEFAULT_PAUSE_TIME_5000_MILLISECOND);
         this.switchToContext(webContext);
-        driver.pause(DEFAULT_PAUSE_TIME_5000_MILLISECOND);
+        driver.pause(process.env.DEFAULT_PAUSE_TIME_5000_MILLISECOND);
         this.waitForDocumentFullyLoaded();
         driver.url(url);
     }

@@ -7,33 +7,10 @@ import {sha256} from 'js-sha256';
 import LoginScreen from '../screenobjects/login.screen';
 import HomeScreen from '../screenobjects/home.screen';
 import AndroidNotification from '../screenobjects/notification.android.screen';
-import {
-    AUTHORISATION_REQUEST,
-    DEFAULT_PAUSE_TIME_10000_MILLISECOND,
-    DEFAULT_PAUSE_TIME_2000_MILLISECOND,
-    DEFAULT_PAUSE_TIME_5000_MILLISECOND,
-    DEFAULT_PAUSE_TIME_500_MILLISECOND,
-    FINANCIAL_NOTIFICATION_OF_CASH_WITHDRAWAL,
-    FINANCIAL_NOTIFICATION_OF_PURCHASE,
-    HAY_AUTO_USER_INVALID_PASSCODE,
-    HAY_NO_REPLY_FROM
-} from '../constants';
 import testData from './testData';
 import gmailCredentials from '../utils/gmail/credentials';
 import gmailToken from '../utils/gmail/token';
 import gesture from '../utils/gestures';
-import {
-    deleteGooglePayMock,
-    getAccountByHayId,
-    getaccountNumberByCustomerId,
-    getAddressByCustomerId,
-    getMobileNumberByCustomerId,
-    searchCustomerByEmail
-} from '../api/services/customer/customer';
-import {amlKycCheck, documentCheck, jumioCheck, sanctionCheck} from '../api/services/document/document';
-import {getCardByAccountId, topUpAccountById} from '../api/services/account/account';
-import {blockCardById, freezeCardById, unblockCardById, unfreezeCardById} from '../api/services/card/card';
-import {gpsTransaction} from '../api/services/card/gpsTransaction';
 import {
     accessToken,
     passcodeChallenge,
@@ -44,9 +21,6 @@ import {
 } from '../api/services/auth/auth';
 import {updateUserLocation} from '../api/services/graphql/mutations/updateUserLocation/updateUserLocation';
 import {logout} from '../api/services/admin/admin';
-import SignUpScreen from '../screenobjects/signup.screen';
-import cardTransactionGenerator from '../utils/cardTransactionGenerator';
-import cardTransactionTravelGenerator from '../utils/cardTransactionTravelGenerator';
 import {expect} from 'chai';
 import faker from "faker";
 

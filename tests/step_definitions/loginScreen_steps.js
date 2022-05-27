@@ -1,26 +1,11 @@
 import {Given, Then, When} from 'cucumber';
 import MainScreen from '../screenobjects/main.screen';
 import LoginScreen from '../screenobjects/login.screen';
-import SignUpScreen from '../screenobjects/signup.screen';
-import ChatScreen from '../screenobjects/chat.screen';
 import helper from '../utils/helper';
 import webView from '../utils/webView';
 import {expect} from 'chai';
-import {
-    DEFAULT_ELEMENT_100_LEVEL_DEPTH,
-    DEFAULT_PAUSE_TIME_10000_MILLISECOND,
-    DEFAULT_PAUSE_TIME_20000_MILLISECOND,
-    DEFAULT_PAUSE_TIME_2000_MILLISECOND,
-    DEFAULT_PAUSE_TIME_5000_MILLISECOND,
-    DEFAULT_POLL_INTERVAL_SECOND,
-    DEFAULT_TIMEOUT_MILLISECOND,
-    EMAIL_VALIDATION_ERROR_MESSAGE,
-    HAY_AUTO_USER_INVALID_PASSCODE,
-    PASSCODE_ATTEMPT_ERROR_MESSAGE,
-    PASSCODE_VALIDATION_ERROR_MESSAGE
-} from '../constants';
 
-Given(/^I am on Hay app login page$/, () => {
+Given(/^I am on MyT app login page$/, () => {
     if (driver.isIOS) {
         driver.updateSettings({snapshotMaxDepth: DEFAULT_ELEMENT_100_LEVEL_DEPTH});
         driver.updateSettings({customSnapshotTimeout: DEFAULT_PAUSE_TIME_20000_MILLISECOND});
@@ -44,40 +29,12 @@ Given(/^I tap on "Log into a different account" link on login passcode screen/, 
 
 When(/^I enter (.+) feature email ID$/, (email) => {
     switch (email.toLowerCase().trim()) {
-        case 'help':
-            helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_HELP_FEATURE);
-            break;
-
-        case 'notifications':
-            helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_NOTIFICATIONS_FEATURE);
-            break;
-
-        case 'homescreen':
-            helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_HOME_SCREEN_FEATURE);
-            break;
-
-        case 'insight screen':
-            helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_INSIGHT_SCREEN_FEATURE);
-            break;
-
-        case 'passcodereset':
-            helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_PASSCODE_RESET_FEATURE);
-            break;
-
-        case 'payments':
-            helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_PAYMENTS_FEATURE);
-            break;
-
-        case 'haystack':
-            helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_HAYSTACK_FEATURE);
-            break;
-
-        case 'bpay':
-            helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_BPAY_FEATURE);
+        case 'login':
+            helper.setUserEmail(process.env.REGISTERED_USER_EMAIL);
             break;
 
         default:
-            helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_USER_EMAIL);
+            helper.setUserEmail(process.env.REGISTERED_USER_EMAIL);
             break;
     }
 
@@ -91,7 +48,7 @@ When(/^I enter (.+) feature email ID$/, (email) => {
 });
 
 When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, (email) => {
-    helper.setUserEmail(process.env.HAY_AUTO_ONBOARDED_USER_EMAIL);
+    helper.setUserEmail(process.env.REGISTERED_USER_EMAIL);
     helper.enterEmailToEmailInputField(email);
     helper.setCurrentTimeStamp();
     if (email === 'valid') {

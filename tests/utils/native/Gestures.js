@@ -1,5 +1,3 @@
-import {DEFAULT_PAUSE_TIME_2000_MILLISECOND} from "../../constants";
-
 let SCREEN_SIZE;
 /**
  * The values in the below object are percentages of the screen
@@ -139,7 +137,7 @@ class Gestures {
         }, {
             action: 'release',
         }]);
-        driver.pause(DEFAULT_PAUSE_TIME_2000_MILLISECOND);
+        driver.pause(process.env.DEFAULT_PAUSE_TIME_2000_MILLISECOND);
     }
 
     /**

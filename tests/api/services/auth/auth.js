@@ -1,5 +1,4 @@
 import axios from 'axios';
-import {CHALLENGE, INSTALLATION_HANDLE, VERIFIER} from '../../../constants';
 
 const AUTH_URL = process.env.AUTH_URL;
 
@@ -9,7 +8,7 @@ export const verifyEmailRequest = email => {
         `${AUTH_URL}/verifyemail`, {
             'email': email,
             'state': 'login',
-            'challenge': CHALLENGE
+            'challenge': process.env.CHALLENGE
         }
     );
 };
@@ -25,7 +24,7 @@ export const accessToken = (otp, deviceId) => {
     const axiosInstance = axios.create();
     return axiosInstance.post(
         `${AUTH_URL}/token`, {
-            'verifier': VERIFIER,
+            'verifier': process.env.VERIFIER,
             'otp': otp,
             'installation_handle': `${deviceId}${INSTALLATION_HANDLE}`
         }

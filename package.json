@@ -1,7 +1,7 @@
 {
-  "name": "hay-test-framework",
+  "name": "myt-app-automation",
   "version": "0.0.1",
-  "description": "Automated Test Framework to run WebdriverIO tests with Appium on iOS and Android apps",
+  "description": "Automated Test Framework to run WebdriverIO tests with Appium on iOS and Android apps and Selenium on Web apps",
   "scripts": {
     "dev-android": "./node_modules/.bin/wdio config/env/dev/android.conf.js",
     "dev-android-bs": "wdio config/env/dev/android-bs.conf.js",
@@ -56,9 +56,9 @@
     "android",
     "ios"
   ],
-  "author": "Charlie Kurban <charlie@hay.co>",
-  "license": "Hay Ltd",
-  "dependencies": {
+  "author": "Charlie Kurban",
+  "license": "TCEU",
+  "devDependencies": {
     "@babel/cli": "^7.10.4",
     "@babel/core": "^7.10.4",
     "@babel/preset-env": "^7.10.4",
@@ -73,6 +73,7 @@
     "@wdio/jasmine-framework": "^6.4.0",
     "@wdio/local-runner": "^6.4.0",
     "@wdio/spec-reporter": "^6.4.0",
+    "@wdio/junit-reporter": "^6.4.0",
     "@wdio/sync": "^6.4.0",
     "appium": "^1.17.0",
     "appium-chromedriver": "^4.26.1",
@@ -118,10 +119,7 @@
     "wdio-screenshots-cleanup-service": "0.0.7",
     "webdriverio": "^6.4.0",
     "winston": "^3.2.1",
-    "xml2json": "^0.12.0"
-  },
-  "devDependencies": {
-    "@wdio/junit-reporter": "^6.4.0",
+    "xml2json": "^0.12.0",
     "prettier": "1.19.1"
   }
 }
