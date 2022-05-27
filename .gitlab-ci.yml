@@ -1,50 +1,50 @@
 .job_template: &test_definition
-  before_script:
-    - chmod +x ./setup_env.sh
-    - ./setup_env.sh
+    before_script:
+        - chmod +x ./setup_env.sh
+        - ./setup_env.sh
 
 
 image: node:10
 
 test-integration:
-  stage: test
-  when: manual
-  <<: *test_definition
-  script:
-    - npm install
-    - npm run dev-android-bs
-    - npm run merge-reports
+    stage: test
+    when: manual
+    <<: *test_definition
+    script:
+        - npm install
+        - npm run dev-android-bs
+        - npm run merge-reports
 
-  artifacts:
-    paths:
-      - ./test-report/junitReport/merged-test-results.xml
-    expire_in: 1 day
-    reports:
-      junit:
-        - ./test-report/junitReport/merged-test-results.xml
+    artifacts:
+        paths:
+            - ./test-report/junitReport/merged-test-results.xml
+        expire_in: 1 day
+        reports:
+            junit:
+                - ./test-report/junitReport/merged-test-results.xml
 
 test-staging:
-  stage: test
-  when: manual
-  <<: *test_definition
-  script:
-    - npm install
-    - npm run staging-android-bs
-    - npm run merge-reports
-  artifacts:
-    paths:
-      - ./test-report/junitReport/merged-test-results.xml
-    expire_in: 1 day
-    reports:
-      junit:
-        - ./test-report/junitReport/merged-test-results.xml
+    stage: test
+    when: manual
+    <<: *test_definition
+    script:
+        - npm install
+        - npm run staging-android-bs
+        - npm run merge-reports
+    artifacts:
+        paths:
+            - ./test-report/junitReport/merged-test-results.xml
+        expire_in: 1 day
+        reports:
+            junit:
+                - ./test-report/junitReport/merged-test-results.xml
 
 merge:
-  stage: test
-  <<: *test_definition
-  script:
-    - npm install
-    - npm run staging-android-bs
-    - npm run merge-reports
-  only:
-    - merge_requests
+    stage: test
+    <<: *test_definition
+    script:
+        - npm install
+        - npm run staging-android-bs
+        - npm run merge-reports
+    only:
+        - merge_requests

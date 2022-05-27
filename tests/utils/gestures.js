@@ -100,23 +100,23 @@ class Gestures {
         );
     }
 
-    static swipeLeftFrom (from, radius) {
-        let to = { x: from.x - radius, y: from.y };
+    static swipeLeftFrom(from, radius) {
+        let to = {x: from.x - radius, y: from.y};
         this.swipe(from, to);
     }
 
-    static swipeRightFrom (from, radius) {
-        let to = { x: from.x + radius, y: from.y };
+    static swipeRightFrom(from, radius) {
+        let to = {x: from.x + radius, y: from.y};
         this.swipe(from, to);
     }
 
     static swipeDownFrom(from) {
-        let to = { x: from.x, y: from.y + 80 };
+        let to = {x: from.x, y: from.y + 80};
         this.swipe(from, to);
     }
 
     static swipeUpFrom(from) {
-        let to = { x: from.x, y: from.y - 80 };
+        let to = {x: from.x, y: from.y - 80};
         this.swipe(from, to);
     }
 
@@ -163,15 +163,15 @@ class Gestures {
             options: from,
         },
             {
-            action: 'wait',
-            options: { ms: 1000 },
-        },
+                action: 'wait',
+                options: {ms: 1000},
+            },
             {
-            action: 'moveTo',
-            options: to,
-        }, {
-            action: 'release',
-        }]);
+                action: 'moveTo',
+                options: to,
+            }, {
+                action: 'release',
+            }]);
         driver.pause(process.env.DEFAULT_PAUSE_TIME_2000_MILLISECOND);
     }
 
@@ -202,7 +202,7 @@ class Gestures {
      *
      * @private
      */
-    static _calculateXY({ x, y }, percentage) {
+    static _calculateXY({x, y}, percentage) {
         return {
             x: x * percentage,
             y: y * percentage,

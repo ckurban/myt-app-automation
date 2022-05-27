@@ -30,29 +30,8 @@ class FormsScreen extends AppScreen {
         return $(SELECTORS.SWITCH_TEXT);
     }
 
-    /**
-     * Return if the switch is active or not active for iOS / Android
-     * For Android the switch is `ON|OFF`, for iOS '1|0'
-     *
-     * @return {boolean}
-     */
-    isSwitchActive() {
-        const active = driver.isAndroid ? 'ON' : '1';
-
-        return this.switch.getText() === active;
-    }
-
     get dropDown() {
         return $(SELECTORS.DROP_DOWN);
-    }
-
-    /**
-     * Get the text of the drop down component
-     *
-     * @return {string}
-     */
-    getDropDownText() {
-        return getTextOfElement($(SELECTORS.DROP_DOWN));
     }
 
     get picker() {
@@ -69,6 +48,27 @@ class FormsScreen extends AppScreen {
 
     get alert() {
         return NativeAlert;
+    }
+
+    /**
+     * Return if the switch is active or not active for iOS / Android
+     * For Android the switch is `ON|OFF`, for iOS '1|0'
+     *
+     * @return {boolean}
+     */
+    isSwitchActive() {
+        const active = driver.isAndroid ? 'ON' : '1';
+
+        return this.switch.getText() === active;
+    }
+
+    /**
+     * Get the text of the drop down component
+     *
+     * @return {string}
+     */
+    getDropDownText() {
+        return getTextOfElement($(SELECTORS.DROP_DOWN));
     }
 }
 

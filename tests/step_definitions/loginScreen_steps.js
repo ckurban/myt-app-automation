@@ -7,8 +7,8 @@ import {expect} from 'chai';
 
 Given(/^I am on MyT app login page$/, () => {
     if (driver.isIOS) {
-        driver.updateSettings({snapshotMaxDepth: DEFAULT_ELEMENT_100_LEVEL_DEPTH});
-        driver.updateSettings({customSnapshotTimeout: DEFAULT_PAUSE_TIME_20000_MILLISECOND});
+        driver.updateSettings({snapshotMaxDepth: process.env.DEFAULT_ELEMENT_100_LEVEL_DEPTH});
+        driver.updateSettings({customSnapshotTimeout: process.env.DEFAULT_PAUSE_TIME_20000_MILLISECOND});
         //Accept all iOS alerts automatically if they pop up. This includes privacy access permission alerts (e.g., location, contacts, photos). Default is false.
         driver.updateSettings({autoAcceptAlerts: true});
     }

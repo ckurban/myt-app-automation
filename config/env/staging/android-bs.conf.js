@@ -18,7 +18,7 @@ exports.config = merge(main.config, {
 
     // ============ Specs ============
     specs: [
-         './tests/features/*.feature',
+        './tests/features/*.feature',
         // './tests/features/onboarding.feature',
         // './tests/features/login.feature',
         // './tests/features/passcodeReset.feature',

@@ -4,7 +4,7 @@ const merge = require('deepmerge');
 const localIdentifier = `${new Date().toISOString().split('Z')[0].split('T').join('_')}`;
 const dotenv = require('custom-env').env('development');
 const browserstack = require('browserstack-local');
-const { SelectRandomAndroidDevice } = require('../../deviceList');
+const {SelectRandomAndroidDevice} = require('../../deviceList');
 let APP_BS_URL = process.env.APP_BS_URL;
 
 // ============
