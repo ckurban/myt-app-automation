@@ -10,8 +10,6 @@ stages:
 
 e2e:test: &e2e
     stage: test-automation
-    services:
-        - selenium/standalone-chrome
     variables:
         BROWSERSTACK_HAYUSER: charygurbanov1
         BROWSERSTACK_HAYKEY: EX9TyHrxzppmrwV2mMVn
