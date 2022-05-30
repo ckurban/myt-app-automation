@@ -1,0 +1,104 @@
+const {join} = require('path');
+const main = require('../../main.conf');
+const merge = require('deepmerge');
+const localIdentifier = `${new Date().toISOString().split('Z')[0].split('T').join('_')}`;
+const dotenv = require('custom-env').env('test');
+const browserstack = require('browserstack-local');
+const {SelectRandomAndroidDevice} = require('../../deviceList');
+let {APP_BS_URL, PLATFORM_VERSION, DEVICE_NAME} = process.env;
+
+// ============
+// BS AUTOMATED ANDROID DEVICE SELECTION BY ANDROID VERSION
+// ============
+// Please select any of the following android versions : 11.0, 10.0, 9.0, 8.0, 8.1, 7.0, 7.1
+let androidVersion = `${PLATFORM_VERSION}` || '9.0';
+let device = `${DEVICE_NAME}` || SelectRandomAndroidDevice(androidVersion);
+
+exports.config = merge(main.config, {
+
+    // ============ Specs ============
+    specs: [
+        // //  './tests/features/*.feature',
+        './tests/features/login.feature',
+    ],
+
+    suites: {
+        positive1: [
+            './tests/features/login.feature',
+        ],
+        positive2: [
+            './tests/features/xxxxx.feature',
+        ],
+        positive3: [
+            './tests/features/yyyy.feature',
+        ],
+        negative: [
+            './tests/features/login-negative.feature',
+        ]
+    },
+
+    specFileRetries: 5,
+    logLevel: 'error', // trace | debug | info | warn | error | silent
+
+    // ============ Capabilities ============
+
+    capabilities: [
+        {
+            // 'device': device,
+            // 'os_version': `${androidVersion}`,
+            'device': 'Samsung Galaxy S10',
+            'os_version': '9.0',
+            'real_mobile': 'true',
+            'project': 'Mobile',
+            'build': 'Android',
+            'name': `Regression on TEST env`,
+            'noReset': false,
+            'fullReset': true,
+            'clearSystemFiles': true,
+            'autoGrantPermissions': true,
+            'disableAnimations': true,
+            'browserstack.video': true,
+            'browserstack.local': true,
+            'browserstack.appium_version': '1.17.0',
+            'browserstack.user': `${process.env.BROWSERSTACK_HAYUSER}`,
+            'browserstack.key': `${process.env.BROWSERSTACK_HAYKEY}`,
+            'browserName': 'Android',
+            'browserstack.timezone': 'London',
+            'browserstack.debug': true,
+            'browserstack.networkLogs': true,
+            'browserstack.localIdentifier': localIdentifier,
+            'browserstack.idleTimeout': '6000',
+            'app': APP_BS_URL,
+            maxInstances: 4,
+
+        }
+    ],
+
+    user: process.env.BROWSERSTACK_HAYUSER,
+    key: process.env.BROWSERSTACK_HAYKEY,
+
+    services: ['browserstack'],
+
+    onPrepare() {
+        // eslint-disable-next-line no-console
+        console.log('Connecting BrowserStack Local...');
+        return new Promise(function (resolve, reject) {
+            exports.bs_local = new browserstack.Local();
+            exports.bs_local.start({
+                'key': exports.config.key,
+                'force': 'true',
+                'localIdentifier': localIdentifier
+                // eslint-disable-next-line consistent-return
+            }, function (error) {
+                if (error) return reject(error);
+                resolve();
+            });
+        });
+    },
+    // Code to stop browserstack local after end of test
+    // eslint-disable-next-line no-unused-vars
+    onComplete(capabilties, specs) {
+        exports.bs_local.stop(function () {
+        });
+    }
+});

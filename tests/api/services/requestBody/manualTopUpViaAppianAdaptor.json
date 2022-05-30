@@ -1,0 +1,9 @@
+{
+  "amountInAud": 500,
+  "isAdvice": true,
+  "description": "Postman Top up",
+  "paymentRailType": "CUSCAL_DE",
+  "senderName": "Automation",
+  "sourceBankAccountBsb": "636636",
+  "sourceBankAccountNumber": "12981102"
+}

@@ -1,92 +1,99 @@
-# myt-app-automation
+# MyT App Automation
 
+> **NOTE:**
 
+The MyT App AutomationFramework project to run Appium tests together with WebdriverIO for:
 
-## Getting started
+- iOS/Android Native Apps
+- iOS/Android Hybrid Apps
+- Android Chrome and iOS Safari browser ([check here](./README.md#automating-chrome-or-safari))
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+> Before running tests, please download the app (apk and ipa files) and move them into a `./apps` directory
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+![webdriverio-demo-app-ios.ios](./docs/assets/appium-tests.gif)
 
-## Add your files
+## Based on
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+This project is currently based on:
+
+- **WebdriverIO:** `6.4.#`
+- **Appium:** `1.18.#`
+- **Node:** `12.4.#`
+- **Nvm:** `0.35.#`
+- **Npm:** `6.14.#`
+
+## Installing Appium on a local machine
+
+See [Installing Appium on a local machine](./docs/APPIUM.md)
+
+## Setting up Android and iOS on a local machine
+
+To setup your local machine to use an Android emulator and an iOS simulator
+see [Setting up Android and iOS on a local machine](./docs/ANDROID_IOS_SETUP.md)
+
+## Quick start
+
+Choose one of the following options:
+
+1. Clone the git repo — `git clone https://gitlab.com/neobank/app/hay-test-framework.git`
+
+2. Then run `npm run install`
+
+3. Run the tests for iOS with `npm run ios` and for Android with `npm run android`
+
+## Config
+
+This project uses a specific config for iOS and Android, see [configs](./config/) and are based on `main.conf.js`. This
+shared config holds all the defaults so the iOS and Android configs only need to hold the capabilities and specs that
+are needed for running on iOS and or Android (app or browser).
+
+> The new `@wdio/appium-service` is now also integrated in this boilerplate so you don't need to start an Appium server yourself, WebdriverIO will do that for you.
+
+Since we do not have Appium installed as part of this package, this has been configured to use the global Appium
+installation. This is configured in main.conf.js
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/toyota-connected-europe/tceu-connected-experience/myt-app-automation.git
-git branch -M main
-git push -uf origin main
+appium: {
+    command : 'appium'
+},
 ```
 
-## Integrate with your tools
+## Locator strategy for native apps
 
-- [ ] [Set up project integrations](https://gitlab.com/toyota-connected-europe/tceu-connected-experience/myt-app-automation/-/settings/integrations)
+The locator strategy for this project is to use `accessibilityID`'s, see also
+the [WebdriverIO docs](http://webdriver.io/guide/usage/selectors.html#Accessibility-ID) or this newsletter
+on [AppiumPro](https://appiumpro.com/editions/20).
+`accessibilityID`'s make it easy to script once and run on iOS and Android because most of the apps already have
+some `accessibilityID`'s.
 
-## Collaborate with your team
+If `accessibilityID`'s can't be used and for example only XPATH is only available then the following setup could be used
+to make cross-platform selectors
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```js
+const SELECTORS = {
+    WEB_VIEW_SCREEN: browser.isAndroid
+        ? '*//android.webkit.WebView'
+        : '*//XCUIElementTypeWebView',
+};
+```
 
-## Test and Deploy
+## Automating Chrome or Safari
 
-Use the built-in continuous integration in GitLab.
+Mobile web automation is almost the same as writing tests for desktop browsers. The only difference can be found in the
+configuration that needs to be used. Click [here](config/ios.browser.conf.js) to find the config for iOS Safari
+and [here](config/android.browser.conf.js) for Android Chrome. For Android be sure that the latest version of Chrome is
+installed, see also [here](./docs/FAQ.md#i-get-the-error-no-chromedriver-found-that-can-automate-chrome-).
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+For this project the test cases are written in Cucumber BDD format.
 
-***
+## Cloud vendors
 
-# Editing this README
+### BrowserStack (Fill it later)
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!).  Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## FAQ
 
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+See [FAQ](./docs/FAQ.md)
 
-## Name
-Choose a self-explaining name for your project.
+## Tips and Tricks
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+See [Tips and Tricks](./docs/TIPS_TRICKS.md)
