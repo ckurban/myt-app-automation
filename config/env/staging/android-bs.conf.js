@@ -79,6 +79,12 @@ exports.config = merge(main.config, {
 
     services: ['browserstack'],
 
+    reporters: ['spec', ['allure', {
+        outputDir: 'allure-results',
+        disableWebdriverStepsReporting: true,
+        disableWebdriverScreenshotsReporting: true,
+    }]],
+
     // The options
     // nativeAppCompare: {
     //     baselineFolder: join(process.cwd(), './test-report/screenShots/baseline'),
