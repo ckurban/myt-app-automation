@@ -8,8 +8,8 @@
 *.iml
 .tmp
 .env
-.env*
-.env.staging
+.env
+#.env.staging
 .env.development
 .github
 
