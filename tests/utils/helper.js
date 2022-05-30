@@ -2,7 +2,6 @@ import {google} from 'googleapis';
 import {Base64 as base64} from 'js-base64';
 import {parse} from 'node-html-parser';
 import to from 'await-to-js';
-import fs from 'fs';
 import {sha256} from 'js-sha256';
 import LoginScreen from '../screenobjects/login.screen';
 import HomeScreen from '../screenobjects/home.screen';
@@ -583,7 +582,7 @@ class Helper {
         let data = {
             userEmail: email
         };
-        fs.writeFileSync('./tests/utils/testData.json', JSON.stringify(data));
+        // fs.writeFileSync('./tests/utils/testData.json', JSON.stringify(data));
         this._userEmail = email;
     }
 
