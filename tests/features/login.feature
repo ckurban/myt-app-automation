@@ -1,14 +1,24 @@
-@regression
-Feature: Login Positive
 
-    Background:
-        Given I am on MyT app login page
-        When I enter login feature email ID
+Feature: Login Positive
+    The user should be able to login
 
     @smoke
     Scenario: User logs in with valid email and password
-        Then I enter valid passcode 1 time to login to my account
-        And I check that my card is active
-        And I should be able to navigate between the menu tabs
-        Then I log out from my account via api
-        And I reset app
+       Given Login screen is displayed
+        When All the input fields are properly filled and validated
+        Then Log in button is enabled
+        And  Biometric feature is available in the phone"
+        When Log in button is clicked
+        Then Biometric feature enabling pop-up is displayed
+        When Confirmation button is clicked
+        Then User is logged in and biometric login is enabled in the app
+        When Rejection button is clicked
+        Then User is logged in and biometric login is disabled in the app
+        When User is logged in
+        Then No vehicles are assigned to the account
+        And Empty Car Section is displayed
+
+
+
+
+
