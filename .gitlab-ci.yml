@@ -8,7 +8,7 @@ stages:
     - allure
     - deploy
 
-e2e:chrome: &e2e
+e2e:test: &e2e
     stage: test-automation
     services:
         - selenium/standalone-chrome
@@ -29,7 +29,7 @@ allure_report:
     when: always
     image: timbru31/java-node
     dependencies:
-        - e2e:chrome
+        - e2e:test
     script:
         - npm install
         - npx allure generate allure-results -o allure-report #change allure command specific to your framework
