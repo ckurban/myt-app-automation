@@ -1,27 +1,13 @@
 import {google} from 'googleapis';
 import {Base64 as base64} from 'js-base64';
-import {parse} from 'node-html-parser';
 import to from 'await-to-js';
-import {sha256} from 'js-sha256';
 import LoginScreen from '../screenobjects/login.screen';
-import HomeScreen from '../screenobjects/home.screen';
 import AndroidNotification from '../screenobjects/notification.android.screen';
-import testData from './testData';
 import gmailCredentials from '../utils/gmail/credentials';
 import gmailToken from '../utils/gmail/token';
 import gesture from '../utils/gestures';
-import {
-    accessToken,
-    passcodeChallenge,
-    passcodeLogin,
-    refreshToken,
-    verifyEmailRequest,
-    verifyOtp
-} from '../api/services/auth/auth';
-import {updateUserLocation} from '../api/services/graphql/mutations/updateUserLocation/updateUserLocation';
 import {logout} from '../api/services/admin/admin';
 import {expect} from 'chai';
-import faker from "faker";
 
 const {toJson} = require('xml2json');
 
@@ -65,14 +51,7 @@ const IOS_KEY_CODE = {
     '*': 227,
     '#': 35
 };
-const AML_KYC_CHECK_TXT = 'AML/KYC check approved.';
-const DOCUMENT_CHECK_TXT = 'Document check approved.';
-const SANCTION_CHECK_TXT = 'Sanction check approved.';
-const JUMIO_CHECK_TXT = 'Journey success notification received';
-const ACTIVE_USER_APPIAN_ADAPTOR = 'ACTIVE';
-const INACTIVE_USER_APPIAN_ADAPTOR = 'INACTIVE';
-const CARD_UNFROZEN = 'Card unfrozen';
-const CARD_FROZEN = 'Card frozen';
+
 const DEFAULT_TIMEOUT = 60000;
 
 let token;
@@ -82,7 +61,6 @@ class Helper {
         this._timestamp = null;
         this._magicLink = null;
         this._jumioId = null;
-        this._userEmail = testData.userEmail;
         this._userFirstName = null;
         this._senderName = null;
         this._availableBalance = null;
@@ -109,24 +87,12 @@ class Helper {
         this._hayStackBalance = null;
     }
 
-    get timeStamp() {
-        return this._timestamp;
-    }
-
     get magicLink() {
         return this._magicLink;
     }
 
-    get jumioId() {
-        return this._jumioId;
-    }
-
     get userEmail() {
         return this._userEmail;
-    }
-
-    get userFirstName() {
-        return this._userFirstName;
     }
 
     get senderName() {
@@ -137,16 +103,8 @@ class Helper {
         return this._availableBalance;
     }
 
-    get transactionAmount() {
-        return this._transactionAmount;
-    }
-
     get lastNotification() {
         return this._lastNotification;
-    }
-
-    get accountNumber() {
-        return this._accountNumber;
     }
 
     get countryCodePrefix() {
@@ -155,14 +113,6 @@ class Helper {
 
     get numberAfterPrefix() {
         return this._numberAfterPrefix;
-    }
-
-    get gpsTransactionXml() {
-        return this._gpsTransactionXml;
-    }
-
-    get addressLine1() {
-        return this._addressLine1;
     }
 
     get townOrCity() {
@@ -185,51 +135,12 @@ class Helper {
         return this._randomLastName;
     }
 
-    get randomBSBnumber() {
-        return this._randomBSBnumber;
-    }
-
-    clickWhitelabelNextButtonIfShown() {
-        driver.pause(DEFAULT_PAUSE_TIME_2000_MILLISECOND);
-        if (HomeScreen.whitelabelNextButton.isDisplayed()) {
-            HomeScreen.whitelabelNextButton.click();
-        }
-    }
-
-    setGpsTransactionXml(xml) {
-        this._gpsTransactionXml = xml;
-    }
-
-    getBillerCode() {
-        return this._billerCode;
-    }
-
-    getBillerRefNumber() {
-        return this._billerRefNumber;
-    }
-
-    getHayStackName() {
-        return this._hayStackName;
-    }
-
-    getHayStackTarget() {
-        return this._hayStackTarget;
-    }
-
-    getHayStackBalance() {
-        return this._hayStackBalance;
-    }
-
     setUserFirstName(firstName) {
         this._userFirstName = firstName;
     }
 
     setAvailableBalance(balance) {
         this._availableBalance = balance.toFixed(2).toString();
-    }
-
-    setTransactionAmount(amount) {
-        this._transactionAmount = amount;
     }
 
     setNotifications(notifications) {
@@ -256,25 +167,6 @@ class Helper {
         }
     }
 
-    setRefreshToken(refreshToken) {
-        this._refreshToken = refreshToken;
-    }
-
-    setHotp(hotpCounter = null, hotpSalt = null) {
-        if (this._hotp === null) {
-            this._hotp = {
-                hotpCounter,
-                hotpSalt
-            };
-        } else {
-            let {hotpCounter, hotpSalt} = this._hotp;
-            this._hotp =
-                {
-                    'hotpCounter': hotpCounter + 1,
-                    hotpSalt
-                };
-        }
-    }
 
     setAccountNumber(accountNumber) {
         this._accountNumber = accountNumber;
@@ -296,44 +188,12 @@ class Helper {
         this._townOrCity = townOrCity;
     }
 
-    setadministrativeRegion(administrativeRegion) {
-        this._administrativeRegion = administrativeRegion;
-    }
-
-    setpostcode(postcode) {
-        this._postcode = postcode;
-    }
-
     setRandomFirstName(randomFirstName) {
         this._randomFirstName = randomFirstName;
     }
 
-    setBillerCode(billerCode) {
-        this._billerCode = billerCode;
-    }
-
-    setBillerRefNumber(billerRefNumber) {
-        this._billerRefNumber = billerRefNumber;
-    }
-
     setRandomLastName(randomLastName) {
         this._randomLastName = randomLastName;
-    }
-
-    setRandomBSBnumber(randomBSBnumber) {
-        this._randomBSBnumber = randomBSBnumber;
-    }
-
-    setHayStackName() {
-        return this._hayStackName = faker.name.firstName();
-    }
-
-    setHayStackTarget(target) {
-        return this._hayStackTarget = target;
-    }
-
-    setHayStackBalance(balance) {
-        return this._hayStackTarget = balance;
     }
 
     getText(element) {
@@ -396,7 +256,6 @@ class Helper {
         driver.pause(DEFAULT_PAUSE_TIME_500_MILLISECOND);
         element.clearValue();
     }
-
 
     waitUntilKeyboardIsShown() {
         driver.waitUntil(
@@ -512,15 +371,6 @@ class Helper {
         this.hideKeyboardIfOpen();
     }
 
-    tapOnNoThanksLinkIfDisplayed() {
-        driver.pause(DEFAULT_PAUSE_TIME_2000_MILLISECOND);
-        this.iosAllowNotifications();
-        if (SignUpScreen.noThanksLink.isDisplayed()) {
-            SignUpScreen.noThanksLink.click();
-            this.waitForIsDisappeared(SignUpScreen.noThanksLink);
-        }
-    }
-
     enterEmailStep(valid, attempt) {
         let passcode = process.env.HAY_AUTO_USER_PASSCODE.replace(/['"]+/g, '');
         passcode = passcode.split(',');
@@ -539,15 +389,6 @@ class Helper {
         if (parseInt(attempt) >= 3) {
             expect(LoginScreen.passcodeErrorText.getText());
         }
-    }
-
-    // TODO:clean old api calls
-    // setToken (tkn = process.env.HEADER_TOKEN) {
-    //     token = tkn;
-    // }
-
-    getToken() {
-        return token;
     }
 
     getRandomInt(minimum, maximum) {
@@ -570,19 +411,11 @@ class Helper {
         this._timeStamp = new Date().valueOf();
     }
 
-    setMagicLink(body) {
-        this._magicLink = this.getMagicLink(body);
-    }
-
-    setJumioId(id) {
-        this._jumioId = id;
-    }
 
     setUserEmail(email) {
         let data = {
             userEmail: email
         };
-        // fs.writeFileSync('./tests/utils/testData.json', JSON.stringify(data));
         this._userEmail = email;
     }
 
@@ -648,12 +481,6 @@ class Helper {
             }
         });
         return elem;
-    }
-
-    getMagicLink(body) {
-        const parsed = parse(body);
-        const link = parsed.querySelectorAll('a')[0];
-        return link.attributes.href.toString();
     }
 
     async getLatestEmailPayload(gmail, query, attempt = 0, maxAttempt = 10, defaultTimeout = DEFAULT_PAUSE_TIME_10000_MILLISECOND) {
@@ -757,9 +584,6 @@ class Helper {
         }
     }
 
-    getLastGpsTransactionDetails() {
-        return cardTransactionGenerator.getTransactionDetails(this._gpsTransactionXml);
-    }
 
     iosAllowNotifications() {
         driver.pause(DEFAULT_PAUSE_TIME_5000_MILLISECOND);
@@ -817,95 +641,6 @@ class Helper {
         }
     }
 
-    async assertUserActive() {
-        let active = '';
-        let count = 0;
-        while (active !== ACTIVE_USER_APPIAN_ADAPTOR && count < 5) {
-            const [err, response] = await to(searchCustomerByEmail(this._userEmail));
-            if (response) {
-                console.log(`=====  User Appian Adaptor status on attempt ` + count + `: ${ACTIVE_USER_APPIAN_ADAPTOR}  =====\n`);
-                active = response.data.status.toUpperCase().trim();
-            } else if (err) {
-                throw new Error(`${err}`);
-            }
-            count++;
-        }
-    }
-
-    async approveAmlKycCheck(hayId) {
-        const [err, response] = await to(amlKycCheck(hayId));
-        if (response) {
-            console.log(`=====  ${AML_KYC_CHECK_TXT}  =====\n`);
-            expect(response.data.message).to.equal(AML_KYC_CHECK_TXT);
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async approveDocumentCheck(hayId) {
-        const [err, response] = await to(documentCheck(hayId));
-        if (response) {
-            console.log(`=====  ${DOCUMENT_CHECK_TXT}  =====\n`);
-            expect(response.data.message).to.equal(DOCUMENT_CHECK_TXT);
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async approveSanctionCheck(hayId) {
-        const [err, response] = await to(sanctionCheck(hayId));
-        if (response) {
-            console.log(`=====  ${SANCTION_CHECK_TXT}  =====\n`);
-            expect(response.data.message).to.equal(SANCTION_CHECK_TXT);
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async approveJumioCheck() {
-        const [err, response] = await to(jumioCheck(this._jumioId));
-        if (response) {
-            expect(response.data).to.equal(JUMIO_CHECK_TXT);
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async topUpHayAccount(accountId, amountInAud, senderName) {
-        if (!senderName && this._senderName === null) {
-            senderName = `${this.getRandomIntDigit(1000000)} Postman`;
-            this._senderName = senderName;
-        }
-        const [err, response] = await to(topUpAccountById(accountId, amountInAud, this._senderName));
-        if (response) {
-            expect(response.status).to.equal(200);
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async getAccountId(hayId) {
-        const [err, response] = await to(getAccountByHayId(hayId));
-        if (response) {
-            return {
-                'accountId': response.data[0].hayId,
-                'availableBalance': response.data[0].availableBalance
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async blockCard(cardId) {
-        const [err, response] = await to(blockCardById(cardId));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data.message).to.equal('Card blocked');
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
     async logout() {
         const [err, response] = await to(logout(this._userEmail));
         if (response) {
@@ -916,387 +651,8 @@ class Helper {
         }
     }
 
-    async getCardId(accountId) {
-        const [err, response] = await to(getCardByAccountId(accountId));
-        if (response) {
-            let latestCard;
-            if (response.data.length) {
-                latestCard = response.data.reduce((a, b) => {
-                    return new Date(a.issuedDateTimeUtc) > new Date(b.issuedDateTimeUtc) ? a : b;
-                });
-            }
-            return {
-                'cardId': latestCard.hayId,
-                'cardToken': latestCard.publicToken,
-                'status': latestCard.status,
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async getCardIdByStatus(accountId, status = 'ACTIVE') {
-        let index = 0;
-        const [err, response] = await to(getCardByAccountId(accountId));
-        if (response) {
-            for (index; index < response.data.length; index++) {
-                if (response.data[index].status === status.toUpperCase()) {
-                    return {
-                        'cardId': response.data[index].hayId,
-                        'accountHayId': response.data[index].accountLinks[0].accountHayId,
-                        'cardToken': response.data[index].publicToken,
-                        'status': response.data[index].status
-                    };
-                }
-            }
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async unblockCard(cardId) {
-        const [err, response] = await to(unblockCardById(cardId));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data.message).to.equal('Card unblocked');
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async freezeCard(cardId) {
-        const [err, response] = await to(freezeCardById(cardId));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data.message).to.equal('Card frozen');
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async unfreezeCard(cardId) {
-        const [err, response] = await to(unfreezeCardById(cardId));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data.message).to.equal('Card unfrozen');
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async getOtp() {
-        const [err, response] = await to(verifyEmailRequest(this._userEmail));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data).to.have.property('otp');
-            return response.data.otp;
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async verifyOtp(otp) {
-        const [err, response] = await to(verifyOtp(otp));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data).to.have.property('otp');
-            return response.data.otp;
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async getAccessToken(otp, deviceId) {
-        const [err, response] = await to(accessToken(otp, deviceId));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data).to.have.property('access_token');
-            expect(response.data).to.have.property('refresh_token');
-            return response.data.access_token;
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async getPasscodeChallenge(accessToken, deviceId) {
-        const [err, response] = await to(passcodeChallenge(accessToken, deviceId));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data).to.have.property('challenge');
-            return sha256(sha256(process.env.HAY_AUTO_USER_PASSCODE) + response.data.challenge);
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async getPasscodeLoginToken(accessToken, challengeResponse, deviceId) {
-        const [err, response] = await to(passcodeLogin(accessToken, challengeResponse, deviceId));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data).to.have.property('access_token');
-            expect(response.data).to.have.property('refresh_token');
-            return {
-                'accessToken': response.data.access_token,
-                'refreshToken': response.data.refresh_token,
-                'hotpSalt': response.data.hotp_salt,
-                'hotpCounter': response.data.hotp_counter,
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async getAccountNumber(hayId) {
-        const [err, response] = await to(getaccountNumberByCustomerId(hayId));
-        if (response) {
-            return {
-                'accountNumber': response.data[0].accountNumber
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async refreshAccessToken(token, deviceId) {
-        const [err, response] = await to(refreshToken(token, deviceId));
-        if (response) {
-            // TODO: remove hard coded string
-            expect(response.data).to.have.property('access_token');
-            return response.data.access_token;
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async graphQlAuthorisation() {
-        const deviceId = this.getUserDetails();
-        const otp = await this.getOtp();
-        const verifiedOtp = await this.verifyOtp(otp);
-        const token = await this.getAccessToken(verifiedOtp, deviceId);
-        const challengeResponse = await this.getPasscodeChallenge(token, deviceId);
-        let {
-            refreshToken,
-            hotpSalt,
-            hotpCounter
-        } = await this.getPasscodeLoginToken(token, challengeResponse, deviceId);
-        this.setRefreshToken(refreshToken);
-        this.setHotp(hotpCounter, hotpSalt);
-        ({hotpCounter, hotpSalt} = this._hotp);
-        const newAccessToken = await this.refreshAccessToken(this._refreshToken, deviceId);
-        const hotp = sha256(hotpCounter + sha256(process.env.HAY_AUTO_USER_PASSCODE) + hotpSalt);
-        this.setHotp();
-        return {
-            'accessToken': newAccessToken,
-            'elevation': hotp
-        };
-    }
-
-    async updateUserCurrentLocation(accessToken, countryCode) {
-        const [err, response] = await to(updateUserLocation(accessToken, countryCode));
-        if (response) {
-            console.log(`===== Update user location  =====\n`);
-            // TODO: remove hard coded string
-            expect(response.data.data.updateUserLocation).to.equal(true);
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async getMobileNum(hayId) {
-        const [err, response] = await to(getMobileNumberByCustomerId(hayId));
-        if (response) {
-            return {
-                'countryCodePrefix': response.data.primaryPhoneNumber.countryCodePrefix,
-                'numberAfterPrefix': response.data.primaryPhoneNumber.numberAfterPrefix
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async getAddressByHayId(hayId) {
-        const [err, response] = await to(getAddressByCustomerId(hayId));
-        if (response) {
-            return {
-                'line1': response.data.address.line1,
-                'townOrCity': response.data.address.townOrCity,
-                'administrativeRegion': response.data.address.administrativeRegion,
-                'postcode': response.data.address.postcode
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async deleteGooglePayMock(cardToken) {
-        await to(deleteGooglePayMock(cardToken));
-        console.log(`===== Deleting Google Pay Mock =====`);
-    }
-
-    async gpsAuthorisationRequest({
-                                      status,
-                                      token,
-                                      amount,
-                                      authorisedByGps,
-                                      txnStatCode,
-                                      procCode,
-                                      txnCcy,
-                                      respCodeDe39
-                                  }) {
-        const xml = cardTransactionGenerator.getTransaction({
-            'requestType': AUTHORISATION_REQUEST,
-            'token': token,
-            'amount': amount,
-            'authorisedByGps': authorisedByGps,
-            'txnStatCode': txnStatCode,
-            'procCode': procCode,
-            'txnCcy': txnCcy,
-            'respCodeDe39': respCodeDe39
-        });
-        const [err, response] = await to(gpsTransaction(xml));
-        if (response) {
-            expect(response.status).to.equal(200);
-            const jsonObject = JSON.parse(toJson(response.data));
-            const responseStatus = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Responsestatus'];
-            const acknowledgement = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Acknowledgement'];
-            expect(responseStatus).to.equal(respCodeDe39);
-            expect(acknowledgement).to.equal('1');
-            return {
-                xml
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async gpsCashWithdrawal({status, token, amount, authorisedByGps, txnStatCode, procCode, txnCcy, respCodeDe39}) {
-        const xml = cardTransactionGenerator.getTransaction({
-            'requestType': FINANCIAL_NOTIFICATION_OF_CASH_WITHDRAWAL,
-            'token': token,
-            'amount': amount,
-            'authorisedByGps': authorisedByGps,
-            'txnStatCode': txnStatCode,
-            'procCode': procCode,
-            'txnCcy': txnCcy,
-            'respCodeDe39': respCodeDe39
-        });
-        const [err, response] = await to(gpsTransaction(xml));
-        if (response) {
-            expect(response.status).to.equal(200);
-            const jsonObject = JSON.parse(toJson(response.data));
-            const responseStatus = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Responsestatus'];
-            const acknowledgement = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Acknowledgement'];
-            expect(responseStatus).to.equal('00');
-            expect(acknowledgement).to.equal('1');
-            return {
-                xml
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async gpsPurchase({status, token, amount, authorisedByGps, txnStatCode, procCode, txnCcy, respCodeDe39}) {
-        const xml = cardTransactionGenerator.getTransaction({
-            'requestType': FINANCIAL_NOTIFICATION_OF_PURCHASE,
-            'token': token,
-            'amount': amount,
-            'authorisedByGps': authorisedByGps,
-            'txnStatCode': txnStatCode,
-            'procCode': procCode,
-            'txnCcy': txnCcy,
-            'respCodeDe39': respCodeDe39
-        });
-        const [err, response] = await to(gpsTransaction(xml));
-        if (response) {
-            expect(response.status).to.equal(200);
-            const jsonObject = JSON.parse(toJson(response.data));
-            const responseStatus = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Responsestatus'];
-            const acknowledgement = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Acknowledgement'];
-            expect(responseStatus).to.equal('00');
-            expect(acknowledgement).to.equal('1');
-            return {
-                xml
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async gpsTravelCashWithdrawal({
-                                      status,
-                                      token,
-                                      amount,
-                                      authorisedByGps,
-                                      txnStatCode,
-                                      procCode,
-                                      txnCcy,
-                                      respCodeDe39
-                                  }) {
-        const xml = cardTransactionTravelGenerator.getTransaction({
-            'requestType': FINANCIAL_NOTIFICATION_OF_CASH_WITHDRAWAL,
-            'token': token,
-            'amount': amount,
-            'authorisedByGps': authorisedByGps,
-            'txnStatCode': txnStatCode,
-            'procCode': procCode,
-            'txnCcy': txnCcy,
-            'respCodeDe39': respCodeDe39
-        });
-        const [err, response] = await to(gpsTransaction(xml));
-        if (response) {
-            expect(response.status).to.equal(200);
-            const jsonObject = JSON.parse(toJson(response.data));
-            const responseStatus = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Responsestatus'];
-            const acknowledgement = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Acknowledgement'];
-            expect(responseStatus).to.equal('00');
-            expect(acknowledgement).to.equal('1');
-            return {
-                xml
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    async gpsTravelPurchase({status, token, amount, authorisedByGps, txnStatCode, procCode, txnCcy, respCodeDe39}) {
-        const xml = cardTransactionTravelGenerator.getTransaction({
-            'requestType': FINANCIAL_NOTIFICATION_OF_PURCHASE,
-            'token': token,
-            'amount': amount,
-            'authorisedByGps': authorisedByGps,
-            'txnStatCode': txnStatCode,
-            'procCode': procCode,
-            'txnCcy': txnCcy,
-            'respCodeDe39': respCodeDe39
-        });
-        const [err, response] = await to(gpsTransaction(xml));
-        if (response) {
-            expect(response.status).to.equal(200);
-            const jsonObject = JSON.parse(toJson(response.data));
-            const responseStatus = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Responsestatus'];
-            const acknowledgement = jsonObject['soap:Envelope']['soap:Body']['GetTransactionResponse']['GetTransactionResult']['Acknowledgement'];
-            expect(responseStatus).to.equal('00');
-            expect(acknowledgement).to.equal('1');
-            return {
-                xml
-            };
-        } else if (err) {
-            throw new Error(`${err}`);
-        }
-    }
-
-    launchHayApp() {
-        driver.execute('mobile: launchApp', {bundleId: 'com.hay.app'});
-    }
-
-    getCurrencyFormatter(value) {
-        const formatter = new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-        })
-
-        return formatter.format(value)
+    launchMyTApp() {
+        driver.execute('mobile: launchApp', {bundleId: 'com.myt.app'});
     }
 
     cleanCommaAndSpaces(value) {
