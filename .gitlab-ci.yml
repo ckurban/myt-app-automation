@@ -1,50 +1,41 @@
-.job_template: &test_definition
-    before_script:
-        - chmod +x ./setup_env.sh
-        - ./setup_env.sh
+image: node:8.10
 
+before_script:
+    - node -v
 
-image: node:10
+stages:
+    - test-automation
+    - allure
+    - deploy
 
-test-integration:
-    stage: test
-    when: manual
-    <<: *test_definition
+e2e:chrome: &e2e
+    stage: test-automation
+    services:
+        - selenium/standalone-chrome
+    variables:
+        BROWSERSTACK_HAYUSER: charygurbanov1
+        BROWSERSTACK_HAYKEY: EX9TyHrxzppmrwV2mMVn
+        YOPMAIL_URL: https://yopmail.com/en/
     script:
         - npm install
-        - npm run dev-android-bs
-        - npm run merge-reports
-
+        - npm run staging-android-bs1
     artifacts:
+        when: always
         paths:
-            - ./test-report/junitReport/merged-test-results.xml
-        expire_in: 1 day
-        reports:
-            junit:
-                - ./test-report/junitReport/merged-test-results.xml
+            - allure-results/
 
-test-staging:
-    stage: test
-    when: manual
-    <<: *test_definition
+allure_report:
+    stage: allure
+    when: always
+    image: timbru31/java-node
+    dependencies:
+        - e2e:chrome
     script:
         - npm install
-        - npm run staging-android-bs
-        - npm run merge-reports
+        - npx allure generate allure-results -o allure-report #change allure command specific to your framework
     artifacts:
+        when: always
         paths:
-            - ./test-report/junitReport/merged-test-results.xml
-        expire_in: 1 day
-        reports:
-            junit:
-                - ./test-report/junitReport/merged-test-results.xml
+            - allure-report/
+            - allure-report/index.html
 
-merge:
-    stage: test
-    <<: *test_definition
-    script:
-        - npm install
-        - npm run staging-android-bs
-        - npm run merge-reports
-    only:
-        - merge_requests

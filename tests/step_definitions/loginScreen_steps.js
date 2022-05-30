@@ -5,6 +5,19 @@ import helper from '../utils/helper';
 import webView from '../utils/webView';
 import {expect} from 'chai';
 
+Given(/^I am on dummy page/, () => {
+//    Skip the line
+});
+
+When(/^Do nothing/, () => {
+//    Skip the line
+});
+
+Then(/^Check nothing/, () => {
+//    Skip the line
+});
+
+
 Given(/^I am on MyT app login page$/, () => {
     if (driver.isIOS) {
         driver.updateSettings({snapshotMaxDepth: process.env.DEFAULT_ELEMENT_100_LEVEL_DEPTH});
