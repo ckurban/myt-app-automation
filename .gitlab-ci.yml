@@ -21,19 +21,3 @@ e2e:test: &e2e
         when: always
         paths:
             - allure-results/
-
-allure_report:
-    stage: allure
-    when: always
-    image: timbru31/java-node
-    dependencies:
-        - e2e:test
-    script:
-        - npm install
-        - npx allure generate allure-results -o allure-report #change allure command specific to your framework
-    artifacts:
-        when: always
-        paths:
-            - allure-report/
-            - allure-report/index.html
-
