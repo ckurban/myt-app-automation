@@ -1,12 +1,41 @@
 @regression @login
 Feature: Login Positive
-
-    Background:
-        Given I am on dummy page
-#        Given I am on MyT app login page
+    The user should be able to login
 
     @smoke
-    Scenario: User logs in with valid email and password
-        When Do nothing
-        Then Check nothing
-#        And I reset app
+    Scenario: Successful login in with valid email and password
+       Given Login screen is displayed
+        When I enter valid passcode 1 time to login to my account
+        Then Log in button is enabled
+        And  Biometric feature is available in the phone"
+        When Log in button is clicked
+        Then Biometric feature enabling pop-up is displayed
+        When Confirmation button is clicked
+        Then User is logged in and biometric login is enabled in the app
+        When Rejection button is clicked
+        Then User is logged in and biometric login is disabled in the app
+        When User is logged in
+        Then No vehicles are assigned to the account
+        And Empty Car Section is displayed
+
+        
+    @smoke
+    Scenario: Successful login in with biometrics
+       Given Login screen is displayed
+        When All the input fields are properly filled and validated
+        Then Log in button is enabled
+        And  Biometric feature is available in the phone"
+        When Log in button is clicked
+        Then Biometric feature enabling pop-up is displayed
+        When Confirmation button is clicked
+        Then User is logged in and biometric login is enabled in the app
+        When Rejection button is clicked
+        Then User is logged in and biometric login is disabled in the app
+        When User is logged in
+        Then No vehicles are assigned to the account
+        And Empty Car Section is displayed
+
+
+
+
+
