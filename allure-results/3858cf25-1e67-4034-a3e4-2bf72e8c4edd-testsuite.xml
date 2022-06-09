@@ -1,0 +1,153 @@
+<?xml version='1.0'?>
+<ns2:test-suite xmlns:ns2='urn:model.allure.qatools.yandex.ru' start='1654086221638' stop='1654086221953'>
+    <name>Login Positive: Successful login in with valid email and password</name>
+    <title>Login Positive: Successful login in with valid email and password</title>
+    <test-cases>
+        <test-case start='1654086221638' status='passed' stop='1654086221640'>
+            <name>Hook</name>
+            <title>Hook</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='R3CT407T6ET-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1654086221640' status='broken' stop='1654086221941'>
+            <name>Given I am on MyT app login page</name>
+            <title>Given I am on MyT app login page</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='R3CT407T6ET-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+            <failure>
+                <message>Appium error: Locator Strategy 'css selector' is not supported for this session</message>
+                <stack-trace>Error: Appium error: Locator Strategy 'css selector' is not supported for this session
+                    at processTicksAndRejections (internal/process/task_queues.js:89:5)
+                    at $ (/Users/charlie.kurban/dev/tyt/myt-app-automation/node_modules/@wdio/runner/build/index.js:189:36)
+                    at MainScreen.getStartedLink (/Users/charlie.kurban/dev/tyt/myt-app-automation/tests/screenobjects/main.screen.js:38:16)
+                    at World.&lt;anonymous> (/Users/charlie.kurban/dev/tyt/myt-app-automation/tests/step_definitions/loginScreen_steps.js:29:29)</stack-trace>
+            </failure>
+        </test-case>
+        <test-case start='1654086221941' status='pending' stop='1654086221941'>
+            <name>When I enter login feature email ID</name>
+            <title>When I enter login feature email ID</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='R3CT407T6ET-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1654086221942' status='pending' stop='1654086221942'>
+            <name>When I enter valid passcode 1 time to login to my account</name>
+            <title>When I enter valid passcode 1 time to login to my account</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='R3CT407T6ET-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1654086221942' status='pending' stop='1654086221942'>
+            <name>Then I tap on Log in button on login screen</name>
+            <title>Then I tap on Log in button on login screen</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='R3CT407T6ET-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1654086221942' status='pending' stop='1654086221942'>
+            <name>And I allow location permission if shows up</name>
+            <title>And I allow location permission if shows up</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='R3CT407T6ET-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1654086221942' status='pending' stop='1654086221942'>
+            <name>Then I tap on Skip button on activation screen</name>
+            <title>Then I tap on Skip button on activation screen</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='R3CT407T6ET-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1654086221942' status='undefined'>
+            <name>And Empty Car Section is displayed</name>
+            <title>And Empty Car Section is displayed</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='R3CT407T6ET-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1654086221942' status='pending' stop='1654086221942'>
+            <name>And Empty Car Section is displayed (undefined step)</name>
+            <title>And Empty Car Section is displayed (undefined step)</title>
+            <labels/>
+            <parameters/>
+            <steps/>
+            <attachments/>
+            <failure>
+                <message>Test ignored</message>
+                <stack-trace>undefined</stack-trace>
+            </failure>
+        </test-case>
+        <test-case start='1654086221943' status='passed' stop='1654086221943'>
+            <name>Hook</name>
+            <title>Hook</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='R3CT407T6ET-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+    </test-cases>
+</ns2:test-suite>

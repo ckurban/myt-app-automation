@@ -2,30 +2,17 @@ import AppScreen from './app.screen';
 import NativeAlert from '../utils/native/NativeAlert';
 
 const SELECTORS = {
-    LOGIN_SCREEN: '~Login-screen',
+    LOGIN_SCREEN: 'id=app.mytoyota.toyota.com.mytoyota:id/Onboarding_Container',
     YOUVE_GOT_MAIL_TEXT: `~You’ve got mail`,
     OPEN_EMAIL_CLIENT_BUTTON: `~Open mail button`,
     GMAIL_SUBJECT_FIELD: '~com.google.android.gm:id/subject',
     GMAIL_OPTION: '//hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.ScrollView/android.widget.ListView/android.widget.LinearLayout/android.widget.LinearLayout[3]/android.widget.FrameLayout/android.widget.ImageView',
-    LOGIN_BUTTON: '~button-LOGIN',
     LOGOUT_LINK: '~Logout link',
     SIGN_UP_BUTTON: '~button-SIGN UP',
     CONTINUE_BUTTON: '~Continue button',
-    INPUT: '~Email input',
-    EMAIL_INPUT_FORGOTTEN_PASSWORD: '~Enter your email address input',
-    ERROR_TEXT_EMAIL: '~Email input_Error',
-    ERROR_TEXT_PASSCODE: '//android.widget.TextView[3]',
-    REPEAT_PASSWORD: '~',
-    FORGOTTEN_PASSWORD_LINK: '~Forgotten passcode link',
-    FORGOTTEN_PASSWORD_NEXT_BUTTON: `~Next button`,
-    FORGOTTEN_PASSWORD_OPEN_EMAIL_BUTTON: `~Open mail app button content`,
-    FORGOTTEN_PASSWORD_EMAIL_IS_GOOD: `~Next Button`,
-    URL_LINK: `a[id='hay-app-link']`,
-    NO_EMAIL_RECEIVED_LINK: `//android.view.ViewGroup[@content-desc="I haven’t got the email link"]`,
-    RESEND_SMS_LINK: '~Resend SMS link',
-    PHONE_CHANGED_LINK: '~Phone Changed link',
-    CHAT_BUTTON: `~Chat Button text`,
-    RESEND_EMAIL_BUTTON: `~Resend email button content`
+    INPUT: 'id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_EmailInputField',
+    PASSWORD: 'id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_PasswordInputField',
+
 
 };
 
@@ -58,12 +45,16 @@ class LoginScreen extends AppScreen {
         return $(SELECTORS.SIGN_UP_BUTTON);
     }
 
-    get continueButton() {
-        return $(SELECTORS.CONTINUE_BUTTON);
-    }
+    // get loginButton() {
+    //     return $(SELECTORS.CONTINUE_BUTTON);
+    // }
 
     get emailInput() {
         return $(SELECTORS.INPUT);
+    }
+
+    get passwordInput() {
+        return $(SELECTORS.PASSWORD);
     }
 
     get emailInputForgottenPassword() {
@@ -107,6 +98,10 @@ class LoginScreen extends AppScreen {
     }
 
     get forgottenPasswordEmailButton() {
+        return $(SELECTORS.FORGOTTEN_PASSWORD_EMAIL_IS_GOOD);
+    }
+
+    get allowLocationPermissionButton() {
         return $(SELECTORS.FORGOTTEN_PASSWORD_EMAIL_IS_GOOD);
     }
 

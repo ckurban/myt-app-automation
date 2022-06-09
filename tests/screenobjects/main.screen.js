@@ -7,7 +7,7 @@ const SELECTORS = {
     LETS_GO_BUTTON: '~Sign me up button',
     INPUT: '~text-emailAddressInput',
     INPUT_TEXT: '~emailAddressInput-text-result',
-    LOGIN_LINK: '~Already have an account link',
+    GET_STARTED_LINK: 'id=app.mytoyota.toyota.com.mytoyota:id/Onboarding_Continue',
     CREATE_ACCOUNT_BUTTON: '~Create account button',
 
     SWITCH: '~switch',
@@ -19,7 +19,7 @@ const SELECTORS = {
 
 class MainScreen extends AppScreen {
     constructor() {
-        super(SELECTORS.LOGIN_LINK);
+        super(SELECTORS.GET_STARTED_LINK);
     }
 
     get letsGoButton() {
@@ -34,8 +34,8 @@ class MainScreen extends AppScreen {
         return $(SELECTORS.INPUT_TEXT);
     }
 
-    get loginLink() {
-        return $(SELECTORS.LOGIN_LINK);
+    get getStartedLink() {
+        return $(SELECTORS.GET_STARTED_LINK);
     }
 
     get switch() {

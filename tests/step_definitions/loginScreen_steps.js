@@ -1,6 +1,7 @@
 import {Given, Then, When} from 'cucumber';
 import MainScreen from '../screenobjects/main.screen';
 import LoginScreen from '../screenobjects/login.screen';
+import ActivationScreen from '../screenobjects/activation.screen';
 import helper from '../utils/helper';
 import webView from '../utils/webView';
 import {expect} from 'chai';
@@ -25,15 +26,12 @@ Given(/^I am on MyT app login page$/, () => {
         //Accept all iOS alerts automatically if they pop up. This includes privacy access permission alerts (e.g., location, contacts, photos). Default is false.
         driver.updateSettings({autoAcceptAlerts: true});
     }
-    if (LoginScreen.logoutLink.isDisplayed() === true) {
-        helper.click(LoginScreen.logoutLink);
-    }
-    helper.click(MainScreen.loginLink);
+    helper.click(MainScreen.getStartedLink);
 });
 
 Given(/^I am on login passcode screen/, () => {
-    helper.waitForIsShown(SignUpScreen.passcodeInput);
-    expect(SignUpScreen.passcodeInput.isDisplayed()).to.equal(true);
+    helper.waitForIsShown(LoginScreen.passwordInput);
+    expect(LoginScreen.passwordInput.isDisplayed()).to.equal(true);
 });
 
 Given(/^I tap on "Log into a different account" link on login passcode screen/, () => {
@@ -54,10 +52,6 @@ When(/^I enter (.+) feature email ID$/, (email) => {
     helper.enterEmailToEmailInputField(email);
     helper.setCurrentTimeStamp();
     driver.pause((Math.floor(Math.random() * 6) + 1) * 1000);
-    if (driver.isAndroid) {
-        helper.click(LoginScreen.continueButton);
-    }
-    helper.waitForIsShown(LoginScreen.openEmailClientButton);
 });
 
 When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, (email) => {
@@ -65,7 +59,7 @@ When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, (email) =
     helper.enterEmailToEmailInputField(email);
     helper.setCurrentTimeStamp();
     if (email === 'valid') {
-        helper.click(LoginScreen.continueButton);
+        helper.click(LoginScreen.loginButton);
         helper.waitForIsShown(LoginScreen.openEmailClientButton);
     } else if (email === 'valid resend') {
         helper.click(LoginScreen.resendEmailButton);
@@ -74,19 +68,27 @@ When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, (email) =
         if (driver.isAndroid) {
             helper.click(LoginScreen.forgottenPasswordNextButton);
             helper.waitForIsEnabled(LoginScreen.forgottenPasswordOpenEmail);
-            driver.pause(DEFAULT_PAUSE_TIME_10000_MILLISECOND);
         }
     }
-    driver.pause(DEFAULT_PAUSE_TIME_2000_MILLISECOND);
 });
 
-When(/^I click on Continue button on (.*)$/, (page) => {
-    if (page.trim() === 'email page') {
+When(/^I tap on Log in button on (.*)$/, (page) => {
+    if (page.trim().toLowerCase() === 'email page') {
         helper.waitForIsShown(LoginScreen.forgottenPasswordEmailButton);
         helper.click(LoginScreen.forgottenPasswordEmailButton);
     } else {
-        helper.click(LoginScreen.continueButton);
+        helper.click(LoginScreen.loginButton);
     }
+});
+
+When(/^I allow location permission if shows up$/, () => {
+    if (LoginScreen.allowLocationPermissionButton.isDisplayed()) {
+        helper.click(LoginScreen.allowLocationPermissionButton);
+    }
+});
+
+When(/^I tap on Skip button on activation screen$/, () => {
+    helper.click(ActivationScreen.skipButton);
 });
 
 Then(/^I get magic link$/, async () => {
@@ -132,7 +134,7 @@ Then(/^I click on magic link to login to my account$/, () => {
 
     } else {
         driver.startActivity('com.android.chrome', 'com.google.android.apps.chrome.Main');
-        driver.pause(DEFAULT_PAUSE_TIME_5000_MILLISECOND);
+        driver.pause(process.env.DEFAULT_PAUSE_TIME_5000_MILLISECOND);
         webView.waitForWebsiteLoaded(helper.magicLink);
     }
     webView.switchToNativeContext();
@@ -140,25 +142,25 @@ Then(/^I click on magic link to login to my account$/, () => {
 
 Then(/^I enter (valid|invalid) passcode (.+) time to login to my account$/, (condition, attempt) => {
     if (condition === 'valid') {
-        helper.click(SignUpScreen.passcodeInput);
+        helper.click(LoginScreen.passwordInput);
         helper.waitUntilKeyboardIsShown();
         if (driver.isIOS) {
-            helper.waitForIsEnabled(SignUpScreen.passcodeInput);
-            SignUpScreen.passcodeInput.addValue(process.env.HAY_AUTO_USER_PASSCODE);
+            helper.waitForIsEnabled(LoginScreen.passwordInput);
+            LoginScreen.passwordInput.addValue(process.env.HAY_AUTO_USER_PASSCODE);
             helper.iosAllowNotifications();
         } else {
             helper.androidPressKeyCode(process.env.HAY_AUTO_USER_PASSCODE);
         }
     } else {
-        helper.click(SignUpScreen.passcodeInput);
+        helper.click(LoginScreen.passwordInput);
         helper.waitUntilKeyboardIsShown();
         if (driver.isIOS) {
-            SignUpScreen.passcodeInput.addValue(HAY_AUTO_USER_INVALID_PASSCODE);
+            LoginScreen.passwordInput.addValue(HAY_AUTO_USER_INVALID_PASSCODE);
         } else {
             helper.androidPressKeyCode(HAY_AUTO_USER_INVALID_PASSCODE);
         }
     }
-    helper.tapOnNoThanksLinkIfDisplayed();
+    helper.hideKeyboardIfOpen();
 });
 
 Then(/^I click the "I've forgotten my passcode" link on the screen$/, () => {
@@ -176,7 +178,6 @@ Then(/^I click on "I've changed my number" link on the screen$/, () => {
 });
 
 Then(/^I should see invalid (passcode|attempt) error message$/, (errorType) => {
-    driver.pause(DEFAULT_PAUSE_TIME_2000_MILLISECOND);
     LoginScreen.passcodeErrorText.waitForDisplayed(DEFAULT_POLL_INTERVAL_SECOND * 1000);
     helper.waitForIsShown(LoginScreen.passcodeErrorText);
     let actualText = LoginScreen.passcodeErrorText.getText();
@@ -192,9 +193,8 @@ Then(/^I should see invalid email error message for below written invalid emails
         for (let count = 0; count < subarray.length; count++) {
             helper.setUserEmail(subarray[count]);
             helper.enterEmailToEmailInputField(subarray[count]);
-            driver.pause(DEFAULT_PAUSE_TIME_2000_MILLISECOND);
-            helper.click(LoginScreen.continueButton);
-            helper.click(LoginScreen.continueButton);
+            helper.click(LoginScreen.loginButton);
+            helper.click(LoginScreen.loginButton);
         }
     });
     expect(LoginScreen.emailErrorText.getText()).to.equal(EMAIL_VALIDATION_ERROR_MESSAGE);
@@ -207,8 +207,4 @@ Then(/^I wait for (.*) seconds$/, (timeToWait) => {
 
 Then(/^I click on Start chat button on the screen$/, () => {
     helper.click(LoginScreen.startChatButton);
-});
-
-Then(/^I should be brought to the Chat screen$/, () => {
-    helper.waitForIsShown(ChatScreen.chatInput);
 });

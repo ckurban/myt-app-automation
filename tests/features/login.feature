@@ -4,22 +4,15 @@ Feature: Login Positive
 
     @smoke
     Scenario: Successful login in with valid email and password
-       Given Login screen is displayed
+       Given I am on MyT app login page
+        When I enter login feature email ID
         When I enter valid passcode 1 time to login to my account
-        Then Log in button is enabled
-        And  Biometric feature is available in the phone"
-        When Log in button is clicked
-        Then Biometric feature enabling pop-up is displayed
-        When Confirmation button is clicked
-        Then User is logged in and biometric login is enabled in the app
-        When Rejection button is clicked
-        Then User is logged in and biometric login is disabled in the app
-        When User is logged in
-        Then No vehicles are assigned to the account
+        Then I tap on Log in button on login screen
+        And  I allow location permission if shows up
+        Then I tap on Skip button on activation screen
         And Empty Car Section is displayed
 
-        
-    @smoke
+
     Scenario: Successful login in with biometrics
        Given Login screen is displayed
         When All the input fields are properly filled and validated

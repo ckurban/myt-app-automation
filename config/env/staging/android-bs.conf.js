@@ -38,7 +38,7 @@ exports.config = merge(main.config, {
 
     specFileRetries: 0,
     specFileRetriesDelay: 60,
-    logLevel: 'error', // trace | debug | info | warn | error | silent
+    logLevel: 'info', // trace | debug | info | warn | error | silent
 
     // ============ Capabilities ============
 
@@ -51,7 +51,7 @@ exports.config = merge(main.config, {
             'real_mobile': 'true',
             'project': 'Mobile',
             'build': 'Android',
-            'name': `CI/CD Dry Run`,
+            'name': `Login`,
             'noReset': false,
             'fullReset': true,
             'clearSystemFiles': true,

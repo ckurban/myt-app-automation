@@ -2,34 +2,34 @@ import AppScreen from './app.screen';
 
 const SELECTORS = {
     HOME_TAB: '~Tab Home button',
-    PAYMENTS_TAB: '~Tab Payments button',
-    INSIGHTS_TAB: '~Tab Insights button',
-    SETTINGS_TAB: '~Tab Settings button',
+    LIST_TAB: '~Tab List button',
+    NOTIFICATION_TAB: '~Tab Notification button',
+    CHAT_TAB: '~Tab Chat button',
     ACCOUNTS_TAB: '~Tab Accounts button',
 };
 
 class NavigationScreen extends AppScreen {
     constructor() {
-        super(SELECTORS.HOME_SCREEN);
+        super(SELECTORS.HOME_TAB);
     }
 
-    get homeTab() {
+    get car() {
         return $(SELECTORS.HOME_TAB);
     }
 
-    get paymentsTab() {
-        return $(SELECTORS.PAYMENTS_TAB);
+    get list() {
+        return $(SELECTORS.LIST_TAB);
     }
 
-    get insightsTab() {
-        return $(SELECTORS.INSIGHTS_TAB);
+    get notification() {
+        return $(SELECTORS.NOTIFICATION_TAB);
     }
 
-    get settingsTab() {
-        return $(SELECTORS.SETTINGS_TAB);
+    get chat() {
+        return $(SELECTORS.CHAT_TAB);
     }
 
-    get accountsTab() {
+    get user() {
         return $(SELECTORS.ACCOUNTS_TAB);
     }
 }
