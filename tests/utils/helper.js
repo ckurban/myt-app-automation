@@ -378,14 +378,11 @@ class Helper {
             this.click(LoginScreen.emailInput);
             LoginScreen.emailInput.setValue(this.userEmail);
         } else {
-            // this.click(LoginScreen.emailInput);
+            this.click(LoginScreen.emailInput);
             this.clearValue(LoginScreen.emailInput);
             this.click(LoginScreen.emailInput);
             driver.pause(2000);
-            // this.hideKeyboardIfOpen();
-            LoginScreen.emailInput.elementSendKeys(this.userEmail).perform();
-            // driver.execute('mobile:type')
-            // this.setValue(LoginScreen.emailInput, this.userEmail)
+            this.setValue(LoginScreen.emailInput, this.userEmail)
             // LoginScreen.emailInput.setValue(this.userEmail);
         }
         this.hideKeyboardIfOpen();
