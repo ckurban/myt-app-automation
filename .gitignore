@@ -32,3 +32,5 @@ test-report/appium-logs
 /local.log
 /wdio-appium.log
 /.env.test
+/.env.staging
+.env*
