@@ -5,6 +5,7 @@ Feature: Login Positive
     @smoke
     Scenario: Successful login in with valid email and password
        Given I am on MyT app login page
+        And  I skip app warning if shows up
         When I enter login feature email ID
         When I enter valid passcode 1 time to login to my account
         Then I tap on Log in button on login screen

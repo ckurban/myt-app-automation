@@ -19,6 +19,7 @@ const SELECTORS = {
     SIGN_UP_BUTTON: 'id=app.mytoyota.toyota.com.mytoyota:id/S_TextViwContainer',
     SIGN_UP_TEXT: 'id=app.mytoyota.toyota.com.mytoyota:id/S_TextView',
     SIGN_UP_ICON_BUTTON: 'id=app.mytoyota.toyota.com.mytoyota:id/S_ImageView',
+    ISSUE_MODAL_BUTTON:'id=app.mytoyota.toyota.com.mytoyota:id/Dialog_Action_Positive',
     APP_VERSION: 'id=app.mytoyota.toyota.com.mytoyota:id/Text_Version',
 };
 
@@ -101,6 +102,10 @@ class LoginScreen extends AppScreen {
 
     get saveEnvSelectionButton () {
         return $(SELECTORS.SAVE_ENV_BUTTON);
+    }
+
+    get issueModalButton () {
+        return $(SELECTORS.ISSUE_MODAL_BUTTON);
     }
 
 }

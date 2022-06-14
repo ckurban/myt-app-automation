@@ -77,6 +77,12 @@ When(/^I allow location permission if shows up$/, () => {
     }
 });
 
+When(/^I skip app warning if shows up$/, () => {
+    if (LoginScreen.issueModalButton.isDisplayed()) {
+        helper.click(LoginScreen.issueModalButton);
+    }
+});
+
 When(/^I tap on Skip button on activation screen$/, () => {
     helper.waitForIsShown(HomeScreen.closeButton)
     helper.click(HomeScreen.closeButton)
