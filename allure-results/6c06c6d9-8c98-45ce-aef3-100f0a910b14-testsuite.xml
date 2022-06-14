@@ -1,0 +1,139 @@
+<?xml version='1.0'?>
+<ns2:test-suite xmlns:ns2='urn:model.allure.qatools.yandex.ru' start='1655194585498' stop='1655194585845'>
+    <name>Login Positive: Successful login in with valid email and password</name>
+    <title>Login Positive: Successful login in with valid email and password</title>
+    <test-cases>
+        <test-case start='1655194585499' status='passed' stop='1655194585501'>
+            <name>Hook</name>
+            <title>Hook</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='samsung galaxy s22-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1655194585501' status='broken' stop='1655194585834'>
+            <name>Given I am on MyT app login page</name>
+            <title>Given I am on MyT app login page</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='samsung galaxy s22-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+            <failure>
+                <message>DEFAULT_TIMEOUT_MILLISECOND is not defined</message>
+                <stack-trace>ReferenceError: DEFAULT_TIMEOUT_MILLISECOND is not defined
+                    at OnboardingScreen.waitForIsShown (/Users/M.Jebri/Documents/testing/myt-app-automation/tests/screenobjects/app.screen.js:13:50)
+                    at World.&lt;anonymous> (/Users/M.Jebri/Documents/testing/myt-app-automation/tests/step_definitions/loginScreen_steps.js:31:22)</stack-trace>
+            </failure>
+        </test-case>
+        <test-case start='1655194585834' status='pending' stop='1655194585835'>
+            <name>When I enter login feature email ID</name>
+            <title>When I enter login feature email ID</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='samsung galaxy s22-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1655194585835' status='pending' stop='1655194585835'>
+            <name>When I enter valid passcode 1 time to login to my account</name>
+            <title>When I enter valid passcode 1 time to login to my account</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='samsung galaxy s22-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1655194585836' status='pending' stop='1655194585836'>
+            <name>Then I tap on Log in button on login screen</name>
+            <title>Then I tap on Log in button on login screen</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='samsung galaxy s22-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1655194585836' status='pending' stop='1655194585836'>
+            <name>And I allow location permission if shows up</name>
+            <title>And I allow location permission if shows up</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='samsung galaxy s22-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1655194585836' status='pending' stop='1655194585836'>
+            <name>Then I tap on Skip button on activation screen</name>
+            <title>Then I tap on Skip button on activation screen</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='samsung galaxy s22-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1655194585836' status='pending' stop='1655194585836'>
+            <name>And Empty Car Section is displayed</name>
+            <title>And Empty Car Section is displayed</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='samsung galaxy s22-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+        <test-case start='1655194585837' status='passed' stop='1655194585837'>
+            <name>Hook</name>
+            <title>Hook</title>
+            <labels>
+                <label name='language' value='javascript'/>
+                <label name='framework' value='wdio'/>
+                <label name='thread' value='0-0'/>
+            </labels>
+            <parameters>
+                <parameter kind='argument' name='device' value='samsung galaxy s22-12.0'/>
+            </parameters>
+            <steps/>
+            <attachments/>
+        </test-case>
+    </test-cases>
+</ns2:test-suite>

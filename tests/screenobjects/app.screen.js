@@ -10,7 +10,7 @@ export default class AppScreen {
      * @return {boolean}
      */
     waitForIsShown(isShown = true) {
-        return $(this.selector).waitForDisplayed(DEFAULT_TIMEOUT_MILLISECOND, !isShown);
+        return $(this.selector).waitForDisplayed(process.env.DEFAULT_TIMEOUT_MILLISECOND, !isShown);
     }
 
     /**
@@ -20,6 +20,6 @@ export default class AppScreen {
      * @return {boolean}
      */
     waitForIsEnabled(isEnabled = true) {
-        return $(this.selector).waitForEnabled(DEFAULT_TIMEOUT_MILLISECOND, !isEnabled);
+        return $(this.selector).waitForEnabled(process.env.DEFAULT_TIMEOUT_MILLISECOND, !isEnabled);
     }
 }

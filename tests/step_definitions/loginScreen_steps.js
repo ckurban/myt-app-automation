@@ -1,6 +1,8 @@
 import {Given, Then, When} from 'cucumber';
-import MainScreen from '../screenobjects/main.screen';
+import OnboardingScreen from '../screenobjects/onboarding.screen';
 import LoginScreen from '../screenobjects/login.screen';
+import HomeScreen from '../screenobjects/home.screen';
+import AddCarScreen from '../screenobjects/addCar.screen';
 import ActivationScreen from '../screenobjects/activation.screen';
 import helper from '../utils/helper';
 import webView from '../utils/webView';
@@ -26,7 +28,10 @@ Given(/^I am on MyT app login page$/, () => {
         //Accept all iOS alerts automatically if they pop up. This includes privacy access permission alerts (e.g., location, contacts, photos). Default is false.
         driver.updateSettings({autoAcceptAlerts: true});
     }
-    helper.click(MainScreen.getStartedLink);
+    OnboardingScreen.waitForIsShown(true);
+    helper.waitForIsShown(OnboardingScreen.animation);
+    helper.waitForIsShown(OnboardingScreen.title);
+    helper.click(OnboardingScreen.getStartedButton);
 });
 
 Given(/^I am on login passcode screen/, () => {
@@ -35,23 +40,13 @@ Given(/^I am on login passcode screen/, () => {
 });
 
 Given(/^I tap on "Log into a different account" link on login passcode screen/, () => {
-    helper.click(LoginScreen.logoutLink);
+    // helper.click(LoginScreen.logoutLink);
 });
 
 When(/^I enter (.+) feature email ID$/, (email) => {
-    switch (email.toLowerCase().trim()) {
-        case 'login':
-            helper.setUserEmail(process.env.REGISTERED_USER_EMAIL);
-            break;
-
-        default:
-            helper.setUserEmail(process.env.REGISTERED_USER_EMAIL);
-            break;
-    }
-
-    helper.enterEmailToEmailInputField(email);
-    helper.setCurrentTimeStamp();
-    driver.pause((Math.floor(Math.random() * 6) + 1) * 1000);
+    helper.click(LoginScreen.emailInput);
+    helper.setValue(LoginScreen.emailInput,process.env.REGISTERED_USER_EMAIL);
+    helper.hideKeyboardIfOpen()
 });
 
 When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, (email) => {
@@ -73,92 +68,40 @@ When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, (email) =
 });
 
 When(/^I tap on Log in button on (.*)$/, (page) => {
-    if (page.trim().toLowerCase() === 'email page') {
-        helper.waitForIsShown(LoginScreen.forgottenPasswordEmailButton);
-        helper.click(LoginScreen.forgottenPasswordEmailButton);
-    } else {
-        helper.click(LoginScreen.loginButton);
-    }
+    helper.click(LoginScreen.loginButton);
 });
 
 When(/^I allow location permission if shows up$/, () => {
-    if (LoginScreen.allowLocationPermissionButton.isDisplayed()) {
-        helper.click(LoginScreen.allowLocationPermissionButton);
+    if (HomeScreen.allowLocationPermissionButton.isDisplayed()) {
+        helper.click(HomeScreen.allowLocationPermissionButton);
     }
 });
 
 When(/^I tap on Skip button on activation screen$/, () => {
-    helper.click(ActivationScreen.skipButton);
+    helper.waitForIsShown(HomeScreen.closeButton)
+    helper.click(HomeScreen.closeButton)
 });
 
-Then(/^I get magic link$/, async () => {
-    let htmlBody = await helper.getLatestEmail();
-    helper.setMagicLink(htmlBody);
+When(/^Empty Car Section is displayed$/, () => {
+    helper.waitForIsShown(AddCarScreen.addCarButton)
 });
 
-Then(/^I click on magic link to login to my account$/, () => {
-    if (driver.isIOS) {
-        // Launch Safari to open the magic link
-        driver.execute('mobile: launchApp', {bundleId: 'com.apple.mobilesafari'});
+When(/^I tap on (.*) bottom nav bar$/, (page) => {
+});
 
-        if (driver.isIOS) {
-            // Launch Safari to open the deep link
-            driver.execute('mobile: launchApp', {bundleId: 'com.apple.mobilesafari'});
-
-            // Add the deep link url in Safari in the `URL`-field
-            // This can be 2 different elements, or the button, or the text field
-            // Use the predicate string because  the accessibility label will return 2 different types
-            // of elements making it flaky to use. With predicate string we can be more precise
-            const urlButtonSelector = 'type == \'XCUIElementTypeButton\' && name CONTAINS \'URL\'';
-            const urlFieldSelector = 'type == \'XCUIElementTypeTextField\' && name CONTAINS \'URL\'';
-            const urlButton = $(`-ios predicate string:${urlButtonSelector}`);
-            const urlField = $(`-ios predicate string:${urlFieldSelector}`);
-
-            // Wait for the url button to appear and click on it so the text field will appear
-            // iOS 13 now has the keyboard open by default because the URL field has focus when opening the Safari browser
-            if (!driver.isKeyboardShown()) {
-                urlButton.waitForDisplayed({timeout: DEFAULT_TIMEOUT_MILLISECOND});
-                urlButton.click();
-            }
-
-            // Submit the url and add a break
-            urlField.setValue(`${helper.magicLink}\uE007`);
-
-            // Wait for the notification and accept it
-            const openSelector = 'type == \'XCUIElementTypeButton\' && name CONTAINS \'Open\'';
-            const openButton = $(`-ios predicate string:${openSelector}`);
-            openButton.waitForDisplayed({timeout: DEFAULT_TIMEOUT_MILLISECOND});
-
-            return openButton.click();
-        }
-
-    } else {
-        driver.startActivity('com.android.chrome', 'com.google.android.apps.chrome.Main');
-        driver.pause(process.env.DEFAULT_PAUSE_TIME_5000_MILLISECOND);
-        webView.waitForWebsiteLoaded(helper.magicLink);
-    }
-    webView.switchToNativeContext();
+When(/^I logout from the app$/, (page) => {
 });
 
 Then(/^I enter (valid|invalid) passcode (.+) time to login to my account$/, (condition, attempt) => {
     if (condition === 'valid') {
         helper.click(LoginScreen.passwordInput);
         helper.waitUntilKeyboardIsShown();
-        if (driver.isIOS) {
-            helper.waitForIsEnabled(LoginScreen.passwordInput);
-            LoginScreen.passwordInput.addValue(process.env.HAY_AUTO_USER_PASSCODE);
-            helper.iosAllowNotifications();
-        } else {
-            helper.androidPressKeyCode(process.env.HAY_AUTO_USER_PASSCODE);
-        }
+        helper.setValue(LoginScreen.passwordInput,process.env.REGISTERED_USER_PASSWORD);
+        
     } else {
         helper.click(LoginScreen.passwordInput);
         helper.waitUntilKeyboardIsShown();
-        if (driver.isIOS) {
-            LoginScreen.passwordInput.addValue(HAY_AUTO_USER_INVALID_PASSCODE);
-        } else {
-            helper.androidPressKeyCode(HAY_AUTO_USER_INVALID_PASSCODE);
-        }
+        helper.setValue(LoginScreen.passwordInput,process.env.INVALID_USER_PASSWORD);
     }
     helper.hideKeyboardIfOpen();
 });

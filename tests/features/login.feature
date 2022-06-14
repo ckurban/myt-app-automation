@@ -11,6 +11,8 @@ Feature: Login Positive
         And  I allow location permission if shows up
         Then I tap on Skip button on activation screen
         And Empty Car Section is displayed
+        # Then I tap on myProfile bottom nav bar
+        # And I logout from the app
 
 
     Scenario: Successful login in with biometrics

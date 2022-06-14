@@ -1,129 +1,108 @@
 import AppScreen from './app.screen';
-import NativeAlert from '../utils/native/NativeAlert';
 
 const SELECTORS = {
-    LOGIN_SCREEN: 'id=app.mytoyota.toyota.com.mytoyota:id/Onboarding_Container',
-    YOUVE_GOT_MAIL_TEXT: `~You’ve got mail`,
-    OPEN_EMAIL_CLIENT_BUTTON: `~Open mail button`,
-    GMAIL_SUBJECT_FIELD: '~com.google.android.gm:id/subject',
-    GMAIL_OPTION: '//hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.ScrollView/android.widget.ListView/android.widget.LinearLayout/android.widget.LinearLayout[3]/android.widget.FrameLayout/android.widget.ImageView',
-    LOGOUT_LINK: '~Logout link',
-    SIGN_UP_BUTTON: '~button-SIGN UP',
-    CONTINUE_BUTTON: '~Continue button',
-    INPUT: 'id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_EmailInputField',
-    PASSWORD: 'id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_PasswordInputField',
-
-
+    LOGIN_SCREEN: 'id=app.mytoyota.toyota.com.mytoyota:id/Login_Content',
+    TITLE: 'id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_TitleText',
+    DESCRIPTION: 'id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_DescriptionText',
+    PREVIEW_ENV:'id=app.mytoyota.toyota.com.mytoyota:id/EnvironmentItemBackend_Container',
+    SAVE_ENV_BUTTON:'id=app.mytoyota.toyota.com.mytoyota:id/S_CardView',
+    EMAIL_LABEL: '(//android.widget.TextView[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_hint"])[1]',
+    EMAIL_INPUT: '(//android.widget.EditText[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_edit_text"])[1]',
+    CLEAR_EMAIL_INPUT: '(//android.widget.ImageButton[@resource-id="app.mytoyota.toyota.com.mytoyota:id/text_input_end_icon"])[1]',
+    PASSWORD_LABEL: '(//android.widget.TextView[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_hint"])[2]',
+    PASSWORD_INPUT: '(//android.widget.EditText[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_edit_text"])[2]',
+    SHOW_PASSWORD_INPUT: '(//android.widget.ImageButton[@resource-id="app.mytoyota.toyota.com.mytoyota:id/text_input_end_icon"])[2]',
+    FORGOT_PASSWORD_BUTTON: 'id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_ForgotPasswordButton',
+    FORGOT_PASSWORD_TEXT: 'id=app.mytoyota.toyota.com.mytoyota:id/S_TextView',
+    LOGIN_BUTTON: 'id=app.mytoyota.toyota.com.mytoyota:id/S_CardView',
+    LOGIN_TEXT: 'id=app.mytoyota.toyota.com.mytoyota:id/S_TextView',
+    SIGN_UP_BUTTON: 'id=app.mytoyota.toyota.com.mytoyota:id/S_TextViwContainer',
+    SIGN_UP_TEXT: 'id=app.mytoyota.toyota.com.mytoyota:id/S_TextView',
+    SIGN_UP_ICON_BUTTON: 'id=app.mytoyota.toyota.com.mytoyota:id/S_ImageView',
+    APP_VERSION: 'id=app.mytoyota.toyota.com.mytoyota:id/Text_Version',
 };
 
 class LoginScreen extends AppScreen {
-    constructor() {
+    constructor () {
         super(SELECTORS.LOGIN_SCREEN);
     }
 
-    get gmailSubjectField() {
-        return $(SELECTORS.GMAIL_SUBJECT_FIELD);
+    get title () {
+        return $(SELECTORS.TITLE);
     }
 
-    get openEmailClientButton() {
-        return $(SELECTORS.OPEN_EMAIL_CLIENT_BUTTON);
+    get description () {
+        return $(SELECTORS.DESCRIPTION);
     }
 
-    get youHaveGotMailText() {
-        return $(SELECTORS.YOUVE_GOT_MAIL_TEXT);
+    get emailLabel () {
+        return $(SELECTORS.EMAIL_LABEL);
     }
 
-    get loginButton() {
+    get emailInput () {
+        return $(SELECTORS.EMAIL_INPUT);
+    }
+
+    get clearEmailInput () {
+        return $(SELECTORS.CLEAR_EMAIL_INPUT);
+    }
+
+    get passwordLabel () {
+        return $(SELECTORS.PASSWORD_LABEL);
+    }
+
+    get passwordInput () {
+        return $(SELECTORS.PASSWORD_INPUT);
+    }
+
+    get showPasswordInput () {
+        return $(SELECTORS.SHOW_PASSWORD_INPUT);
+    }
+
+    get forgotPasswordButton () {
+        return $(SELECTORS.FORGOT_PASSWORD_BUTTON);
+    }
+
+    get forgotPasswordText () {
+        return $(SELECTORS.FORGOT_PASSWORD_TEXT);
+    }
+
+
+    get loginButton () {
         return $(SELECTORS.LOGIN_BUTTON);
     }
 
-    get logoutLink() {
-        return $(SELECTORS.LOGOUT_LINK);
+
+    get loginText () {
+        return $(SELECTORS.LOGIN_TEXT);
     }
 
-    get signUpButton() {
+
+    get signUpButton () {
         return $(SELECTORS.SIGN_UP_BUTTON);
     }
 
-    // get loginButton() {
-    //     return $(SELECTORS.CONTINUE_BUTTON);
-    // }
-
-    get emailInput() {
-        return $(SELECTORS.INPUT);
+    get signUpText () {
+        return $(SELECTORS.SIGN_UP_TEXT);
     }
 
-    get passwordInput() {
-        return $(SELECTORS.PASSWORD);
+
+    get signUpIconButton () {
+        return $(SELECTORS.SIGN_UP_ICON_BUTTON);
     }
 
-    get emailInputForgottenPassword() {
-        return $(SELECTORS.EMAIL_INPUT_FORGOTTEN_PASSWORD);
+    get apiVersion () {
+        return $(SELECTORS.APP_VERSION);
     }
 
-    get gmailOption() {
-        return $(SELECTORS.GMAIL_OPTION);
+    get getPreviewEnv () {
+        return $(SELECTORS.PREVIEW_ENV);
     }
 
-    get emailErrorText() {
-        return $(SELECTORS.ERROR_TEXT_EMAIL);
+    get saveEnvSelectionButton () {
+        return $(SELECTORS.SAVE_ENV_BUTTON);
     }
 
-    get passcodeErrorText() {
-        return $(SELECTORS.ERROR_TEXT_PASSCODE);
-    }
-
-    get repeatPassword() {
-        return $(SELECTORS.REPEAT_PASSWORD);
-    }
-
-    get urlLink() {
-        return $(SELECTORS.URL_LINK);
-    }
-
-    get alert() {
-        return NativeAlert;
-    }
-
-    get forgottenPasswordLink() {
-        return $(SELECTORS.FORGOTTEN_PASSWORD_LINK);
-    }
-
-    get forgottenPasswordNextButton() {
-        return $(SELECTORS.FORGOTTEN_PASSWORD_NEXT_BUTTON);
-    }
-
-    get forgottenPasswordOpenEmail() {
-        return $(SELECTORS.FORGOTTEN_PASSWORD_OPEN_EMAIL_BUTTON);
-    }
-
-    get forgottenPasswordEmailButton() {
-        return $(SELECTORS.FORGOTTEN_PASSWORD_EMAIL_IS_GOOD);
-    }
-
-    get allowLocationPermissionButton() {
-        return $(SELECTORS.FORGOTTEN_PASSWORD_EMAIL_IS_GOOD);
-    }
-
-    get noEmailReceivedLink() {
-        return $(SELECTORS.NO_EMAIL_RECEIVED_LINK);
-    }
-
-    get resendSmsLink() {
-        return $(SELECTORS.RESEND_SMS_LINK);
-    }
-
-    get phoneChangedLink() {
-        return $(SELECTORS.PHONE_CHANGED_LINK);
-    }
-
-    get startChatButton() {
-        return $(SELECTORS.CHAT_BUTTON);
-    }
-
-    get resendEmailButton() {
-        return $(SELECTORS.RESEND_EMAIL_BUTTON);
-    }
 }
 
 export default new LoginScreen();
