@@ -10,8 +10,7 @@
 .env
 .github
 
-# node.js
-#
+# node.js#
 node_modules/
 npm-debug.log
 

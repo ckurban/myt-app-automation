@@ -4,8 +4,8 @@ const SELECTORS = {
     LOGIN_SCREEN: 'id=app.mytoyota.toyota.com.mytoyota:id/Login_Content',
     TITLE: 'id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_TitleText',
     DESCRIPTION: 'id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_DescriptionText',
-    PREVIEW_ENV:'id=app.mytoyota.toyota.com.mytoyota:id/EnvironmentItemBackend_Container',
-    SAVE_ENV_BUTTON:'id=app.mytoyota.toyota.com.mytoyota:id/S_CardView',
+    PREVIEW_ENV: 'id=app.mytoyota.toyota.com.mytoyota:id/EnvironmentItemBackend_Container',
+    SAVE_ENV_BUTTON: 'id=app.mytoyota.toyota.com.mytoyota:id/S_CardView',
     EMAIL_LABEL: '(//android.widget.TextView[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_hint"])[1]',
     EMAIL_INPUT: '(//android.widget.EditText[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_edit_text"])[1]',
     CLEAR_EMAIL_INPUT: '(//android.widget.ImageButton[@resource-id="app.mytoyota.toyota.com.mytoyota:id/text_input_end_icon"])[1]',
@@ -24,83 +24,79 @@ const SELECTORS = {
 };
 
 class LoginScreen extends AppScreen {
-    constructor () {
+    constructor() {
         super(SELECTORS.LOGIN_SCREEN);
     }
 
-    get title () {
+    get title() {
         return $(SELECTORS.TITLE);
     }
 
-    get description () {
+    get description() {
         return $(SELECTORS.DESCRIPTION);
     }
 
-    get emailLabel () {
+    get emailLabel() {
         return $(SELECTORS.EMAIL_LABEL);
     }
 
-    get emailInput () {
+    get emailInput() {
         return $(SELECTORS.EMAIL_INPUT);
     }
 
-    get clearEmailInput () {
+    get clearEmailInput() {
         return $(SELECTORS.CLEAR_EMAIL_INPUT);
     }
 
-    get passwordLabel () {
+    get passwordLabel() {
         return $(SELECTORS.PASSWORD_LABEL);
     }
 
-    get passwordInput () {
+    get passwordInput() {
         return $(SELECTORS.PASSWORD_INPUT);
     }
 
-    get showPasswordInput () {
+    get showPasswordInput() {
         return $(SELECTORS.SHOW_PASSWORD_INPUT);
     }
 
-    get forgotPasswordButton () {
+    get forgotPasswordButton() {
         return $(SELECTORS.FORGOT_PASSWORD_BUTTON);
     }
 
-    get forgotPasswordText () {
+    get forgotPasswordText() {
         return $(SELECTORS.FORGOT_PASSWORD_TEXT);
     }
 
-
-    get loginButton () {
+    get loginButton() {
         return $(SELECTORS.LOGIN_BUTTON);
     }
 
-
-    get loginText () {
+    get loginText() {
         return $(SELECTORS.LOGIN_TEXT);
     }
 
-
-    get signUpButton () {
+    get signUpButton() {
         return $(SELECTORS.SIGN_UP_BUTTON);
     }
 
-    get signUpText () {
+    get signUpText() {
         return $(SELECTORS.SIGN_UP_TEXT);
     }
 
-
-    get signUpIconButton () {
+    get signUpIconButton() {
         return $(SELECTORS.SIGN_UP_ICON_BUTTON);
     }
 
-    get apiVersion () {
+    get apiVersion() {
         return $(SELECTORS.APP_VERSION);
     }
 
-    get getPreviewEnv () {
+    get getPreviewEnv() {
         return $(SELECTORS.PREVIEW_ENV);
     }
 
-    get saveEnvSelectionButton () {
+    get saveEnvSelectionButton() {
         return $(SELECTORS.SAVE_ENV_BUTTON);
     }
 

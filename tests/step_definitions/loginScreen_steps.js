@@ -3,9 +3,7 @@ import OnboardingScreen from '../screenobjects/onboarding.screen';
 import LoginScreen from '../screenobjects/login.screen';
 import HomeScreen from '../screenobjects/home.screen';
 import AddCarScreen from '../screenobjects/addCar.screen';
-import ActivationScreen from '../screenobjects/activation.screen';
 import helper from '../utils/helper';
-import webView from '../utils/webView';
 import {expect} from 'chai';
 
 Given(/^I am on dummy page/, () => {
@@ -33,6 +31,24 @@ Given(/^I am on MyT app login page$/, () => {
     helper.waitForIsShown(OnboardingScreen.title);
     helper.click(OnboardingScreen.getStartedButton);
 });
+
+Given(/^I select Preview env/, async () => {
+    let element = await LoginScreen.title;
+    let x = await element.getLocation('x');
+    let y = await element.getLocation('y');
+
+    console
+    for (let i = 0; i < 6; i++) {
+        driver.touchAction({
+            action: 'tap',
+            x: x,
+            y: y,
+            element: element
+        })
+    await driver.pause(50);
+    }
+    await driver.pause(5000);
+})
 
 Given(/^I am on login passcode screen/, () => {
     helper.waitForIsShown(LoginScreen.passwordInput);
@@ -103,7 +119,7 @@ Then(/^I enter (valid|invalid) passcode (.+) time to login to my account$/, (con
         helper.click(LoginScreen.passwordInput);
         helper.waitUntilKeyboardIsShown();
         helper.setValue(LoginScreen.passwordInput,process.env.REGISTERED_USER_PASSWORD);
-        
+
     } else {
         helper.click(LoginScreen.passwordInput);
         helper.waitUntilKeyboardIsShown();
