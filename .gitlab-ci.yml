@@ -8,6 +8,20 @@ stages:
     - test-automation
     - allure
     - deploy
+    
+e2e:test: &e2e
+    stage: test-automation
+    variables:
+        BROWSERSTACK_HAYUSER: charygurbanov1
+        BROWSERSTACK_HAYKEY: EX9TyHrxzppmrwV2mMVn
+        YOPMAIL_URL: https://yopmail.com/en/
+    script:
+        - npm install
+        - npm run staging-android-bs1
+    artifacts:
+        when: always
+        paths:
+            - allure-results/
 
 postman_tests:
     stage: postman-tests
@@ -24,17 +38,4 @@ postman_tests:
         - postman-tests-results.xml
 
 
-e2e:test: &e2e
-    stage: test-automation
-    variables:
-        BROWSERSTACK_HAYUSER: charygurbanov1
-        BROWSERSTACK_HAYKEY: EX9TyHrxzppmrwV2mMVn
-        YOPMAIL_URL: https://yopmail.com/en/
-    script:
-        - npm install
-        - npm run staging-android-bs1
-    artifacts:
-        when: always
-        paths:
-            - allure-results/
 
