@@ -37,7 +37,7 @@ Given(/^I select Preview env/, async () => {
     let x = await element.getLocation('x');
     let y = await element.getLocation('y');
 
-    console
+
     for (let i = 0; i < 6; i++) {
         driver.touchAction({
             action: 'tap',
