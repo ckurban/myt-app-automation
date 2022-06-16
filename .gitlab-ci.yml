@@ -4,9 +4,25 @@ before_script:
     - node -v
 
 stages:
+    - postman-tests
     - test-automation
     - allure
     - deploy
+
+postman_tests:
+    stage: postman-tests
+    image: 
+        name: postman/newman
+        entrypoint: [""]
+    script:
+        - newman --version
+        - newman run https://api.getpostman.com/collections/21055684-3b2a4c76-ac99-4462-bd85-1858f160b7bb?apikey=PMAK-62a75cbe334191584a543b07-6716b45aba6cf25bf5039286049861624c --environment https://api.getpostman.com/environments/21055684-3845c63b-c2a6-4680-a432-a4766e8bfb67?apikey=PMAK-62a75cbe334191584a543b07-6716b45aba6cf25bf5039286049861624c -r junit --reporter-junit-export postman-tests-results.xml
+
+    artifacts:
+        when: always
+        paths:
+        - postman-tests-results.xml
+
 
 e2e:test: &e2e
     stage: test-automation
@@ -21,3 +37,4 @@ e2e:test: &e2e
         when: always
         paths:
             - allure-results/
+
