@@ -4,8 +4,8 @@ before_script:
     - node -v
 
 stages:
-    - postman-tests
     - test-automation
+    - postman-tests
     - allure
     - deploy
     
