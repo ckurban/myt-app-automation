@@ -8,7 +8,7 @@ stages:
     - postman-tests
     - allure
     - deploy
-    
+
 e2e:test: &e2e
     stage: test-automation
     variables:
@@ -17,6 +17,18 @@ e2e:test: &e2e
         YOPMAIL_URL: https://yopmail.com/en/
         TAG: '@smoke'
         APP_BS_URL: bs://237992c25897e1b238055728c127a25707530760
+        DEFAULT_TIMEOUT_MILLISECOND:10000
+        DEFAULT_TIMEOUT_60000_MILLISECOND:60000
+        DEFAULT_PAUSE_TIME_10000_MILLISECOND:10000
+        DEFAULT_PAUSE_TIME_20000_MILLISECOND:20000
+        DEFAULT_PAUSE_TIME_2000_MILLISECOND:2000
+        DEFAULT_PAUSE_TIME_1000_MILLISECOND:1000
+        DEFAULT_PAUSE_TIME_5000_MILLISECOND:5000
+        DEFAULT_PAUSE_TIME_500_MILLISECOND:500
+        DEFAULT_POLL_INTERVAL_SECOND:500
+        DEFAULT_ELEMENT_100_LEVEL_DEPTH:100
+        REGISTERED_USER_EMAIL:alt.t7-fo2m9mfr@yopmail.com
+        REGISTERED_USER_PASSWORD:alt.t7-fo2m9mfr
     script:
         - npm install
         - npm run staging-android-bs1
@@ -27,7 +39,7 @@ e2e:test: &e2e
 
 postman_tests:
     stage: postman-tests
-    image: 
+    image:
         name: postman/newman
         entrypoint: [""]
     script:
