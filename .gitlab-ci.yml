@@ -16,6 +16,7 @@ e2e:test: &e2e
         BROWSERSTACK_HAYKEY: EX9TyHrxzppmrwV2mMVn
         YOPMAIL_URL: https://yopmail.com/en/
         TAG: '@smoke'
+        APP_BS_URL: bs://237992c25897e1b238055728c127a25707530760
     script:
         - npm install
         - npm run staging-android-bs1
