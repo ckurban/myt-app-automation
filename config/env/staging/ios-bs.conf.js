@@ -10,58 +10,27 @@ let APP_BS_URL = process.env.IOS_APP_BS_URL;
 exports.config = merge(main.config, {
 
     specs: [
-        // './tests/features/*.feature',
-        // './tests/features/login.feature',
-        // './tests/features/onboarding.feature',
-        // './tests/features/passcodeReset.feature',
-        // './tests/features/helpScreen.feature',
-        // './tests/features/paymentsScreen.feature',
-        // './tests/features/homeScreen.feature',
-        // './tests/features/hayStack.feature',
-        // './tests/features/eWallet.feature',
-        // './tests/features/insightScreen.feature',
-        // './tests/features/settingsScreen.feature',
-        // './tests/features/inviteFriends.feature',
-        // './tests/features/notifications.feature',
-        // './tests/features/bpay.feature',
-        // './tests/features/onboarding-negative.feature',
-        // './tests/features/login-negative.feature',
-        // './tests/features/paymentsScreen-negative.feature',
-        // './tests/features/passcodeReset-negative.feature',
+        './tests/features/*.feature',
     ],
 
     suites: {
         positive1: [
             './tests/features/login.feature',
-            './tests/features/onboarding.feature',
-            './tests/features/hayStack.feature',
-            './tests/features/insightScreen.feature',
-            './tests/features/bpay.feature',
         ],
         positive2: [
-            './tests/features/helpScreen.feature',
-            './tests/features/eWallet.feature',
-            './tests/features/paymentsScreen.feature',
-            './tests/features/passcodeReset.feature',
+            './tests/features/login.feature',
         ],
         positive3: [
-            './tests/features/notifications.feature',
-            './tests/features/inviteFriends.feature',
-            './tests/features/settingsScreen.feature',
-            './tests/features/homeScreen.feature',
+            './tests/features/login.feature',
         ],
         negative: [
-            './tests/features/onboarding-negative.feature',
             './tests/features/login-negative.feature',
-            './tests/features/passcodeReset-negative.feature',
-            './tests/features/paymentsScreen-negative.feature',
-            './tests/features/bpay-negative.feature',
         ]
     },
 
-    specFileRetries: 2,
+    specFileRetries: 0,
     specFileRetriesDelay: 60,
-    logLevel: 'silent', // trace | debug | info | warn | error | silent
+    logLevel: 'info', // trace | debug | info | warn | error | silent
 
     capabilities: [
         {

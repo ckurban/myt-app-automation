@@ -6,13 +6,13 @@ Feature: Login Positive
     Scenario: Successful login in with valid email and password
        Given I am on MyT app login page
         And  I skip app warning if shows up
-        And I select Preview env
+        # And I select Preview env
         When I enter login feature email ID
-#        When I enter valid passcode 1 time to login to my account
-#        Then I tap on Log in button on login screen
-#        And  I allow location permission if shows up
-#        Then I tap on Skip button on activation screen
-#        And Empty Car Section is displayed
+       When I enter valid passcode 1 time to login to my account
+       Then I tap on Log in button on login screen
+       And  I allow location permission if shows up
+       Then I tap on Skip button on activation screen
+       And Empty Car Section is displayed
         # Then I tap on myProfile bottom nav bar
         # And I logout from the app
 
