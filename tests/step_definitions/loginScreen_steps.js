@@ -21,10 +21,10 @@ Then(/^Check nothing/, () => {
 
 Given(/^I am on MyT app login page$/, () => {
     if (driver.isIOS) {
-        driver.updateSettings({snapshotMaxDepth: process.env.DEFAULT_ELEMENT_100_LEVEL_DEPTH});
-        driver.updateSettings({customSnapshotTimeout: process.env.DEFAULT_PAUSE_TIME_20000_MILLISECOND});
+        // driver.updateSettings({snapshotMaxDepth: process.env.DEFAULT_ELEMENT_100_LEVEL_DEPTH});
+        // driver.updateSettings({customSnapshotTimeout: process.env.DEFAULT_PAUSE_TIME_20000_MILLISECOND});
         //Accept all iOS alerts automatically if they pop up. This includes privacy access permission alerts (e.g., location, contacts, photos). Default is false.
-        driver.updateSettings({autoAcceptAlerts: true});
+        // driver.updateSettings({autoAcceptAlerts: true});
     }
     OnboardingScreen.waitForIsShown(true);
     helper.waitForIsShown(OnboardingScreen.animation);
@@ -84,7 +84,7 @@ When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, (email) =
 });
 
 When(/^I tap on Log in button on (.*)$/, (page) => {
-    helper.click(LoginScreen.loginButton);
+    // helper.click(LoginScreen.loginButton); 
 });
 
 When(/^I allow location permission if shows up$/, () => {
@@ -94,7 +94,7 @@ When(/^I allow location permission if shows up$/, () => {
 });
 
 When(/^I skip app warning if shows up$/, () => {
-    if (LoginScreen.issueModalButton.isDisplayed()) {
+    if (LoginScreen.issueModalButton.isDisplayed() ) {
         helper.click(LoginScreen.issueModalButton);
     }
 });
