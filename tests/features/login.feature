@@ -12,6 +12,7 @@ Feature: Login Positive
        Then I tap on Log in button on login screen
        And  I allow location permission if shows up
        Then I tap on Skip button on activation screen
+       And  I allow location permission if shows up
        And Empty Car Section is displayed
         # Then I tap on myProfile bottom nav bar
         # And I logout from the app

@@ -47,21 +47,21 @@ const SELECTORS = {
         EMAIL_INPUT:
             '(//XCUIElementTypeTextField[@type="XCUIElementTypeTextField" ])[1]',
         CLEAR_EMAIL_INPUT:
-            '(//android.widget.ImageButton[@resource-id="app.mytoyota.toyota.com.mytoyota:id/text_input_end_icon"])[1]',
+            'id=SmallCross',
         PASSWORD_LABEL: "id=Password",
         PASSWORD_INPUT: "(//XCUIElementTypeSecureTextField)",
         SHOW_PASSWORD_INPUT:
-            '(//android.widget.ImageButton[@resource-id="app.mytoyota.toyota.com.mytoyota:id/text_input_end_icon"])[2]',
+            'Login.PasswordToggle',
         FORGOT_PASSWORD_BUTTON: "id=Login.ForgotPasswordButton",
         FORGOT_PASSWORD_TEXT: "(//XCUIElementTypeStaticText)",
         LOGIN_BUTTON: "id=Login.LoginButton",
-        LOGIN_TEXT: "(//XCUIElementTypeStaticText)",
+        LOGIN_TEXT: "id=Log in",
         SIGN_UP_BUTTON: "id=Login.RegisterButton",
-        SIGN_UP_TEXT: "(//XCUIElementTypeStaticText)",
+        SIGN_UP_TEXT: "",
         SIGN_UP_ICON_BUTTON:
-            "id=app.mytoyota.toyota.com.mytoyota:id/S_ImageView",
+            "id=Login.RegisterButton",
         ISSUE_MODAL_BUTTON:
-            "id=app.mytoyota.toyota.com.mytoyota:id/Dialog_Action_Positive",
+            "id=PopUp.Button.0",
         APP_VERSION: "id=Login.VersionLabel"
     }
 };

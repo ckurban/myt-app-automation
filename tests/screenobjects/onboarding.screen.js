@@ -19,16 +19,16 @@ const SELECTORS = {
             "id=app.mytoyota.toyota.com.mytoyota:id/S_ImageView"
     },
     IOS: {
-        ONBOARDING_SCREEN: "id=Onboarding.Animation",
+        ONBOARDING_SCREEN: "id=Onboarding.Root",
         ONBOARDING_ANIMATION: "id=Onboarding.Animation",
         ONBOARDING_TITLE: "id=Onboarding.TitleLabel",
         ONBOARDING_DESCRIPTION: "id=Onboarding.DescriptionLabel",
         ONBOARDING_INDICATOR:
-            "id=app.mytoyota.toyota.com.mytoyota:id/Onboarding_Indicator",
+            "",
         GET_STARTED_BUTTON: "id=Onboarding.ContinueButton",
-        GET_STARTED_TEXT: "id=app.mytoyota.toyota.com.mytoyota:id/S_TextView",
+        GET_STARTED_TEXT: "",
         GET_STARTED_ICON_BUTTON:
-            "id=app.mytoyota.toyota.com.mytoyota:id/S_ImageView"
+            ""
     }
 };
 const OS = driver.isAndroid ? "ANDROID" : "IOS";

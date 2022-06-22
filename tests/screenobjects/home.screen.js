@@ -10,7 +10,7 @@ const SELECTORS = {
     IOS: {
         HOME_SCREEN: "id=MyServices_Toyota.RegisterVehicleFlowSelectionView",
         LOCATION_PERMISSION:
-            "id=com.android.permissioncontroller:id/permission_allow_foreground_only_button",
+            "id=Allow",
         CLOSE_BUTTON: "id=NavigationBar.RightBarButtonItem"
     }
 };
