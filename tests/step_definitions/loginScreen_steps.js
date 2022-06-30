@@ -1,23 +1,24 @@
-import {Given, Then, When} from 'cucumber';
-import OnboardingScreen from '../screenobjects/onboarding.screen';
-import LoginScreen from '../screenobjects/login.screen';
-import HomeScreen from '../screenobjects/home.screen';
-import AddCarScreen from '../screenobjects/addCar.screen';
-import helper from '../utils/helper';
-import {expect} from 'chai';
+import { Given, Then, When } from "cucumber";
+import OnboardingScreen from "../screenobjects/onboarding.screen";
+import LoginScreen from "../screenobjects/login.screen";
+import HomeScreen from "../screenobjects/home.screen";
+import AddCarScreen from "../screenobjects/addCar.screen";
+import NavigationScreen from "../screenobjects/navigation.screen";
+import AccountScreen from "../screenobjects/account.screen";
+import helper from "../utils/helper";
+import { expect } from "chai";
 
 Given(/^I am on dummy page/, () => {
-//    Skip the line
+    //    Skip the line
 });
 
 When(/^Do nothing/, () => {
-//    Skip the line
+    //    Skip the line
 });
 
 Then(/^Check nothing/, () => {
-//    Skip the line
+    //    Skip the line
 });
-
 
 Given(/^I am on MyT app login page$/, () => {
     if (driver.isIOS) {
@@ -34,57 +35,63 @@ Given(/^I am on MyT app login page$/, () => {
 
 Given(/^I select Preview env/, async () => {
     let element = await LoginScreen.title;
-    let x = await element.getLocation('x');
-    let y = await element.getLocation('y');
+    let x = await element.getLocation("x");
+    let y = await element.getLocation("y");
 
-    console
+    console;
     for (let i = 0; i < 6; i++) {
         driver.touchAction({
-            action: 'tap',
+            action: "tap",
             x: x,
             y: y,
             element: element
-        })
-    await driver.pause(50);
+        });
+        await driver.pause(50);
     }
     await driver.pause(5000);
-})
+});
 
 Given(/^I am on login passcode screen/, () => {
     helper.waitForIsShown(LoginScreen.passwordInput);
     expect(LoginScreen.passwordInput.isDisplayed()).to.equal(true);
 });
 
-Given(/^I tap on "Log into a different account" link on login passcode screen/, () => {
-    // helper.click(LoginScreen.logoutLink);
-});
+Given(
+    /^I tap on "Log into a different account" link on login passcode screen/,
+    () => {
+        // helper.click(LoginScreen.logoutLink);
+    }
+);
 
-When(/^I enter (.+) feature email ID$/, (email) => {
+When(/^I enter (.+) feature email ID$/, email => {
     helper.click(LoginScreen.emailInput);
-    helper.setValue(LoginScreen.emailInput,process.env.REGISTERED_USER_EMAIL);
-    helper.hideKeyboardIfOpen()
+    helper.setValue(LoginScreen.emailInput, process.env.REGISTERED_USER_EMAIL);
+    helper.hideKeyboardIfOpen();
 });
 
-When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, (email) => {
-    helper.setUserEmail(process.env.REGISTERED_USER_EMAIL);
-    helper.enterEmailToEmailInputField(email);
-    helper.setCurrentTimeStamp();
-    if (email === 'valid') {
-        helper.click(LoginScreen.loginButton);
-        helper.waitForIsShown(LoginScreen.openEmailClientButton);
-    } else if (email === 'valid resend') {
-        helper.click(LoginScreen.resendEmailButton);
-        helper.waitForIsShown(LoginScreen.openEmailClientButton);
-    } else {
-        if (driver.isAndroid) {
-            helper.click(LoginScreen.forgottenPasswordNextButton);
-            helper.waitForIsEnabled(LoginScreen.forgottenPasswordOpenEmail);
+When(
+    /^I enter (valid|invalid|valid resend|passcode reset) email ID$/,
+    email => {
+        helper.setUserEmail(process.env.REGISTERED_USER_EMAIL);
+        helper.enterEmailToEmailInputField(email);
+        helper.setCurrentTimeStamp();
+        if (email === "valid") {
+            helper.click(LoginScreen.loginButton);
+            helper.waitForIsShown(LoginScreen.openEmailClientButton);
+        } else if (email === "valid resend") {
+            helper.click(LoginScreen.resendEmailButton);
+            helper.waitForIsShown(LoginScreen.openEmailClientButton);
+        } else {
+            if (driver.isAndroid) {
+                helper.click(LoginScreen.forgottenPasswordNextButton);
+                helper.waitForIsEnabled(LoginScreen.forgottenPasswordOpenEmail);
+            }
         }
     }
-});
+);
 
-When(/^I tap on Log in button on (.*)$/, (page) => {
-    // helper.click(LoginScreen.loginButton); 
+When(/^I tap on Log in button on (.*)$/, page => {
+    // helper.click(LoginScreen.loginButton);
 });
 
 When(/^I allow location permission if shows up$/, () => {
@@ -94,39 +101,68 @@ When(/^I allow location permission if shows up$/, () => {
 });
 
 When(/^I skip app warning if shows up$/, () => {
-    if (LoginScreen.issueModalButton.isDisplayed() ) {
+    if (LoginScreen.issueModalButton.isDisplayed()) {
         helper.click(LoginScreen.issueModalButton);
     }
 });
 
 When(/^I tap on Skip button on activation screen$/, () => {
-    helper.waitForIsShown(HomeScreen.closeButton)
-    helper.click(HomeScreen.closeButton)
+    helper.waitForIsShown(HomeScreen.closeButton);
+    helper.click(HomeScreen.closeButton);
 });
 
 When(/^Empty Car Section is displayed$/, () => {
-    helper.waitForIsShown(AddCarScreen.addCarButton)
+    helper.waitForIsShown(AddCarScreen.addCarButton);
 });
 
-When(/^I tap on (.*) bottom nav bar$/, (page) => {
-});
-
-When(/^I logout from the app$/, (page) => {
-});
-
-Then(/^I enter (valid|invalid) passcode (.+) time to login to my account$/, (condition, attempt) => {
-    if (condition === 'valid') {
-        helper.click(LoginScreen.passwordInput);
-        helper.waitUntilKeyboardIsShown();
-        helper.setValue(LoginScreen.passwordInput,process.env.REGISTERED_USER_PASSWORD);
-
-    } else {
-        helper.click(LoginScreen.passwordInput);
-        helper.waitUntilKeyboardIsShown();
-        helper.setValue(LoginScreen.passwordInput,process.env.INVALID_USER_PASSWORD);
+When(/^I tap on (.*) bottom nav bar$/, page => {
+    switch (page) {
+        case "Home":
+            helper.click(NavigationScreen.car);
+            break;
+        case "SERVICES":
+            helper.click(NavigationScreen.services);
+            break;
+        case "NOTIFICATION":
+            helper.click(NavigationScreen.notification);
+            break;
+        case "CHAT":
+            helper.click(NavigationScreen.chat);
+            break;
+        case "ACCOUNT":
+            helper.click(NavigationScreen.account);
+            break;
+        default:
+            break;
     }
-    helper.hideKeyboardIfOpen();
 });
+
+When(/^I logout from the app$/, () => {
+    AccountScreen.waitForIsShown(true);
+    helper.click(AccountScreen.logout);
+});
+
+Then(
+    /^I enter (valid|invalid) passcode (.+) time to login to my account$/,
+    (condition, attempt) => {
+        if (condition === "valid") {
+            helper.click(LoginScreen.passwordInput);
+            helper.waitUntilKeyboardIsShown();
+            helper.setValue(
+                LoginScreen.passwordInput,
+                process.env.REGISTERED_USER_PASSWORD
+            );
+        } else {
+            helper.click(LoginScreen.passwordInput);
+            helper.waitUntilKeyboardIsShown();
+            helper.setValue(
+                LoginScreen.passwordInput,
+                process.env.INVALID_USER_PASSWORD
+            );
+        }
+        helper.hideKeyboardIfOpen();
+    }
+);
 
 Then(/^I click the "I've forgotten my passcode" link on the screen$/, () => {
     helper.click(LoginScreen.forgottenPasswordLink);
@@ -142,30 +178,37 @@ Then(/^I click on "I've changed my number" link on the screen$/, () => {
     helper.click(LoginScreen.phoneChangedLink);
 });
 
-Then(/^I should see invalid (passcode|attempt) error message$/, (errorType) => {
-    LoginScreen.passcodeErrorText.waitForDisplayed(DEFAULT_POLL_INTERVAL_SECOND * 1000);
+Then(/^I should see invalid (passcode|attempt) error message$/, errorType => {
+    LoginScreen.passcodeErrorText.waitForDisplayed(
+        DEFAULT_POLL_INTERVAL_SECOND * 1000
+    );
     helper.waitForIsShown(LoginScreen.passcodeErrorText);
     let actualText = LoginScreen.passcodeErrorText.getText();
-    if (errorType === 'passcode') {
+    if (errorType === "passcode") {
         expect(actualText).to.equal(PASSCODE_VALIDATION_ERROR_MESSAGE);
     } else {
         expect(actualText).to.equal(PASSCODE_ATTEMPT_ERROR_MESSAGE);
     }
 });
 
-Then(/^I should see invalid email error message for below written invalid emails$/, (data) => {
-    data.raw().map((subarray) => {
-        for (let count = 0; count < subarray.length; count++) {
-            helper.setUserEmail(subarray[count]);
-            helper.enterEmailToEmailInputField(subarray[count]);
-            helper.click(LoginScreen.loginButton);
-            helper.click(LoginScreen.loginButton);
-        }
-    });
-    expect(LoginScreen.emailErrorText.getText()).to.equal(EMAIL_VALIDATION_ERROR_MESSAGE);
-});
+Then(
+    /^I should see invalid email error message for below written invalid emails$/,
+    data => {
+        data.raw().map(subarray => {
+            for (let count = 0; count < subarray.length; count++) {
+                helper.setUserEmail(subarray[count]);
+                helper.enterEmailToEmailInputField(subarray[count]);
+                helper.click(LoginScreen.loginButton);
+                helper.click(LoginScreen.loginButton);
+            }
+        });
+        expect(LoginScreen.emailErrorText.getText()).to.equal(
+            EMAIL_VALIDATION_ERROR_MESSAGE
+        );
+    }
+);
 
-Then(/^I wait for (.*) seconds$/, (timeToWait) => {
+Then(/^I wait for (.*) seconds$/, timeToWait => {
     let time = parseInt(timeToWait) * 1000;
     driver.pause(time);
 });
