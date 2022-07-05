@@ -90,9 +90,9 @@ When(
     }
 );
 
-When(/^I tap on Log in button on (.*)$/, page => {
-    // helper.click(LoginScreen.loginButton);
-});
+// When(/^I tap on Log in button on (.*)$/, page => {
+//     // helper.click(LoginScreen.loginButton);
+// });
 
 When(/^I allow location permission if shows up$/, () => {
     if (HomeScreen.allowLocationPermissionButton.isDisplayed()) {
@@ -106,10 +106,10 @@ When(/^I skip app warning if shows up$/, () => {
     }
 });
 
-When(/^I tap on Skip button on activation screen$/, () => {
-    helper.waitForIsShown(HomeScreen.closeButton);
-    helper.click(HomeScreen.closeButton);
-});
+// When(/^I tap on Skip button on activation screen$/, () => {
+//     helper.waitForIsShown(HomeScreen.closeButton);
+//     helper.click(HomeScreen.closeButton);
+// });
 
 When(/^Empty Car Section is displayed$/, () => {
     helper.waitForIsShown(AddCarScreen.addCarButton);
@@ -135,6 +135,65 @@ When(/^I tap on (.*) bottom nav bar$/, page => {
         default:
             break;
     }
+});
+When(/^I tap on (.*) button on (.*) screen$/, (button, page) => {
+    switch (page) {
+        case "ACCOUNT":
+            switch (button) {
+                case "PERSONAL_DETAILS":
+                    break;
+                case "ADDRESS":
+                    break;
+                case "SETTINGS":
+                    helper.click(AccountScreen.settings);
+                    break;
+                case "PRIVACY_POLICY":
+                    break;
+                case "LOG_OUT":
+                    break;
+                default:
+                    break;
+            }
+            break;
+        case "LOGIN":
+            switch (button) {
+                case "LOGIN":
+                    driver.pause(5000);
+                    // helper.click(LoginScreen.loginButton);
+                    break;
+                default:
+                    break;
+            }
+            break;
+            case "ACTIVATION":
+                switch (button) {
+                    case "SKIP":
+                        helper.waitForIsShown(HomeScreen.closeButton);
+                        helper.click(HomeScreen.closeButton);
+                        break;
+                    default:
+                        break;
+                }
+                break;
+        default:
+            break;
+    }
+});
+
+When(/^I enable passcode login$/, () => {
+    helper.waitForIsShown(AccountScreen.settingsHeader);
+    helper.click(AccountScreen.settingsPasscodeToggle);
+    helper.waitForIsShown(AccountScreen.createPinHeader);
+    helper.click(AccountScreen.createPinInput);
+    helper.setValue(AccountScreen.createPinInput, process.env.PASSCODE);
+    driver.pause(1000);
+    helper.click(AccountScreen.createPinInput);
+    helper.setValue(AccountScreen.createPinInput, process.env.PASSCODE);
+
+});
+
+When(/^I reset the app$/, () => {
+    driver.reset();
 });
 
 When(/^I logout from the app$/, () => {
