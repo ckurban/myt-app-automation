@@ -158,23 +158,25 @@ When(/^I tap on (.*) button on (.*) screen$/, (button, page) => {
         case "LOGIN":
             switch (button) {
                 case "LOGIN":
+                    if (!driver.isIOS) {
+                        helper.click(LoginScreen.loginButton);
+                    } 
                     driver.pause(5000);
-                    // helper.click(LoginScreen.loginButton);
                     break;
                 default:
                     break;
             }
             break;
-            case "ACTIVATION":
-                switch (button) {
-                    case "SKIP":
-                        helper.waitForIsShown(HomeScreen.closeButton);
-                        helper.click(HomeScreen.closeButton);
-                        break;
-                    default:
-                        break;
-                }
-                break;
+        case "ACTIVATION":
+            switch (button) {
+                case "SKIP":
+                    helper.waitForIsShown(HomeScreen.closeButton);
+                    helper.click(HomeScreen.closeButton);
+                    break;
+                default:
+                    break;
+            }
+            break;
         default:
             break;
     }
@@ -189,7 +191,6 @@ When(/^I enable passcode login$/, () => {
     driver.pause(1000);
     helper.click(AccountScreen.createPinInput);
     helper.setValue(AccountScreen.createPinInput, process.env.PASSCODE);
-
 });
 
 When(/^I reset the app$/, () => {
