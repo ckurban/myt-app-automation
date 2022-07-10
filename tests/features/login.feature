@@ -16,7 +16,7 @@ Feature: Login Positive
         And Empty Car Section is displayed
         Then I tap on ACCOUNT bottom nav bar
         And I logout from the app
-
+        Then I reset the app
 
     @smoke
     Scenario: Successful login in with passcode
@@ -32,7 +32,7 @@ Feature: Login Positive
         Then I tap on ACCOUNT bottom nav bar
         Then I tap on SETTINGS button on ACCOUNT screen
         And  I enable passcode login
-        Then I reset the app 
+        Then I reset the app
 
 
     Scenario: Successful login in with biometrics

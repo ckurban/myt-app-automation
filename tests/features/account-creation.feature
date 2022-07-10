@@ -1,19 +1,22 @@
 Feature: Create Account
-        The user should be able to create account
+    As a user should be able to create a MyT account
+    So that I can manage my car via MyT app
+
     Scenario: Successfully Create Account
-        Given the login scree is displayed
-        When Account creation entry point (section button) is clicked
-        Then Account creation screen is displayed
-        And  All the input fields are properly filled and validated
-        And  Continue button is enabled
-        When Continue button is clicked
-        Then Terms and Conditions screen is displayed
-        When All the terms and conditions are accepted (checkboxes are active)
-        Then Continue button is enabled
-        When Continue button is clicked
-        Then Account activation screen is displayed
-        When Check email button is clicked
-        Then The app redirects user to an email app
-        And  Account activation screen is displayed
-        When Log in redirection section button is clicked
+        Given I am on Create a MyT account screen
+        When I enter my all my details
+        And I tap on Continue button on account creation screen
+        And I accept Toyota terms of use for services
+        And I accept the privacy notice
+        And I tap on I agree button on Terms & Conditions screen
+        And I tap on Check your email button on Activate your account screen
+        And The app redirects user to an email app
+        And I tap on the activation link in the email
         Then Login screen is displayed with the created account's email prefilled
+        When I enter valid passcode 1 time to login to my account
+        Then I tap on LOGIN button on LOGIN screen
+        And  I allow location permission if shows up
+        Then I tap on SKIP button on ACTIVATION screen
+        And  I allow location permission if shows up
+        And Empty Car Section is displayed
+

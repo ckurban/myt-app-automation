@@ -31,4 +31,4 @@ test-report/appium-logs
 /.env.test
 /.env.development
 /.env.staging
-/allure-results
+/allure-results/

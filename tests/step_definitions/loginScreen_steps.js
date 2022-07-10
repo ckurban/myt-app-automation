@@ -1,4 +1,4 @@
-import { Given, Then, When } from "cucumber";
+import {Given, Then, When} from "cucumber";
 import OnboardingScreen from "../screenobjects/onboarding.screen";
 import LoginScreen from "../screenobjects/login.screen";
 import HomeScreen from "../screenobjects/home.screen";
@@ -6,7 +6,7 @@ import AddCarScreen from "../screenobjects/addCar.screen";
 import NavigationScreen from "../screenobjects/navigation.screen";
 import AccountScreen from "../screenobjects/account.screen";
 import helper from "../utils/helper";
-import { expect } from "chai";
+import {expect} from "chai";
 
 Given(/^I am on dummy page/, () => {
     //    Skip the line
@@ -38,7 +38,7 @@ Given(/^I select Preview env/, async () => {
     let x = await element.getLocation("x");
     let y = await element.getLocation("y");
 
-    console;
+
     for (let i = 0; i < 6; i++) {
         driver.touchAction({
             action: "tap",
@@ -56,9 +56,7 @@ Given(/^I am on login passcode screen/, () => {
     expect(LoginScreen.passwordInput.isDisplayed()).to.equal(true);
 });
 
-Given(
-    /^I tap on "Log into a different account" link on login passcode screen/,
-    () => {
+Given(/^I tap on "Log into a different account" link on login passcode screen/, () => {
         // helper.click(LoginScreen.logoutLink);
     }
 );
@@ -69,9 +67,7 @@ When(/^I enter (.+) feature email ID$/, email => {
     helper.hideKeyboardIfOpen();
 });
 
-When(
-    /^I enter (valid|invalid|valid resend|passcode reset) email ID$/,
-    email => {
+When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, email => {
         helper.setUserEmail(process.env.REGISTERED_USER_EMAIL);
         helper.enterEmailToEmailInputField(email);
         helper.setCurrentTimeStamp();
@@ -202,9 +198,7 @@ When(/^I logout from the app$/, () => {
     helper.click(AccountScreen.logout);
 });
 
-Then(
-    /^I enter (valid|invalid) passcode (.+) time to login to my account$/,
-    (condition, attempt) => {
+Then(/^I enter (valid|invalid) passcode (.+) time to login to my account$/, (condition, attempt) => {
         if (condition === "valid") {
             helper.click(LoginScreen.passwordInput);
             helper.waitUntilKeyboardIsShown();
@@ -251,9 +245,7 @@ Then(/^I should see invalid (passcode|attempt) error message$/, errorType => {
     }
 });
 
-Then(
-    /^I should see invalid email error message for below written invalid emails$/,
-    data => {
+Then(/^I should see invalid email error message for below written invalid emails$/, data => {
         data.raw().map(subarray => {
             for (let count = 0; count < subarray.length; count++) {
                 helper.setUserEmail(subarray[count]);

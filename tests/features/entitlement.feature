@@ -1,7 +1,8 @@
 Feature: Entitlement
+    As a user should be able to add add car to my MyT account
+    So that I can manage my car via MyT app
 
-    Scenario:
-
+    Scenario:Entitlement
         Given Login screen is displayed
         When All the input fields are properly filled and validated
         Then Log in button is enabled

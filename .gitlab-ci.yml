@@ -5,6 +5,7 @@ before_script:
 
 stages:
     - test-automation
+    - postman-tests
     - allure
     - deploy
 
@@ -14,6 +15,20 @@ e2e:test: &e2e
         BROWSERSTACK_HAYUSER: charygurbanov1
         BROWSERSTACK_HAYKEY: EX9TyHrxzppmrwV2mMVn
         YOPMAIL_URL: https://yopmail.com/en/
+        TAG: '@smoke'
+        APP_BS_URL: bs://237992c25897e1b238055728c127a25707530760
+        DEFAULT_TIMEOUT_MILLISECOND: 10000
+        DEFAULT_TIMEOUT_60000_MILLISECOND: 60000
+        DEFAULT_PAUSE_TIME_10000_MILLISECOND: 10000
+        DEFAULT_PAUSE_TIME_20000_MILLISECOND: 20000
+        DEFAULT_PAUSE_TIME_2000_MILLISECOND: 2000
+        DEFAULT_PAUSE_TIME_1000_MILLISECOND: 1000
+        DEFAULT_PAUSE_TIME_5000_MILLISECOND: 5000
+        DEFAULT_PAUSE_TIME_500_MILLISECOND: 500
+        DEFAULT_POLL_INTERVAL_SECOND: 500
+        DEFAULT_ELEMENT_100_LEVEL_DEPTH: 100
+        REGISTERED_USER_EMAIL: 'alt.t7-fo2m9mfr@yopmail.com'
+        REGISTERED_USER_PASSWORD: 'alt.t7-fo2m9mfr'
     script:
         - npm install
         - npm run staging-android-bs1
@@ -21,3 +36,20 @@ e2e:test: &e2e
         when: always
         paths:
             - allure-results/
+
+postman_tests:
+    stage: postman-tests
+    image:
+        name: postman/newman
+        entrypoint: [""]
+    script:
+        - newman --version
+        - newman run https://api.getpostman.com/collections/21055684-3b2a4c76-ac99-4462-bd85-1858f160b7bb?apikey=PMAK-62a75cbe334191584a543b07-6716b45aba6cf25bf5039286049861624c --environment https://api.getpostman.com/environments/21055684-3845c63b-c2a6-4680-a432-a4766e8bfb67?apikey=PMAK-62a75cbe334191584a543b07-6716b45aba6cf25bf5039286049861624c -r junit --reporter-junit-export postman-tests-results.xml
+
+    artifacts:
+        when: always
+        paths:
+        - postman-tests-results.xml
+
+
+

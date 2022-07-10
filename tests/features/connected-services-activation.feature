@@ -1,27 +1,16 @@
 Feature: Connected Services Activation
-    The user should be able to connect services activation
+    As a user should be able to activate connected services
+    So that I can use connected services
 
     Scenario: Connected Services Activation
-        Given Login screen is displayed
-        When All the input fields are properly filled and validated
-        Then Log in button is enabled
-        And  Biometric feature is available in the phone"
-        When Log in button is clicked
-        Then Biometric feature enabling pop-up is displayed
-        When Confirmation button is clicked
-        Then User is logged in and biometric login is enabled in the app
-        When Rejection button is clicked
-        Then User is logged in and biometric login is disabled in the app
-        When User is logged in
-        Then No vehicles are assigned to the account
+        Given I am logged in to MyT account
         And Empty Car Section is displayed
         When Plus button is clicked
         Then Add Car screen is displayed
         When VIN option is chosen
         Then Add Car by VIN screen is displayed
-        When Full VIN is entered properly
-        Then Continue button is enabled
-        When Continue button is clicked
+        When I enter Full VIN on xx screen
+        And I tap on Continue button on xx screen
         Then Car found screen is displayed
         When Rejection button is clicked
         Then Add Car by VIN screen is displayed with previously entered VIN prefilled
