@@ -15,12 +15,12 @@ When(/^I enter my all my details/, () => {
     helper.click(AccountCreationScreen.firstNameInput);
     helper.setValue(
         AccountCreationScreen.firstNameInput,
-        helper.randomFirstName
+        process.env.USER_FIRST_NAME
     );
     helper.hideKeyboardIfOpen();
 
     helper.click(AccountCreationScreen.lastNameInput);
-    helper.setValue(AccountCreationScreen.lastNameInput, helper.randomLastName);
+    helper.setValue(AccountCreationScreen.lastNameInput, process.env.USER_LAST_NAME);
     helper.hideKeyboardIfOpen();
 
     helper.scrollFromTo(
@@ -31,17 +31,17 @@ When(/^I enter my all my details/, () => {
     helper.click(AccountCreationScreen.emailInput);
     helper.setValue(
         AccountCreationScreen.emailInput,
-        "alt.t7-fo2m9mfr@yopmail.com"
+        process.env.USER_EMAIL
     );
     helper.hideKeyboardIfOpen();
 
     helper.click(AccountCreationScreen.passwordInput);
-    helper.setValue(AccountCreationScreen.passwordInput, "alt.t7-fo2m9mfr");
+    helper.setValue(AccountCreationScreen.passwordInput, process.env.PASSCODE);
     if (!driver.isIOS) {
         helper.hideKeyboardIfOpen();
     }
 
-    AccountCreationScreen.confirmPasswordInput.setValue("alt.t7-fo2m9mfr");
+    AccountCreationScreen.confirmPasswordInput.setValue(process.env.PASSCODE);
     if (!driver.isIOS) {
         helper.hideKeyboardIfOpen();
     }
