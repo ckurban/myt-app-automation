@@ -2,6 +2,7 @@ Feature: Create Account
     As a user should be able to create a MyT account
     So that I can manage my car via MyT app
 
+    @smoke
     Scenario: Successfully Create Account
         Given I am on Create a MyT account screen
         When I enter my all my details
