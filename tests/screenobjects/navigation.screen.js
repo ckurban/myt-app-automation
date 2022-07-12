@@ -6,7 +6,8 @@ const SELECTORS = {
         SERVICES_TAB: "~Tab List button",
         NOTIFICATION_TAB: "~Tab Notification button",
         CHAT_TAB: "~Tab Chat button",
-        ACCOUNT_TAB: "~Tab Accounts button"
+        ACCOUNT_TAB:
+            '(//androidx.appcompat.widget.LinearLayoutCompat[@resource-id="app.mytoyota.toyota.com.mytoyota:id/BottomNavigation_Container"])[5]'
     },
 
     IOS: {

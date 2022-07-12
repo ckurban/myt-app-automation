@@ -10,9 +10,9 @@ Feature: Login Positive
         When I enter login feature email ID
         When I enter valid passcode 1 time to login to my account
         Then I tap on LOGIN button on LOGIN screen
-        And  I allow location permission if shows up
+        And  I allow location permission if shows up for ANDROID
         Then I tap on SKIP button on ACTIVATION screen
-        And  I allow location permission if shows up
+        And  I allow location permission if shows up for IOS
         And Empty Car Section is displayed
         Then I tap on ACCOUNT bottom nav bar
         And I logout from the app
@@ -25,9 +25,9 @@ Feature: Login Positive
         When I enter login feature email ID
         When I enter valid passcode 1 time to login to my account
         Then I tap on LOGIN button on LOGIN screen
-        And  I allow location permission if shows up
+        And  I allow location permission if shows up for ANDROID
         Then I tap on SKIP button on ACTIVATION screen
-        And  I allow location permission if shows up
+        And  I allow location permission if shows up for IOS
         And Empty Car Section is displayed
         Then I tap on ACCOUNT bottom nav bar
         Then I tap on SETTINGS button on ACCOUNT screen

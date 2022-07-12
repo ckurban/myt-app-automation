@@ -1,4 +1,4 @@
-import {Given, Then, When} from "cucumber";
+import { Given, Then, When } from "cucumber";
 import OnboardingScreen from "../screenobjects/onboarding.screen";
 import LoginScreen from "../screenobjects/login.screen";
 import HomeScreen from "../screenobjects/home.screen";
@@ -6,7 +6,7 @@ import AddCarScreen from "../screenobjects/addCar.screen";
 import NavigationScreen from "../screenobjects/navigation.screen";
 import AccountScreen from "../screenobjects/account.screen";
 import helper from "../utils/helper";
-import {expect} from "chai";
+import { expect } from "chai";
 
 Given(/^I am on dummy page/, () => {
     //    Skip the line
@@ -38,7 +38,6 @@ Given(/^I select Preview env/, async () => {
     let x = await element.getLocation("x");
     let y = await element.getLocation("y");
 
-
     for (let i = 0; i < 6; i++) {
         driver.touchAction({
             action: "tap",
@@ -56,7 +55,9 @@ Given(/^I am on login passcode screen/, () => {
     expect(LoginScreen.passwordInput.isDisplayed()).to.equal(true);
 });
 
-Given(/^I tap on "Log into a different account" link on login passcode screen/, () => {
+Given(
+    /^I tap on "Log into a different account" link on login passcode screen/,
+    () => {
         // helper.click(LoginScreen.logoutLink);
     }
 );
@@ -67,7 +68,9 @@ When(/^I enter (.+) feature email ID$/, email => {
     helper.hideKeyboardIfOpen();
 });
 
-When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, email => {
+When(
+    /^I enter (valid|invalid|valid resend|passcode reset) email ID$/,
+    email => {
         helper.setUserEmail(process.env.REGISTERED_USER_EMAIL);
         helper.enterEmailToEmailInputField(email);
         helper.setCurrentTimeStamp();
@@ -90,9 +93,11 @@ When(/^I enter (valid|invalid|valid resend|passcode reset) email ID$/, email => 
 //     // helper.click(LoginScreen.loginButton);
 // });
 
-When(/^I allow location permission if shows up$/, () => {
-    if (HomeScreen.allowLocationPermissionButton.isDisplayed()) {
-        helper.click(HomeScreen.allowLocationPermissionButton);
+When(/^I allow location permission if shows up for (.*)$/, os => {
+    if ((driver.isIOS && os === "IOS") || (!driver.isIOS && os === "ANDROID")) {
+        if (HomeScreen.allowLocationPermissionButton.isDisplayed()) {
+            helper.click(HomeScreen.allowLocationPermissionButton);
+        }
     }
 });
 
@@ -126,7 +131,18 @@ When(/^I tap on (.*) bottom nav bar$/, page => {
             helper.click(NavigationScreen.chat);
             break;
         case "ACCOUNT":
-            helper.click(NavigationScreen.account);
+            if (driver.isIOS) {
+                helper.click(NavigationScreen.account);
+            } else {
+                const location = NavigationScreen.account.getLocation();
+                console.log("location", location);
+                browser.touchAction({
+                    action: "tap",
+                    x: location.x,
+                    y: location.y
+                });
+            }
+
             break;
         default:
             break;
@@ -156,7 +172,7 @@ When(/^I tap on (.*) button on (.*) screen$/, (button, page) => {
                 case "LOGIN":
                     if (!driver.isIOS) {
                         helper.click(LoginScreen.loginButton);
-                    } 
+                    }
                     driver.pause(5000);
                     break;
                 default:
@@ -181,12 +197,23 @@ When(/^I tap on (.*) button on (.*) screen$/, (button, page) => {
 When(/^I enable passcode login$/, () => {
     helper.waitForIsShown(AccountScreen.settingsHeader);
     helper.click(AccountScreen.settingsPasscodeToggle);
+
     helper.waitForIsShown(AccountScreen.createPinHeader);
-    helper.click(AccountScreen.createPinInput);
-    helper.setValue(AccountScreen.createPinInput, process.env.PASSCODE);
-    driver.pause(1000);
-    helper.click(AccountScreen.createPinInput);
-    helper.setValue(AccountScreen.createPinInput, process.env.PASSCODE);
+    if (driver.isIOS) {
+        helper.click(AccountScreen.createPinInput);
+        helper.setValue(AccountScreen.createPinInput, process.env.PASSCODE);
+
+        driver.pause(1000);
+        helper.click(AccountScreen.createPinInput);
+        helper.setValue(AccountScreen.createPinInput, process.env.PASSCODE);
+    } else {
+        helper.click(AccountScreen.createPinInput);
+        helper.androidPressKeyCode(process.env.PASSCODE);
+
+        driver.pause(1000);
+        helper.click(AccountScreen.createPinInput);
+        helper.androidPressKeyCode(process.env.PASSCODE);
+    }
 });
 
 When(/^I reset the app$/, () => {
@@ -198,7 +225,9 @@ When(/^I logout from the app$/, () => {
     helper.click(AccountScreen.logout);
 });
 
-Then(/^I enter (valid|invalid) passcode (.+) time to login to my account$/, (condition, attempt) => {
+Then(
+    /^I enter (valid|invalid) passcode (.+) time to login to my account$/,
+    (condition, attempt) => {
         if (condition === "valid") {
             helper.click(LoginScreen.passwordInput);
             helper.waitUntilKeyboardIsShown();
@@ -245,7 +274,9 @@ Then(/^I should see invalid (passcode|attempt) error message$/, errorType => {
     }
 });
 
-Then(/^I should see invalid email error message for below written invalid emails$/, data => {
+Then(
+    /^I should see invalid email error message for below written invalid emails$/,
+    data => {
         data.raw().map(subarray => {
             for (let count = 0; count < subarray.length; count++) {
                 helper.setUserEmail(subarray[count]);
