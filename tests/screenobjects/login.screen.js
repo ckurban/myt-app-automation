@@ -6,9 +6,11 @@ const SELECTORS = {
         TITLE: "id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_TitleText",
         DESCRIPTION:
             "id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_DescriptionText",
+        SWITCH_ENV_BUTTON:
+            "id=app.mytoyota.toyota.com.mytoyota:id/hiddenPreferencesButton",
         PREVIEW_ENV:
-            "id=app.mytoyota.toyota.com.mytoyota:id/EnvironmentItemBackend_Container",
-        SAVE_ENV_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/S_CardView",
+            '(//android.widget.RelativeLayout[@resource-id="app.mytoyota.toyota.com.mytoyota:id/EnvironmentItemBackend_Container"])[2]',
+        SAVE_ENV_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/DebugPreferences_SaveButton",
         EMAIL_LABEL:
             '(//android.widget.TextView[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_hint"])[1]',
         EMAIL_INPUT:
@@ -46,22 +48,18 @@ const SELECTORS = {
         EMAIL_LABEL: "id=Email",
         EMAIL_INPUT:
             '(//XCUIElementTypeTextField[@type="XCUIElementTypeTextField" ])[1]',
-        CLEAR_EMAIL_INPUT:
-            'id=SmallCross',
+        CLEAR_EMAIL_INPUT: "id=SmallCross",
         PASSWORD_LABEL: "id=Password",
         PASSWORD_INPUT: "(//XCUIElementTypeSecureTextField)",
-        SHOW_PASSWORD_INPUT:
-            'Login.PasswordToggle',
+        SHOW_PASSWORD_INPUT: "Login.PasswordToggle",
         FORGOT_PASSWORD_BUTTON: "id=Login.ForgotPasswordButton",
         FORGOT_PASSWORD_TEXT: "(//XCUIElementTypeStaticText)",
         LOGIN_BUTTON: "id=Login.LoginButton",
         LOGIN_TEXT: "id=Log in",
         SIGN_UP_BUTTON: "id=Login.RegisterButton",
         SIGN_UP_TEXT: "",
-        SIGN_UP_ICON_BUTTON:
-            "id=Login.RegisterButton",
-        ISSUE_MODAL_BUTTON:
-            "id=PopUp.Button.0",
+        SIGN_UP_ICON_BUTTON: "id=Login.RegisterButton",
+        ISSUE_MODAL_BUTTON: "id=PopUp.Button.0",
         APP_VERSION: "id=Login.VersionLabel"
     }
 };
@@ -133,6 +131,10 @@ class LoginScreen extends AppScreen {
 
     get apiVersion() {
         return $(SELECTORS[OS].APP_VERSION);
+    }
+
+    get switchEnvButton() {
+        return $(SELECTORS[OS].SWITCH_ENV_BUTTON);
     }
 
     get getPreviewEnv() {

@@ -23,7 +23,7 @@ exports.config = merge(main.config, {
 
     suites: {
         positive1: [
-            './tests/features/login.feature',
+            // './tests/features/login.feature',
             './tests/features/account-creation.feature',
         ],
         positive2: [

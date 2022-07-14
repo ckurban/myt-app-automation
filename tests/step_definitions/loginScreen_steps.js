@@ -33,21 +33,10 @@ Given(/^I am on MyT app login page$/, () => {
     helper.click(OnboardingScreen.getStartedButton);
 });
 
-Given(/^I select Preview env/, async () => {
-    let element = await LoginScreen.title;
-    let x = await element.getLocation("x");
-    let y = await element.getLocation("y");
-
-    for (let i = 0; i < 6; i++) {
-        driver.touchAction({
-            action: "tap",
-            x: x,
-            y: y,
-            element: element
-        });
-        await driver.pause(50);
-    }
-    await driver.pause(5000);
+Given(/^I select Preview env/,  () => {
+    helper.click(LoginScreen.switchEnvButton);
+    helper.click(LoginScreen.getPreviewEnv);
+    helper.click(LoginScreen.saveEnvSelectionButton);
 });
 
 Given(/^I am on login passcode screen/, () => {
@@ -66,6 +55,10 @@ When(/^I enter (.+) feature email ID$/, email => {
     helper.click(LoginScreen.emailInput);
     helper.setValue(LoginScreen.emailInput, process.env.REGISTERED_USER_EMAIL);
     helper.hideKeyboardIfOpen();
+});
+
+Then(/^I validate that the email is populated properly$/, email => {
+   
 });
 
 When(
@@ -148,46 +141,43 @@ When(/^I tap on (.*) bottom nav bar$/, page => {
             break;
     }
 });
-When(/^I tap on (.*) button on (.*) screen$/, (button, page) => {
-    switch (page) {
-        case "ACCOUNT":
-            switch (button) {
-                case "PERSONAL_DETAILS":
-                    break;
-                case "ADDRESS":
-                    break;
-                case "SETTINGS":
-                    helper.click(AccountScreen.settings);
-                    break;
-                case "PRIVACY_POLICY":
-                    break;
-                case "LOG_OUT":
-                    break;
-                default:
-                    break;
-            }
+
+When(/^I tap on (.*) button on ACCOUNT screen$/, button => {
+    switch (button) {
+        case "PERSONAL_DETAILS":
             break;
+        case "ADDRESS":
+            break;
+        case "SETTINGS":
+            helper.click(AccountScreen.settings);
+            break;
+        case "PRIVACY_POLICY":
+            break;
+        case "LOG_OUT":
+            break;
+        default:
+            break;
+    }
+});
+
+When(/^I tap on (.*) button on LOGIN screen$/, button => {
+    switch (button) {
         case "LOGIN":
-            switch (button) {
-                case "LOGIN":
-                    if (!driver.isIOS) {
-                        helper.click(LoginScreen.loginButton);
-                    }
-                    driver.pause(5000);
-                    break;
-                default:
-                    break;
+            if (!driver.isIOS) {
+                helper.click(LoginScreen.loginButton);
             }
+            driver.pause(5000);
             break;
-        case "ACTIVATION":
-            switch (button) {
-                case "SKIP":
-                    helper.waitForIsShown(HomeScreen.closeButton);
-                    helper.click(HomeScreen.closeButton);
-                    break;
-                default:
-                    break;
-            }
+        default:
+            break;
+    }
+});
+
+When(/^I tap on (.*) button on ACTIVATION screen$/, button => {
+    switch (button) {
+        case "SKIP":
+            helper.waitForIsShown(HomeScreen.closeButton);
+            helper.click(HomeScreen.closeButton);
             break;
         default:
             break;

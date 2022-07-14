@@ -6,7 +6,7 @@ Feature: Login Positive
     Scenario: Successful login in with valid email and password
         Given I am on MyT app login page
         And  I skip app warning if shows up
-        # And I select Preview env
+        And I select Preview env
         When I enter login feature email ID
         When I enter valid passcode 1 time to login to my account
         Then I tap on LOGIN button on LOGIN screen
@@ -18,7 +18,7 @@ Feature: Login Positive
         And I logout from the app
         Then I reset the app
 
-    @smoke
+    # @smoke
     Scenario: Successful login in with passcode
         Given I am on MyT app login page
         And  I skip app warning if shows up
