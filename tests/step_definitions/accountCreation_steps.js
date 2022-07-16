@@ -4,6 +4,7 @@ import LoginScreen from "../screenobjects/login.screen";
 import AccountCreationScreen from "../screenobjects/accountCreation.screen";
 import helper from "../utils/helper";
 import { expect } from "chai";
+import webView from '../utils/webView';
 
 Given(/^I am on Create a MyT account screen/, () => {
     helper.waitForIsShown(LoginScreen.signUpButton);
@@ -33,7 +34,10 @@ When(/^I enter my all my details/, () => {
     );
 
     helper.click(AccountCreationScreen.emailInput);
-    helper.setValue(AccountCreationScreen.emailInput, process.env.USER_EMAIL);
+    const id = `${Date.now()}`;
+    let email = process.env.USER_EMAIL_ADDRESS + '+' + id + process.env.USER_EMAIL_CLIENT;
+    helper.setUserEmail(email);
+    helper.setValue(AccountCreationScreen.emailInput, email);
     helper.hideKeyboardIfOpen();
 
     helper.click(AccountCreationScreen.passwordInput);
@@ -84,5 +88,13 @@ When(/^I tap on Login button on Activate your account screen/, () => {
     helper.click(AccountCreationScreen.openEmailLoginButton);
 });
 
-When(/^I activate my account using the email link/, () => {
+When(/^I get activation link/, async() => {
+    const activationLink = await helper.getMessageMailsac(process.env.USER_EMAIL)
+    helper.setActivationLink(activationLink);
+});
+
+Then(/^I click on activation link to login to my account$/, () => {
+    driver.startActivity('com.android.chrome', 'com.google.android.apps.chrome.Main');
+    webView.waitForWebsiteLoaded(helper.activationLink);
+    webView.switchToNativeContext();
 });

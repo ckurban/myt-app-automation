@@ -14,7 +14,8 @@ Feature: Create Account
         And I accept the privacy notice
         And I tap on I agree button on Terms & Conditions screen
         And I tap on Login button on Activate your account screen
-        And I activate my account using the email link
+        And I get activation link
+        Then I click on activation link to login to my account
         Then I validate that the email is populated properly
         When I enter valid passcode 1 time to login to my account
         Then I tap on LOGIN button on LOGIN screen

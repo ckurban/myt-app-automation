@@ -7,6 +7,7 @@ import gmailCredentials from '../utils/gmail/credentials';
 import gmailToken from '../utils/gmail/token';
 import gesture from '../utils/gestures';
 import {logout} from '../api/services/admin/admin';
+import {getMessageById,getMessages} from '../api/services/mailsac/mailsac';
 import {expect} from 'chai';
 
 const {toJson} = require('xml2json');
@@ -88,10 +89,15 @@ class Helper {
         this._hayStackName = null;
         this._hayStackTarget = null;
         this._hayStackBalance = null;
+        this._activationLink=null
     }
 
     get magicLink() {
         return this._magicLink;
+    }
+
+    get activationLink() {
+        return this._activationLink;
     }
 
     get userEmail() {
@@ -148,6 +154,14 @@ class Helper {
 
     setNotifications(notifications) {
         this._notifications = notifications;
+    }
+
+    setMagicLink (body) {
+        this._magicLink = this.getMagicLink(body);
+    }
+
+    setActivationLink (activationLink) {
+        this._activationLink = activationLink;
     }
 
     setLastNotificationElement(element) {
@@ -674,6 +688,20 @@ class Helper {
 
     cleanCommaAndSpaces(value) {
         return value.replace(/[,\s]/g, "").trim();
+    }
+
+    async getMessageMailsac(email) {
+        const [err, response] = await to(getMessages(email));
+        if (response) {
+            console.log(`===== Getting emails from Mailsac  =====\n`);
+            const emails = response.data
+            const email = emails.slice(-1)[0];
+            const activationLink= email["links"]
+            console.log(activationLink[1]);
+            return activationLink[1]
+        } else if (err) {
+            throw new Error(`${err}`);
+        }
     }
 }
 
