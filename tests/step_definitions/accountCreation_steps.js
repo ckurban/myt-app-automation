@@ -97,4 +97,7 @@ Then(/^I click on activation link to login to my account$/, () => {
     driver.startActivity('com.android.chrome', 'com.google.android.apps.chrome.Main');
     webView.waitForWebsiteLoaded(helper.activationLink);
     webView.switchToNativeContext();
+    driver.pause(5000);
+    driver.launchApp();
+    driver.pause(5000);
 });

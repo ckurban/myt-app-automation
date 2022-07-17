@@ -34,6 +34,7 @@ Given(/^I am on MyT app login page$/, () => {
 });
 
 Given(/^I select Preview env/,  () => {
+    helper.waitForIsShown(LoginScreen.switchEnvButton);
     helper.click(LoginScreen.switchEnvButton);
     helper.click(LoginScreen.getPreviewEnv);
     helper.click(LoginScreen.saveEnvSelectionButton);
@@ -51,14 +52,25 @@ Given(
     }
 );
 
-When(/^I enter (.+) feature email ID$/, email => {
+When(/^I enter (.+) feature email ID$/, feature => {
     helper.click(LoginScreen.emailInput);
-    helper.setValue(LoginScreen.emailInput, process.env.REGISTERED_USER_EMAIL);
+    switch (feature) {
+        case "login":
+            helper.setValue(LoginScreen.emailInput, process.env.REGISTERED_USER_EMAIL);
+            break;
+        case "onboarding":
+            helper.setValue(LoginScreen.emailInput, helper.userEmail);
+            break;
+        default:
+            break;
+    }
     helper.hideKeyboardIfOpen();
 });
 
 Then(/^I validate that the email is populated properly$/, email => {
-   
+    helper.click(LoginScreen.emailInput);
+    helper.setValue(LoginScreen.emailInput, helper.userEmail);
+    helper.hideKeyboardIfOpen();
 });
 
 When(

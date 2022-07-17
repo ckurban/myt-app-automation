@@ -16,23 +16,13 @@ Feature: Create Account
         And I tap on Login button on Activate your account screen
         And I get activation link
         Then I click on activation link to login to my account
-        Then I validate that the email is populated properly
+        And  I skip app warning if shows up
+        And I select Preview env
+        When I enter onboarding feature email ID
         When I enter valid passcode 1 time to login to my account
         Then I tap on LOGIN button on LOGIN screen
         And  I allow location permission if shows up for ANDROID
         Then I tap on SKIP button on ACTIVATION screen
         And  I allow location permission if shows up for IOS
         And Empty Car Section is displayed
-        Then I tap on ACCOUNT bottom nav bar
-        And I logout from the app
-        Then I reset the app
-        # And The app redirects user to an email app
-        # And I tap on the activation link in the email
-        # Then Login screen is displayed with the created account's email prefilled
-        # When I enter valid passcode 1 time to login to my account
-        # Then I tap on LOGIN button on LOGIN screen
-        # And  I allow location permission if shows up
-        # Then I tap on SKIP button on ACTIVATION screen
-        # And  I allow location permission if shows up
-        # And Empty Car Section is displayed
 

@@ -80,6 +80,7 @@ const SELECTORS = {
         TERMS_OF_USE_BUTTON: "id=TermsOfUse.CreateAccountButton",
         OPEN_EMAIL_TITLE: "id=Activate your account.",
         OPEN_EMAIL_LOGIN_BUTTON: "id=Resend.LoginButton"
+
     }
 };
 
