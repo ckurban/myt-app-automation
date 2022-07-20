@@ -24,7 +24,7 @@ exports.config = merge(main.config, {
     suites: {
         positive1: [
             './tests/features/login.feature',
-            './tests/features/account-creation.feature',
+            // './tests/features/account-creation.feature',
         ],
         positive2: [
             './tests/features/login.feature',
@@ -69,6 +69,7 @@ exports.config = merge(main.config, {
             'browserstack.networkLogs': false,
             'browserstack.localIdentifier': localIdentifier,
             'browserstack.idleTimeout': '6000',
+            'browserstack.enableBiometric': true,
             'app': APP_BS_URL,
             maxInstances: 5,
 

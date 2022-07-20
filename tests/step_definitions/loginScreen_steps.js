@@ -187,12 +187,13 @@ When(/^I tap on (.*) button on LOGIN screen$/, button => {
 
 When(/^I tap on (.*) button on ACTIVATION screen$/, button => {
     switch (button) {
-        case "SKIP":
-            helper.waitForIsShown(HomeScreen.closeButton);
-            helper.click(HomeScreen.closeButton);
-            break;
-        default:
-            break;
+    case 'SKIP':
+        helper.waitForIsShown(HomeScreen.closeButton);
+        helper.click(HomeScreen.closeButton);
+        break;
+    default:
+        driver.pause(5000);
+        break;
     }
 });
 
@@ -300,4 +301,10 @@ Then(/^I wait for (.*) seconds$/, timeToWait => {
 
 Then(/^I click on Start chat button on the screen$/, () => {
     helper.click(LoginScreen.startChatButton);
+});
+
+Then(/^Biometric feature enabling pop-up is displayed$/, () => {
+    driver.pause(5000);
+    helper.click(LoginScreen.yesEnableBiometricsButton);
+
 });

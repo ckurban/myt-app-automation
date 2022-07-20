@@ -36,7 +36,8 @@ const SELECTORS = {
             "id=app.mytoyota.toyota.com.mytoyota:id/S_ImageView",
         ISSUE_MODAL_BUTTON:
             "id=app.mytoyota.toyota.com.mytoyota:id/Dialog_Action_Positive",
-        APP_VERSION: "id=app.mytoyota.toyota.com.mytoyota:id/Text_Version"
+        APP_VERSION: "id=app.mytoyota.toyota.com.mytoyota:id/Text_Version",
+        YES_ENABLE_BIOMETRICS_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/S_CardView",
     },
     IOS: {
         LOGIN_SCREEN: "id=MyServices_Toyota.LoginView",
@@ -111,6 +112,10 @@ class LoginScreen extends AppScreen {
 
     get loginButton() {
         return $(SELECTORS[OS].LOGIN_BUTTON);
+    }
+
+    get yesEnableBiometricsButton() {
+        return $(SELECTORS[OS].YES_ENABLE_BIOMETRICS_BUTTON);
     }
 
     get loginText() {
