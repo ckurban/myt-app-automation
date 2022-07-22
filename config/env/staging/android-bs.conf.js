@@ -53,7 +53,7 @@ exports.config = merge(main.config, {
             'project': 'Mobile',
             'build': 'Android',
             'name': `Login`,
-            'noReset': true,
+            'noReset': false,
             'fullReset': false,
             'clearSystemFiles': true,
             'autoGrantPermissions': true,

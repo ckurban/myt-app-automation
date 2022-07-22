@@ -304,7 +304,17 @@ Then(/^I click on Start chat button on the screen$/, () => {
 });
 
 Then(/^Biometric feature enabling pop-up is displayed$/, () => {
-    driver.pause(5000);
+    // driver.pause(5000);
     helper.click(LoginScreen.yesEnableBiometricsButton);
+});
 
+Then(/^I validate that Biometrics turned (.*)$/, (condition) => {
+    let actualText = AccountScreen.settingsBiometricsText.getText();
+    if (condition === 'ON') {
+        expect(actualText).to.equal('ON');
+    } else if (condition === 'OFF') {
+        expect(actualText).to.equal('OFF');
+    } else {
+        console.log('NO TEST');
+    }
 });
