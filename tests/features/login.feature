@@ -18,7 +18,7 @@ Feature: Login Positive
         And I logout from the app
         Then I reset the app
 
-    # @smoke
+    @smoke
     Scenario: Successful login in with passcode
         Given I am on MyT app login page
         And  I skip app warning if shows up

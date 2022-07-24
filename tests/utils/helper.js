@@ -1,62 +1,119 @@
-import {google} from 'googleapis';
-import {Base64 as base64} from 'js-base64';
-import to from 'await-to-js';
-import LoginScreen from '../screenobjects/login.screen';
-import AndroidNotification from '../screenobjects/notification.android.screen';
-import gmailCredentials from '../utils/gmail/credentials';
-import gmailToken from '../utils/gmail/token';
-import gesture from '../utils/gestures';
-import {logout} from '../api/services/admin/admin';
-import {getMessageById,getMessages} from '../api/services/mailsac/mailsac';
-import {expect} from 'chai';
+import { google } from "googleapis";
+import { Base64 as base64 } from "js-base64";
+import to from "await-to-js";
+import LoginScreen from "../screenobjects/login.screen";
+import AndroidNotification from "../screenobjects/notification.android.screen";
+import gmailCredentials from "../utils/gmail/credentials";
+import gmailToken from "../utils/gmail/token";
+import gesture from "../utils/gestures";
+import { logout } from "../api/services/admin/admin";
+import { getMessageById, getMessages } from "../api/services/mailsac/mailsac";
+import { expect } from "chai";
 
-const {toJson} = require('xml2json');
+const { toJson } = require("xml2json");
 
 const SELECTORS = {
     ANDROID: {
-        TEXT: '*//android.widget.TextView',
-        TEXT_FIELD: '*//android.widget.EditText',
+        TEXT: "*//android.widget.TextView",
+        TEXT_FIELD: "*//android.widget.EditText"
     },
     IOS: {
         GENERIC_TEXT: null,
-        TEXT_ELEMENT: '-ios predicate string:type == \'XCUIElementTypeStaticText\'',
-    },
+        TEXT_ELEMENT:
+            "-ios predicate string:type == 'XCUIElementTypeStaticText'"
+    }
 };
 
 const ANDROID_KEY_CODE = {
-    '1': 8,
-    '2': 9,
-    '3': 10,
-    '4': 11,
-    '5': 12,
-    '6': 13,
-    '7': 14,
-    '8': 15,
-    '9': 16,
-    '0': 7,
-    '*': 227,
-    '#': 228
+    "1": 8,
+    "2": 9,
+    "3": 10,
+    "4": 11,
+    "5": 12,
+    "6": 13,
+    "7": 14,
+    "8": 15,
+    "9": 16,
+    "0": 7,
+    "*": 227,
+    "#": 228,
+    caps: 115,
+    a: 29,
+    b: 30,
+    c: 31,
+    d: 32,
+    e: 33,
+    f: 34,
+    g: 35,
+    h: 36,
+    i: 37,
+    j: 38,
+    k: 39,
+    l: 40,
+    m: 41,
+    n: 42,
+    o: 43,
+    p: 44,
+    q: 45,
+    r: 46,
+    s: 47,
+    t: 48,
+    u: 49,
+    v: 50,
+    w: 51,
+    x: 52,
+    y: 53,
+    z: 54
 };
 
 const IOS_KEY_CODE = {
-    '1': 49,
-    '2': 50,
-    '3': 51,
-    '4': 52,
-    '5': 53,
-    '6': 54,
-    '7': 55,
-    '8': 56,
-    '9': 57,
-    '0': 48,
-    '*': 227,
-    '#': 35
+    "1": 49,
+    "2": 50,
+    "3": 51,
+    "4": 52,
+    "5": 53,
+    "6": 54,
+    "7": 55,
+    "8": 56,
+    "9": 57,
+    "0": 48,
+    "*": 227,
+    "#": 35,
+    a: 4,
+    b: 5,
+    c: 6,
+    d: 7,
+    e: 8,
+    f: 9,
+    g: 10,
+    h: 11,
+    i: 12,
+    j: 13,
+    k: 14,
+    l: 15,
+    m: 16,
+    n: 17,
+    o: 18,
+    p: 19,
+    q: 20,
+    r: 21,
+    s: 22,
+    t: 23,
+    u: 24,
+    v: 25,
+    w: 26,
+    x: 27,
+    y: 28,
+    z: 29
 };
 
 const DEFAULT_TIMEOUT = process.env.DEFAULT_TIMEOUT_60000_MILLISECOND;
-const DEFAULT_PAUSE_TIME_500_MILLISECOND = process.env.DEFAULT_PAUSE_TIME_500_MILLISECOND;
-const DEFAULT_PAUSE_TIME_2000_MILLISECOND = process.env.DEFAULT_PAUSE_TIME_2000_MILLISECOND;
-const DEFAULT_PAUSE_TIME_1000_MILLISECOND = process.env.DEFAULT_PAUSE_TIME_1000_MILLISECOND;
+const DEFAULT_PAUSE_TIME_500_MILLISECOND =
+    process.env.DEFAULT_PAUSE_TIME_500_MILLISECOND;
+const DEFAULT_PAUSE_TIME_2000_MILLISECOND =
+    process.env.DEFAULT_PAUSE_TIME_2000_MILLISECOND;
+const DEFAULT_PAUSE_TIME_1000_MILLISECOND =
+    process.env.DEFAULT_PAUSE_TIME_1000_MILLISECOND;
 
 let token;
 
@@ -89,7 +146,7 @@ class Helper {
         this._hayStackName = null;
         this._hayStackTarget = null;
         this._hayStackBalance = null;
-        this._activationLink=null
+        this._activationLink = null;
     }
 
     get magicLink() {
@@ -156,21 +213,29 @@ class Helper {
         this._notifications = notifications;
     }
 
-    setMagicLink (body) {
+    setMagicLink(body) {
         this._magicLink = this.getMagicLink(body);
     }
 
-    setActivationLink (activationLink) {
+    setActivationLink(activationLink) {
         this._activationLink = activationLink;
     }
 
     setLastNotificationElement(element) {
         if (element) {
             const elementLocation = element.getLocation();
-            const notificationAppName = AndroidNotification.notificationAppName(element).getText();
-            const notificationTime = AndroidNotification.notificationAppName(element).getText();
-            const notificationTitle = AndroidNotification.notificationTitle(element).getText();
-            const notificationText = AndroidNotification.notificationText(element).getText();
+            const notificationAppName = AndroidNotification.notificationAppName(
+                element
+            ).getText();
+            const notificationTime = AndroidNotification.notificationAppName(
+                element
+            ).getText();
+            const notificationTitle = AndroidNotification.notificationTitle(
+                element
+            ).getText();
+            const notificationText = AndroidNotification.notificationText(
+                element
+            ).getText();
 
             this._lastNotification = {
                 elementLocation,
@@ -183,7 +248,6 @@ class Helper {
             this._lastNotification = null;
         }
     }
-
 
     setAccountNumber(accountNumber) {
         this._accountNumber = accountNumber;
@@ -215,7 +279,7 @@ class Helper {
 
     getText(element) {
         driver.pause(DEFAULT_PAUSE_TIME_2000_MILLISECOND);
-        return element.getText()
+        return element.getText();
     }
 
     /**
@@ -230,12 +294,25 @@ class Helper {
         let visualText;
         try {
             if (driver.isAndroid) {
-                visualText = element.$$(SELECTORS.ANDROID.TEXT).reduce((currentValue, el) => `${currentValue} ${el.getText()}`, '');
+                visualText = element
+                    .$$(SELECTORS.ANDROID.TEXT)
+                    .reduce(
+                        (currentValue, el) => `${currentValue} ${el.getText()}`,
+                        ""
+                    );
             } else {
-                const iosElement = isXpath ? element.$$(SELECTORS.IOS.TEXT_ELEMENT) : element;
+                const iosElement = isXpath
+                    ? element.$$(SELECTORS.IOS.TEXT_ELEMENT)
+                    : element;
 
                 if (isXpath) {
-                    visualText = element.$$(SELECTORS.IOS.TEXT_ELEMENT).reduce((currentValue, el) => `${currentValue} ${el.getText()}`, '');
+                    visualText = element
+                        .$$(SELECTORS.IOS.TEXT_ELEMENT)
+                        .reduce(
+                            (currentValue, el) =>
+                                `${currentValue} ${el.getText()}`,
+                            ""
+                        );
                 } else {
                     visualText = iosElement.getText();
                 }
@@ -255,11 +332,11 @@ class Helper {
      */
     timeDifference(start, end) {
         const elapsed = (end - start) / 1000;
-        console.log('elapsed = ', elapsed, ' seconds');
+        console.log("elapsed = ", elapsed, " seconds");
     }
 
     tap(selector, x = 5, y = -5) {
-        $(selector).touchAction('tap', x, y);
+        $(selector).touchAction("tap", x, y);
     }
 
     click(element) {
@@ -288,67 +365,71 @@ class Helper {
         driver.waitUntil(
             () => driver.isKeyboardShown(),
             DEFAULT_TIMEOUT,
-            `Keyboard is not shown after default timeout : ${DEFAULT_TIMEOUT} milliseconds`,
+            `Keyboard is not shown after default timeout : ${DEFAULT_TIMEOUT} milliseconds`
         );
     }
 
     waitForIsShown(element) {
-        driver.waitUntil(() =>
+        driver.waitUntil(
+            () =>
                 element.waitForDisplayed({
                     timeout: DEFAULT_TIMEOUT,
                     reverse: false,
-                    timeoutMsg: 'Element is not shown',
+                    timeoutMsg: "Element is not shown",
                     interval: DEFAULT_PAUSE_TIME_500_MILLISECOND
                 }),
             DEFAULT_TIMEOUT,
-            `Element is not shown after default timeout : ${DEFAULT_TIMEOUT} milliseconds`,
+            `Element is not shown after default timeout : ${DEFAULT_TIMEOUT} milliseconds`
         );
     }
 
     waitForExist(element) {
-        driver.waitUntil(() =>
+        driver.waitUntil(
+            () =>
                 element.waitForExist({
                     timeout: DEFAULT_TIMEOUT,
                     reverse: false,
-                    timeoutMsg: 'Element is not exist',
+                    timeoutMsg: "Element is not exist",
                     interval: DEFAULT_PAUSE_TIME_500_MILLISECOND
                 }),
             DEFAULT_TIMEOUT,
-            `Element is not shown after default timeout : ${DEFAULT_TIMEOUT} milliseconds`,
+            `Element is not shown after default timeout : ${DEFAULT_TIMEOUT} milliseconds`
         );
     }
 
     waitForIsDisappeared(element) {
-        driver.waitUntil(() =>
+        driver.waitUntil(
+            () =>
                 element.isDisplayed({
                     timeout: DEFAULT_TIMEOUT,
                     reverse: false,
-                    timeoutMsg: 'Element is not appeared',
+                    timeoutMsg: "Element is not appeared",
                     interval: DEFAULT_PAUSE_TIME_500_MILLISECOND
                 }) === false,
             DEFAULT_TIMEOUT,
-            `Element is not disappeared after default timeout : ${DEFAULT_TIMEOUT} milliseconds`,
+            `Element is not disappeared after default timeout : ${DEFAULT_TIMEOUT} milliseconds`
         );
     }
 
     waitForNoExisting(element) {
-        driver.waitUntil(() =>
-                element.isExisting({timeout: DEFAULT_TIMEOUT}) === false,
+        driver.waitUntil(
+            () => element.isExisting({ timeout: DEFAULT_TIMEOUT }) === false,
             DEFAULT_TIMEOUT,
-            `Element is existing after default timeout : ${DEFAULT_TIMEOUT} milliseconds`,
+            `Element is existing after default timeout : ${DEFAULT_TIMEOUT} milliseconds`
         );
     }
 
     waitForIsEnabled(element) {
-        driver.waitUntil(() =>
+        driver.waitUntil(
+            () =>
                 element.waitForEnabled({
                     timeout: DEFAULT_TIMEOUT,
                     reverse: false,
-                    timeoutMsg: 'Element is not enabled',
+                    timeoutMsg: "Element is not enabled",
                     interval: DEFAULT_PAUSE_TIME_500_MILLISECOND
                 }),
             DEFAULT_TIMEOUT,
-            `Element is not enabled after default timeout : ${DEFAULT_TIMEOUT} milliseconds`,
+            `Element is not enabled after default timeout : ${DEFAULT_TIMEOUT} milliseconds`
         );
     }
 
@@ -364,8 +445,8 @@ class Helper {
         }
     }
 
-    enterPasscodeOnLoginScreen(condition = 'valid') {
-        if (condition === 'valid') {
+    enterPasscodeOnLoginScreen(condition = "valid") {
+        if (condition === "valid") {
             this.click(SignUpScreen.passcodeInput);
             this.waitUntilKeyboardIsShown();
             this.androidPressKeyCode(process.env.HAY_AUTO_USER_PASSCODE);
@@ -375,19 +456,20 @@ class Helper {
             this.androidPressKeyCode(HAY_AUTO_USER_INVALID_PASSCODE);
         }
         this.tapOnNoThanksLinkIfDisplayed();
-
     }
 
-    enterEmailToEmailInputField(email = 'valid') {
-        if (email === 'passcode reset') {
+    enterEmailToEmailInputField(email = "valid") {
+        if (email === "passcode reset") {
             this.waitForIsShown(LoginScreen.emailInputForgottenPassword);
             this.click(LoginScreen.emailInputForgottenPassword);
             LoginScreen.emailInputForgottenPassword.setValue(this.userEmail);
-        } else if (email === 'invalid') {
+        } else if (email === "invalid") {
             this.waitForIsShown(LoginScreen.emailInput);
             this.click(LoginScreen.emailInput);
-            LoginScreen.emailInput.setValue(`${email.toString()}${this.userEmail}`);
-        } else if (email === 'valid') {
+            LoginScreen.emailInput.setValue(
+                `${email.toString()}${this.userEmail}`
+            );
+        } else if (email === "valid") {
             this.waitForIsShown(LoginScreen.emailInput);
             this.click(LoginScreen.emailInput);
             LoginScreen.emailInput.setValue(this.userEmail);
@@ -396,17 +478,17 @@ class Helper {
             this.clearValue(LoginScreen.emailInput);
             this.click(LoginScreen.emailInput);
             driver.pause(2000);
-            this.setValue(LoginScreen.emailInput, this.userEmail)
+            this.setValue(LoginScreen.emailInput, this.userEmail);
             // LoginScreen.emailInput.setValue(this.userEmail);
         }
         this.hideKeyboardIfOpen();
     }
 
     enterEmailStep(valid, attempt) {
-        let passcode = process.env.HAY_AUTO_USER_PASSCODE.replace(/['"]+/g, '');
-        passcode = passcode.split(',');
+        let passcode = process.env.HAY_AUTO_USER_PASSCODE.replace(/['"]+/g, "");
+        passcode = passcode.split(",");
         for (let count = 0; count < attempt; count++) {
-            if (valid === 'invalid') {
+            if (valid === "invalid") {
                 passcode[0] = passcode[1];
             }
             for (let count = 0; count < passcode.length; count++) {
@@ -427,7 +509,11 @@ class Helper {
     }
 
     getRandomIntDigit(digit = 11) {
-        return Math.floor(Math.random().toString().slice(2, (digit + 2)));
+        return Math.floor(
+            Math.random()
+                .toString()
+                .slice(2, digit + 2)
+        );
     }
 
     getRandomPhoneNumber() {
@@ -442,7 +528,6 @@ class Helper {
         this._timeStamp = new Date().valueOf();
     }
 
-
     setUserEmail(email) {
         let data = {
             userEmail: email
@@ -451,15 +536,25 @@ class Helper {
     }
 
     authorize() {
-        const {client_secret, client_id, redirect_uris} = gmailCredentials.installed;
-        const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]);
+        const {
+            client_secret,
+            client_id,
+            redirect_uris
+        } = gmailCredentials.installed;
+        const oAuth2Client = new google.auth.OAuth2(
+            client_id,
+            client_secret,
+            redirect_uris[0]
+        );
         oAuth2Client.setCredentials(gmailToken);
         return oAuth2Client;
     }
 
     async getLastEmailId(gmail, query) {
         try {
-            console.log(`=====  Getting emails for  ${this.userEmail}.  =====\n`);
+            console.log(
+                `=====  Getting emails for  ${this.userEmail}.  =====\n`
+            );
             const res = await gmail.users.messages.list({
                 userId: process.env.HAY_AUTO_USER_EMAIL,
                 q: query
@@ -469,7 +564,9 @@ class Helper {
             if (mails.length > 0) {
                 return mails[0].id;
             } else {
-                console.log(`=====  No email found using this query ${query}.  =====\n`);
+                console.log(
+                    `=====  No email found using this query ${query}.  =====\n`
+                );
                 return null;
             }
         } catch (error) {
@@ -480,8 +577,8 @@ class Helper {
     async getEmailById(gmail, id) {
         try {
             const res = await gmail.users.messages.get({
-                'userId': process.env.HAY_AUTO_USER_EMAIL,
-                'id': id
+                userId: process.env.HAY_AUTO_USER_EMAIL,
+                id: id
             });
             return res.data;
         } catch (error) {
@@ -490,22 +587,22 @@ class Helper {
     }
 
     getElementFromListOfElementsWithExpectedValue(selector, expectedValue) {
-        let elements, elem, found = false;
+        let elements,
+            elem,
+            found = false;
 
         expectedValue = expectedValue.toLowerCase();
 
-        driver.waitUntil(function () {
-            return $$(selector).length !== 0
+        driver.waitUntil(function() {
+            return $$(selector).length !== 0;
         });
 
         elements = $$(selector);
-        elements.forEach((element) => {
-
+        elements.forEach(element => {
             let actual = element.getText();
             actual = actual.toLowerCase().trim();
 
             if (actual === expectedValue && found === false) {
-
                 found = true;
                 elem = element;
                 return element;
@@ -514,8 +611,16 @@ class Helper {
         return elem;
     }
 
-    async getLatestEmailPayload(gmail, query, attempt = 0, maxAttempt = 10, defaultTimeout = DEFAULT_PAUSE_TIME_10000_MILLISECOND) {
-        let lastEmailId, email, internalDate = null;
+    async getLatestEmailPayload(
+        gmail,
+        query,
+        attempt = 0,
+        maxAttempt = 10,
+        defaultTimeout = DEFAULT_PAUSE_TIME_10000_MILLISECOND
+    ) {
+        let lastEmailId,
+            email,
+            internalDate = null;
         do {
             lastEmailId = await this.getLastEmailId(gmail, query);
             if (lastEmailId !== null) {
@@ -524,30 +629,44 @@ class Helper {
             } else {
                 internalDate = this._timeStamp;
             }
-            console.log(`=====  Email NOT found. Waiting for ${defaultTimeout} ms...  =====`);
+            console.log(
+                `=====  Email NOT found. Waiting for ${defaultTimeout} ms...  =====`
+            );
             await new Promise(r => setTimeout(r, defaultTimeout));
             attempt += 1;
-        } while (attempt < maxAttempt && internalDate <= this._timeStamp && email !== null);
-        if (email === null || email === undefined || internalDate <= this._timeStamp) {
+        } while (
+            attempt < maxAttempt &&
+            internalDate <= this._timeStamp &&
+            email !== null
+        );
+        if (
+            email === null ||
+            email === undefined ||
+            internalDate <= this._timeStamp
+        ) {
             throw new Error(`=====  Email NOT found.  =====\n`);
         }
-        console.log(`=====  Email FOUND: email timestamp ${internalDate}  =====\n`);
+        console.log(
+            `=====  Email FOUND: email timestamp ${internalDate}  =====\n`
+        );
         return email.payload;
     }
 
     async getLatestEmail() {
         const auth = this.authorize();
-        const gmail = google.gmail({version: 'v1', auth});
+        const gmail = google.gmail({ version: "v1", auth });
         const query = `from:${HAY_NO_REPLY_FROM} to:${this.userEmail} is:unread`;
         let payload = await this.getLatestEmailPayload(gmail, query);
-        let part = payload.parts.filter(function (part) {
-            return part.mimeType === 'text/html';
+        let part = payload.parts.filter(function(part) {
+            return part.mimeType === "text/html";
         });
-        return base64.decode(part[0].body.data.replace(/-/g, '+').replace(/_/g, '/'));
+        return base64.decode(
+            part[0].body.data.replace(/-/g, "+").replace(/_/g, "/")
+        );
     }
 
     androidPressKeyCode(passcode) {
-        passcode.split('').forEach(code => {
+        passcode.split("").forEach(code => {
             if (ANDROID_KEY_CODE[code]) {
                 driver.pause(DEFAULT_PAUSE_TIME_2000_MILLISECOND);
                 driver.pressKeyCode(ANDROID_KEY_CODE[code]);
@@ -557,7 +676,7 @@ class Helper {
     }
 
     iosPressKeyCode(text) {
-        text.split('').forEach(code => {
+        text.split("").forEach(code => {
             if (IOS_KEY_CODE[code]) {
                 driver.pause(DEFAULT_PAUSE_TIME_2000_MILLISECOND);
                 driver.pressKeyCode(IOS_KEY_CODE[code]);
@@ -569,7 +688,11 @@ class Helper {
     yearPicker(element, age) {
         for (let i = 0; i < age; i++) {
             if (driver.isIOS) {
-                driver.execute('mobile: selectPickerWheelValue', {order: 'previous', offset: 0.2, element: element})
+                driver.execute("mobile: selectPickerWheelValue", {
+                    order: "previous",
+                    offset: 0.2,
+                    element: element
+                });
             } else {
                 this.tap(element);
             }
@@ -585,13 +708,20 @@ class Helper {
     }
 
     getLatestHayNotifications() {
-        return AndroidNotification.notifications.filter(notification => AndroidNotification.notificationAppName(notification).getText() === 'Hay');
-
+        return AndroidNotification.notifications.filter(
+            notification =>
+                AndroidNotification.notificationAppName(
+                    notification
+                ).getText() === "Hay"
+        );
     }
 
     clearAllHayNotifications(radius) {
         for (let i = 0; i < this._notifications.length; i++) {
-            gesture.swipeRightFrom(this._notifications[i].getLocation(), radius);
+            gesture.swipeRightFrom(
+                this._notifications[i].getLocation(),
+                radius
+            );
         }
     }
 
@@ -615,7 +745,6 @@ class Helper {
         }
     }
 
-
     iosAllowNotifications() {
         driver.pause(DEFAULT_PAUSE_TIME_5000_MILLISECOND);
         if (SignUpScreen.iosNativePopUpAllowButton.isDisplayed()) {
@@ -638,7 +767,7 @@ class Helper {
 
     scrollFromToOffset(from, to) {
         let fromLocation = from.getLocation();
-        let offsetFromLocation = {x: fromLocation.x, y: fromLocation.y + 30};
+        let offsetFromLocation = { x: fromLocation.x, y: fromLocation.y + 30 };
         let toLocation = to.getLocation();
         gesture.swipe(offsetFromLocation, toLocation);
     }
@@ -654,18 +783,20 @@ class Helper {
     }
 
     async getUserDetails() {
-        const [err, response] = await to(searchCustomerByEmail(this._userEmail));
+        const [err, response] = await to(
+            searchCustomerByEmail(this._userEmail)
+        );
         if (response) {
-            const {hayId, deviceId, personalDetails} = response.data;
+            const { hayId, deviceId, personalDetails } = response.data;
             if (hayId) {
                 return {
-                    'firstName': personalDetails['firstName'],
+                    firstName: personalDetails["firstName"],
                     hayId,
                     deviceId
                 };
             }
             return {
-                hayId,
+                hayId
             };
         } else if (err) {
             throw new Error(`${err}`);
@@ -676,14 +807,14 @@ class Helper {
         const [err, response] = await to(logout(this._userEmail));
         if (response) {
             console.log(`===== User logged out  =====\n`);
-            expect(response.data.message).to.equal('User has been logged out.');
+            expect(response.data.message).to.equal("User has been logged out.");
         } else if (err) {
             throw new Error(`${err}`);
         }
     }
 
     launchMyTApp() {
-        driver.execute('mobile: launchApp', {bundleId: 'com.myt.app'});
+        driver.execute("mobile: launchApp", { bundleId: "com.myt.app" });
     }
 
     cleanCommaAndSpaces(value) {
@@ -694,11 +825,11 @@ class Helper {
         const [err, response] = await to(getMessages(email));
         if (response) {
             console.log(`===== Getting emails from Mailsac  =====\n`);
-            const emails = response.data
+            const emails = response.data;
             const email = emails.slice(-1)[0];
-            const activationLink= email["links"]
+            const activationLink = email["links"];
             console.log(activationLink[1]);
-            return activationLink[1]
+            return activationLink[1];
         } else if (err) {
             throw new Error(`${err}`);
         }

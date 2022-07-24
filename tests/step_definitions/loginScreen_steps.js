@@ -33,11 +33,13 @@ Given(/^I am on MyT app login page$/, () => {
     helper.click(OnboardingScreen.getStartedButton);
 });
 
-Given(/^I select Preview env/,  () => {
-    helper.waitForIsShown(LoginScreen.switchEnvButton);
-    helper.click(LoginScreen.switchEnvButton);
-    helper.click(LoginScreen.getPreviewEnv);
-    helper.click(LoginScreen.saveEnvSelectionButton);
+Given(/^I select Preview env/, () => {
+    if (!driver.isIOS) {
+        helper.waitForIsShown(LoginScreen.switchEnvButton);
+        helper.click(LoginScreen.switchEnvButton);
+        helper.click(LoginScreen.getPreviewEnv);
+        helper.click(LoginScreen.saveEnvSelectionButton);
+    }
 });
 
 Given(/^I am on login passcode screen/, () => {
@@ -56,7 +58,17 @@ When(/^I enter (.+) feature email ID$/, feature => {
     helper.click(LoginScreen.emailInput);
     switch (feature) {
         case "login":
-            helper.setValue(LoginScreen.emailInput, process.env.REGISTERED_USER_EMAIL);
+            if (driver.isIOS) {
+                helper.setValue(
+                    LoginScreen.emailInput,
+                    process.env.REGISTERED_USER_EMAIL_PROD
+                );
+            } else {
+                helper.setValue(
+                    LoginScreen.emailInput,
+                    process.env.REGISTERED_USER_EMAIL
+                );
+            }
             break;
         case "onboarding":
             helper.setValue(LoginScreen.emailInput, helper.userEmail);
@@ -178,7 +190,7 @@ When(/^I tap on (.*) button on LOGIN screen$/, button => {
             if (!driver.isIOS) {
                 helper.click(LoginScreen.loginButton);
             }
-            driver.pause(5000);
+            driver.pause(20000);
             break;
         default:
             break;
@@ -219,7 +231,10 @@ When(/^I enable passcode login$/, () => {
 });
 
 When(/^I reset the app$/, () => {
-    driver.reset();
+    // driver.reset();
+    driver.background(41);
+    driver.activateApp("app.mytoyota.toyota.com.mytoyota");
+    // driver.launchApp();
 });
 
 When(/^I logout from the app$/, () => {
