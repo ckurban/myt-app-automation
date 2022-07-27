@@ -162,6 +162,8 @@ When(/^I tap on (.*) button on ACCOUNT screen$/, button => {
             break;
         case "SETTINGS":
             helper.click(AccountScreen.settings);
+            driver.pause(5000);
+            driver.back();
             break;
         case "PRIVACY_POLICY":
             break;
@@ -303,9 +305,13 @@ Then(/^I click on Start chat button on the screen$/, () => {
     helper.click(LoginScreen.startChatButton);
 });
 
-Then(/^Biometric feature enabling pop-up is displayed$/, () => {
+Then(/^Biometric feature enabling pop-up is displayed turn it (.*)$/, (condition) => {
     // driver.pause(5000);
-    helper.click(LoginScreen.yesEnableBiometricsButton);
+    if (condition === 'YES') {
+        helper.click(LoginScreen.yesEnableBiometricsButton);
+    } else {
+        helper.click(LoginScreen.noEnableBiometricsButton);
+    }
 });
 
 Then(/^I validate that Biometrics turned (.*)$/, (condition) => {
