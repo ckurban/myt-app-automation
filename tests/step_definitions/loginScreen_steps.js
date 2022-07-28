@@ -200,8 +200,9 @@ When(/^I tap on (.*) button on LOGIN screen$/, button => {
 When(/^I tap on (.*) button on ACTIVATION screen$/, button => {
     switch (button) {
         case "SKIP":
-            helper.waitForIsShown(HomeScreen.closeButton);
+            if (HomeScreen.closeButton.isDisplayed()){
             helper.click(HomeScreen.closeButton);
+            }
             break;
         default:
             break;
@@ -231,10 +232,8 @@ When(/^I enable passcode login$/, () => {
 });
 
 When(/^I reset the app$/, () => {
-    // driver.reset();
-    driver.background(41);
-    driver.activateApp("app.mytoyota.toyota.com.mytoyota");
-    // driver.launchApp();
+    driver.reset();
+    driver.launchApp();
 });
 
 When(/^I logout from the app$/, () => {
