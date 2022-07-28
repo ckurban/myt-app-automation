@@ -33,7 +33,7 @@ Feature: Login Positive
         And Empty Car Section is displayed
         Then I tap on ACCOUNT bottom nav bar
         And I tap on SETTINGS button on ACCOUNT screen
-#        And I validate that Biometrics turned ON
+        And I validate that Biometrics turned ON
         Then I tap on ACCOUNT bottom nav bar
         And I logout from the app
         Then I reset the app
