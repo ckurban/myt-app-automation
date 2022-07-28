@@ -174,6 +174,7 @@ When(/^I tap on (.*) button on ACCOUNT screen$/, button => {
             break;
         case "SETTINGS":
             helper.click(AccountScreen.settings);
+            // driver.pause(5000);
             break;
         case "PRIVACY_POLICY":
             break;
@@ -205,11 +206,13 @@ When(/^I tap on (.*) button on ACTIVATION screen$/, button => {
             }
             break;
         default:
+            driver.pause(5000);
             break;
     }
 });
 
 When(/^I enable passcode login$/, () => {
+    driver.pause(5000);
     helper.waitForIsShown(AccountScreen.settingsHeader);
     helper.click(AccountScreen.settingsPasscodeToggle);
 
@@ -314,4 +317,31 @@ Then(/^I wait for (.*) seconds$/, timeToWait => {
 
 Then(/^I click on Start chat button on the screen$/, () => {
     helper.click(LoginScreen.startChatButton);
+});
+
+Then(/^Biometric feature enabling pop-up is displayed turn it (.*)$/, (condition) => {
+    // driver.pause(5000);
+    if (condition === 'YES') {
+        helper.click(LoginScreen.yesEnableBiometricsButton);
+    } else {
+        helper.click(LoginScreen.noEnableBiometricsButton);
+    }
+});
+
+Then(/^I validate that Biometrics turned (.*)$/, (condition) => {
+    helper.click(AccountScreen.settingsFaceIdToggle);
+    driver.pause(3000);
+    helper.click(AccountScreen.settingsFaceIdToggle);
+    driver.back();
+
+    //TODO: find the elements when rrot check removed
+
+    // let actualText = AccountScreen.settingsBiometricsText.getText();
+    // if (condition === 'ON') {
+    //     expect(actualText).to.equal('ON');
+    // } else if (condition === 'OFF') {
+    //     expect(actualText).to.equal('OFF');
+    // } else {
+    //     console.log('NO TEST');
+    // }
 });

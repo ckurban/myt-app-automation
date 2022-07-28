@@ -18,10 +18,7 @@ exports.config = merge(main.config, {
 
     // ============ Specs ============
     specs: [
-        './tests/features/login.feature',
-        './tests/features/account-creation.feature',
-        './tests/features/add-car.feature',
-        './tests/features/login-negative.feature',
+        './tests/features/*.feature',
     ],
 
     suites: {
@@ -39,7 +36,7 @@ exports.config = merge(main.config, {
         ]
     },
 
-    specFileRetries: 0,
+    specFileRetries: 3,
     specFileRetriesDelay: 60,
     logLevel: 'info', // trace | debug | info | warn | error | silent
 
@@ -55,7 +52,7 @@ exports.config = merge(main.config, {
             'project': 'Mobile',
             'build': 'Android',
             'name': `Login`,
-            'noReset': true,
+            'noReset': false,
             'fullReset': false,
             'clearSystemFiles': true,
             'autoGrantPermissions': true,
@@ -71,6 +68,7 @@ exports.config = merge(main.config, {
             'browserstack.networkLogs': false,
             'browserstack.localIdentifier': localIdentifier,
             'browserstack.idleTimeout': '6000',
+            'browserstack.enableBiometric': true,
             'app': APP_BS_URL,
             maxInstances: 5,
 

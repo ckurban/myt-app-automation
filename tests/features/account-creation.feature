@@ -2,7 +2,7 @@ Feature: Create Account
     As a user should be able to create a MyT account
     So that I can manage my car via MyT app
 
-    @smoke
+    @wip
     Scenario: Successfully Create Account
         Given I am on MyT app login page
         And  I skip app warning if shows up

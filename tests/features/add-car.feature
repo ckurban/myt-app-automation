@@ -1,10 +1,9 @@
 Feature: Add Car
     As a user should be able to add car to my MyT account
     So that I can manage my car via MyT app
-    
+
     @smoke
     Scenario: Successfully Add Car
-        # Given I am logged in to MyT account
         Given I am on MyT app login page
         And  I skip app warning if shows up
         And I select Preview env

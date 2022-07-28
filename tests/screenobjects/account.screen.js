@@ -8,12 +8,13 @@ const SELECTORS = {
         PRIVACY_POLICY: '(//android.widget.FrameLayout[@resource-id="app.mytoyota.toyota.com.mytoyota:id/Profile_Item_Button"])[4]',
         LOG_OUT: '(//android.widget.FrameLayout[@resource-id="app.mytoyota.toyota.com.mytoyota:id/Profile_Item_Button"])[5]',
         SETTINGS_HEADER: "id=app.mytoyota.toyota.com.mytoyota:id/S_ToolbarTitle",
-        SETTINGS_FACE_ID_TOGGLE: "",
-        SETTINGS_PASSCODE_TOGGLE: "id=app.mytoyota.toyota.com.mytoyota:id/Settings_Toggle_ToggleButton",
+        SETTINGS_FACE_ID_TOGGLE: '(//android.widget.CompoundButton[@resource-id="app.mytoyota.toyota.com.mytoyota:id/Settings_Toggle_ToggleButton"])[1]',
+        SETTINGS_PASSCODE_TOGGLE: '(//android.widget.CompoundButton[@resource-id="app.mytoyota.toyota.com.mytoyota:id/Settings_Toggle_ToggleButton"])[2]',
         CREATE_PIN_HEADER: "id=app.mytoyota.toyota.com.mytoyota:id/S_ToolbarTitle",
         CREATE_PIN_INPUT: "id=app.mytoyota.toyota.com.mytoyota:id/SPinView_PinLayout",
         CREATE_PIN_BACK_BUTTON: "",
-        CREATE_PIN_DESCRIPTION: "id=app.mytoyota.toyota.com.mytoyota:id/ScreenPinCodeSet_Message"
+        CREATE_PIN_DESCRIPTION: "id=app.mytoyota.toyota.com.mytoyota:id/ScreenPinCodeSet_Message",
+        SETTINGS_BIOMETRICS_TEXT: "id=app.mytoyota.toyota.com.mytoyota:id/ScreenPinCodeSet_Message"
     },
     IOS: {
         ACCOUNT: "id=Account",
@@ -28,7 +29,8 @@ const SELECTORS = {
         CREATE_PIN_HEADER: "id=Create PIN",
         CREATE_PIN_INPUT: "id=PinSettings.PinInput.0",
         CREATE_PIN_BACK_BUTTON: "id=Settings",
-        CREATE_PIN_DESCRIPTION: "id=PinSettings.DescriptionLabel"
+        CREATE_PIN_DESCRIPTION: "id=PinSettings.DescriptionLabel",
+        SETTINGS_BIOMETRICS_TEXT: "id=app.mytoyota.toyota.com.mytoyota:id/ScreenPinCodeSet_Message"
     }
 };
 // Please confirm your new 4-digit PIN.
@@ -85,6 +87,9 @@ class AccountScreen extends AppScreen {
 
     get createPinDescription() {
         return $(SELECTORS[OS].CREATE_PIN_DESCRIPTION);
+    }
+    get settingsBiometricsText() {
+        return $(SELECTORS[OS].SETTINGS_BIOMETRICS_TEXT);
     }
 }
 
