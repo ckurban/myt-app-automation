@@ -39,7 +39,7 @@ exports.config = merge(main.config, {
             'real_mobile': 'true',
             'project': 'Mobile',
             'build': 'iOS',
-            'name': `iOS Regression`,
+            'name': `iOS`,
             'noReset': false,
             'fullReset': true,
             'clearSystemFiles': true,
