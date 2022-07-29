@@ -27,20 +27,20 @@ e2e:test: &e2e
         DEFAULT_PAUSE_TIME_500_MILLISECOND: 500
         DEFAULT_POLL_INTERVAL_SECOND: 500
         DEFAULT_ELEMENT_100_LEVEL_DEPTH: 100
-        REGISTERED_USER_EMAIL_PROD: alt.t7-fo2m9mfr@yopmail.com
-        REGISTERED_USER_EMAIL: nodetesting+1@yopmail.com
-        REGISTERED_USER_EMAIL1: daxisil573_jec72+1658070625298@mailsac.com
-        REGISTERED_USER_PASSWORD: alt.t7-fo2m9mfr
-        PASSCODE: 0000
-        USER_FIRST_NAME: first
-        USER_LAST_NAME: last
-        USER_EMAIL: daxisil573_jec72@mailsac.com
-        USER_EMAIL_ADDRESS: daxisil573_jec72
-        USER_EMAIL_CLIENT: @mailsac.com
-        USER_PASSWORD: alt.t7-fo2m9mfr
-        MAILSAC_KEY: k_vSX9hQ06ixqpDhLPpms1d0JTOsDkuy53BVg6497
-        CLOUD_MOCK_URL: https://5872fe4b-9bcc-4142-b4c9-45cc27307786.mock.pstmn.io
-        VIN: JTMWPREV90D020741
+        REGISTERED_USER_EMAIL_PROD: 'alt.t7-fo2m9mfr@yopmail.com'
+        REGISTERED_USER_EMAIL: 'nodetesting+1@yopmail.com'
+        REGISTERED_USER_EMAIL1: 'daxisil573_jec72+1658070625298@mailsac.com'
+        REGISTERED_USER_PASSWORD: 'alt.t7-fo2m9mfr'
+        PASSCODE: '0000'
+        USER_FIRST_NAME: 'first'
+        USER_LAST_NAME: 'last'
+        USER_EMAIL: 'daxisil573_jec72@mailsac.com'
+        USER_EMAIL_ADDRESS: 'daxisil573_jec72'
+        USER_EMAIL_CLIENT: '@mailsac.com'
+        USER_PASSWORD: 'alt.t7-fo2m9mfr'
+        MAILSAC_KEY: 'k_vSX9hQ06ixqpDhLPpms1d0JTOsDkuy53BVg6497'
+        CLOUD_MOCK_URL: 'https://5872fe4b-9bcc-4142-b4c9-45cc27307786.mock.pstmn.io'
+        VIN: 'JTMWPREV90D020741'
 
     script:
         - npm install
