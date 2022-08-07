@@ -10,7 +10,8 @@ const SELECTORS = {
             "id=app.mytoyota.toyota.com.mytoyota:id/hiddenPreferencesButton",
         PREVIEW_ENV:
             '(//android.widget.RelativeLayout[@resource-id="app.mytoyota.toyota.com.mytoyota:id/EnvironmentItemBackend_Container"])[2]',
-        SAVE_ENV_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/DebugPreferences_SaveButton",
+        SAVE_ENV_BUTTON:
+            "id=app.mytoyota.toyota.com.mytoyota:id/DebugPreferences_SaveButton",
         EMAIL_LABEL:
             '(//android.widget.TextView[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_hint"])[1]',
         EMAIL_INPUT:
@@ -37,16 +38,17 @@ const SELECTORS = {
         ISSUE_MODAL_BUTTON:
             "id=app.mytoyota.toyota.com.mytoyota:id/Dialog_Action_Positive",
         APP_VERSION: "id=app.mytoyota.toyota.com.mytoyota:id/Text_Version",
-        YES_ENABLE_BIOMETRICS_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/S_CardView",
-        NO_ENABLE_BIOMETRICS_BUTTON: "id=Dialog_Action_Negative",
+        YES_ENABLE_BIOMETRICS_BUTTON:
+            "id=app.mytoyota.toyota.com.mytoyota:id/S_CardView",
+        NO_ENABLE_BIOMETRICS_BUTTON: "id=Dialog_Action_Negative"
     },
     IOS: {
         LOGIN_SCREEN: "id=MyServices_Toyota.LoginView",
         TITLE: "id=Login.TitleLabel",
         DESCRIPTION: "id=Login.SubtitleLabel",
-        PREVIEW_ENV:
-            "id=app.mytoyota.toyota.com.mytoyota:id/EnvironmentItemBackend_Container",
-        SAVE_ENV_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/S_CardView",
+        SWITCH_ENV_BUTTON: "id=hiddenPreferencesButton",
+        PREVIEW_ENV: "id=preview",
+        SAVE_ENV_BUTTON: "id=Save",
         EMAIL_LABEL: "id=Email",
         EMAIL_INPUT:
             '(//XCUIElementTypeTextField[@type="XCUIElementTypeTextField" ])[1]',
@@ -62,7 +64,9 @@ const SELECTORS = {
         SIGN_UP_TEXT: "",
         SIGN_UP_ICON_BUTTON: "id=Login.RegisterButton",
         ISSUE_MODAL_BUTTON: "id=PopUp.Button.0",
-        APP_VERSION: "id=Login.VersionLabel"
+        APP_VERSION: "id=Login.VersionLabel",
+        YES_ENABLE_BIOMETRICS_BUTTON: "id=PopUp.Button.0",
+        NO_ENABLE_BIOMETRICS_BUTTON: "id=PopUp.Button.1"
     }
 };
 const OS = driver.isAndroid ? "ANDROID" : "IOS";

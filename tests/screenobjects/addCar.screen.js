@@ -58,7 +58,10 @@ const SELECTORS = {
         ADD_CAR_FOUND_DESCRIPTION: "id=RegisterCar.Found.DescriptionLabel",
         ADD_CAR_FOUND_VEHICLE: "id=RegisterCar.VehicleView",
         ADD_CAR_FOUND_CONFIRM_BUTTON: "id=RegisterCar.Found.ConfirmButton",
-        ADD_CAR_FOUND_CANCEL_BUTTON: "id=RegisterCar.Found.CancelButton"
+        ADD_CAR_FOUND_CANCEL_BUTTON: "id=RegisterCar.Found.CancelButton",
+        ADD_CAR_FOUND_TC_BUTTON: "id=BaseInitialActivationScreen.FindButton",
+        ADD_CAR_FOUND_TC_SKIP_BUTTON:
+            "id=BaseInitialActivationScreen.SkipButton"
     }
 };
 // RegisterCar.Vin.Input
@@ -111,6 +114,14 @@ class AddCarScreen extends AppScreen {
 
     get addCarFoundConfirmationButton() {
         return $(SELECTORS[OS].ADD_CAR_FOUND_CONFIRM_BUTTON);
+    }
+
+    get addCarFoundTAndCButton() {
+        return $(SELECTORS[OS].ADD_CAR_FOUND_TC_BUTTON);
+    }
+
+    get addCarFoundTAndCSkipButton() {
+        return $(SELECTORS[OS].ADD_CAR_FOUND_TC_SKIP_BUTTON);
     }
 }
 

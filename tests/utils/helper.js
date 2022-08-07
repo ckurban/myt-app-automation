@@ -782,6 +782,11 @@ class Helper {
         gesture.swipeDownFrom(fromLocation);
     }
 
+    swipeLeftFrom(from) {
+        let fromLocation = from.getLocation();
+        gesture.swipeLeftFrom(fromLocation);
+    }
+
     async getUserDetails() {
         const [err, response] = await to(
             searchCustomerByEmail(this._userEmail)

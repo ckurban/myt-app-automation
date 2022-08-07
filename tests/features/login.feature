@@ -11,6 +11,7 @@ Feature: Login Positive
         When I enter valid passcode 1 time to login to my account
         Then I tap on LOGIN button on LOGIN screen
         Then Biometric feature enabling pop-up is displayed turn it OFF
+        And  I wait for 5 seconds
         And  I allow location permission if shows up for ANDROID
         Then I tap on SKIP button on ACTIVATION screen
         And  I allow location permission if shows up for IOS

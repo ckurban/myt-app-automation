@@ -34,12 +34,10 @@ Given(/^I am on MyT app login page$/, () => {
 });
 
 Given(/^I select Preview env/, () => {
-    if (!driver.isIOS) {
-        helper.waitForIsShown(LoginScreen.switchEnvButton);
-        helper.click(LoginScreen.switchEnvButton);
-        helper.click(LoginScreen.getPreviewEnv);
-        helper.click(LoginScreen.saveEnvSelectionButton);
-    }
+    helper.waitForIsShown(LoginScreen.switchEnvButton);
+    helper.click(LoginScreen.switchEnvButton);
+    helper.click(LoginScreen.getPreviewEnv);
+    helper.click(LoginScreen.saveEnvSelectionButton);
 });
 
 Given(/^I am on login passcode screen/, () => {
@@ -58,17 +56,10 @@ When(/^I enter (.+) feature email ID$/, feature => {
     helper.click(LoginScreen.emailInput);
     switch (feature) {
         case "login":
-            if (driver.isIOS) {
-                helper.setValue(
-                    LoginScreen.emailInput,
-                    process.env.REGISTERED_USER_EMAIL_PROD
-                );
-            } else {
-                helper.setValue(
-                    LoginScreen.emailInput,
-                    process.env.REGISTERED_USER_EMAIL
-                );
-            }
+            helper.setValue(
+                LoginScreen.emailInput,
+                process.env.REGISTERED_USER_EMAIL
+            );
             break;
         case "onboarding":
             helper.setValue(LoginScreen.emailInput, helper.userEmail);
@@ -115,6 +106,18 @@ When(/^I allow location permission if shows up for (.*)$/, os => {
         if (HomeScreen.allowLocationPermissionButton.isDisplayed()) {
             helper.click(HomeScreen.allowLocationPermissionButton);
         }
+    }
+});
+
+When(/^I allow precise location permission if shows up$/, () => {
+    if (HomeScreen.allowPreciseLocationPermissionButton.isDisplayed()) {
+        helper.click(HomeScreen.allowPreciseLocationPermissionButton);
+    }
+});
+
+When(/^I allow notification permission if shows up$/, () => {
+    if (HomeScreen.allowNotificationPermissionButton.isDisplayed()) {
+        helper.click(HomeScreen.allowNotificationPermissionButton);
     }
 });
 
@@ -199,10 +202,11 @@ When(/^I tap on (.*) button on LOGIN screen$/, button => {
 });
 
 When(/^I tap on (.*) button on ACTIVATION screen$/, button => {
+    driver.pause(5000);
     switch (button) {
         case "SKIP":
-            if (HomeScreen.closeButton.isDisplayed()){
-            helper.click(HomeScreen.closeButton);
+            if (HomeScreen.closeButton.isDisplayed()) {
+                helper.click(HomeScreen.closeButton);
             }
             break;
         default:
@@ -319,21 +323,26 @@ Then(/^I click on Start chat button on the screen$/, () => {
     helper.click(LoginScreen.startChatButton);
 });
 
-Then(/^Biometric feature enabling pop-up is displayed turn it (.*)$/, (condition) => {
-    // driver.pause(5000);
-    if (condition === 'YES') {
-        helper.click(LoginScreen.yesEnableBiometricsButton);
-    } else {
-        helper.click(LoginScreen.noEnableBiometricsButton);
-    }
-});
+Then(
+    /^Biometric feature enabling pop-up is displayed turn it (.*)$/,
 
-Then(/^I validate that Biometrics turned (.*)$/, (condition) => {
+    condition => {
+        // driver.pause(5000);
+        if (condition === "YES") {
+            helper.click(LoginScreen.yesEnableBiometricsButton);
+        } else {
+            helper.click(LoginScreen.noEnableBiometricsButton);
+        }
+    }
+);
+
+Then(/^I validate that Biometrics turned (.*)$/, condition => {
+    // if (!driver.isIOS) {
     helper.click(AccountScreen.settingsFaceIdToggle);
     driver.pause(3000);
     helper.click(AccountScreen.settingsFaceIdToggle);
     driver.back();
-
+    // }
     //TODO: find the elements when rrot check removed
 
     // let actualText = AccountScreen.settingsBiometricsText.getText();

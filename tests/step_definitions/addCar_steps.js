@@ -2,6 +2,7 @@ import { Given, Then, When } from "cucumber";
 import OnboardingScreen from "../screenobjects/onboarding.screen";
 import LoginScreen from "../screenobjects/login.screen";
 import AddCarScreen from "../screenobjects/addCar.screen";
+import HomeScreen from "../screenobjects/home.screen";
 import AccountCreationScreen from "../screenobjects/accountCreation.screen";
 import helper from "../utils/helper";
 import { expect } from "chai";
@@ -43,6 +44,44 @@ Then(/^Car found screen is displayed$/, () => {
     helper.waitForIsShown(AddCarScreen.addCarFoundVehicle);
 });
 
-Then(/^I add the car to my account$/, () => {
-    // helper.click(AddCarScreen.addCarFoundConfirmationButton);
+Then(/^I approve T&C for IOS$/, () => {
+    if (driver.isIOS) {
+        helper.click(AddCarScreen.addCarFoundTAndCSkipButton);
+    }
+});
+
+When(/^I add the car to my account$/, () => {
+    helper.click(AddCarScreen.addCarFoundConfirmationButton);
+    driver.pause(5000);
+});
+
+Then(/^I approve T&C if is shown$/, () => {
+    driver.pause(10000);
+    helper.waitForIsShown(AddCarScreen.addCarFoundTAndCSkipButton);
+    helper.click(AddCarScreen.addCarFoundTAndCSkipButton);
+});
+
+Then(/^I validate that the car is added successfully$/, () => {
+    driver.pause(10000);
+    helper.waitForIsShown(HomeScreen.carSection);
+});
+
+Then(/^I select the car section in the home screen$/, () => {
+    helper.swipeLeftFrom(HomeScreen.carSection);
+    // helper.click(HomeScreen.carSection);
+});
+
+Then(/^I select the car settings$/, () => {
+    helper.click(HomeScreen.carSectionSettingButton);
+});
+
+Then(/^I can delete my Car$/, () => {
+    helper.click(AddCarScreen.vehicleSettingRemoveButton);
+    helper.waitForIsShown(HomeScreen.vehicleDeleteTitle);
+    driver.touchScroll(10, 400, HomeScreen.vehicleDeleteTitle);
+    helper.click(AddCarScreen.vehicleDeleteButton);
+});
+
+Then(/^I validate that the car is deleted successfully$/, () => {
+    helper.waitForIsShown(AddCarScreen.addCarButton);
 });

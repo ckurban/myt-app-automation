@@ -57,6 +57,7 @@ exports.config = merge(main.config, {
             'browserstack.localIdentifier': localIdentifier,
             'browserstack.idleTimeout': '6000',
             'browserstack.autoGrantPermissions': 'true',
+            'browserstack.enableBiometric': true,
             'app': APP_BS_URL,
             maxInstances: 4,
         }],

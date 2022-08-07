@@ -4,21 +4,21 @@ let SCREEN_SIZE;
  */
 const SWIPE_DIRECTION = {
     down: {
-        start: {x: 50, y: 15},
-        end: {x: 50, y: 85},
+        start: { x: 50, y: 15 },
+        end: { x: 50, y: 85 }
     },
     left: {
-        start: {x: 95, y: 50},
-        end: {x: 5, y: 50},
+        start: { x: 95, y: 50 },
+        end: { x: 5, y: 50 }
     },
     right: {
-        start: {x: 5, y: 50},
-        end: {x: 95, y: 50},
+        start: { x: 5, y: 50 },
+        end: { x: 95, y: 50 }
     },
     up: {
-        start: {x: 50, y: 85},
-        end: {x: 50, y: 15},
-    },
+        start: { x: 50, y: 85 },
+        end: { x: 50, y: 15 }
+    }
 };
 
 class Gestures {
@@ -44,11 +44,20 @@ class Gestures {
      * @param {number} amount
      */
     static checkIfDisplayedWithScrollDown(element, maxScrolls, amount = 0) {
-        if ((!element.isExisting() || !element.isDisplayed()) && amount <= maxScrolls) {
+        if (
+            (!element.isExisting() || !element.isDisplayed()) &&
+            amount <= maxScrolls
+        ) {
             this.swipeUp(0.85);
-            this.checkIfDisplayedWithScrollDown(element, maxScrolls, amount + 1);
+            this.checkIfDisplayedWithScrollDown(
+                element,
+                maxScrolls,
+                amount + 1
+            );
         } else if (amount > maxScrolls) {
-            throw new Error(`The element '${element}' could not be found or is not visible.`);
+            throw new Error(
+                `The element '${element}' could not be found or is not visible.`
+            );
         }
     }
 
@@ -60,7 +69,7 @@ class Gestures {
     static swipeDown(percentage = 1) {
         this.swipeOnPercentage(
             this._calculateXY(SWIPE_DIRECTION.down.start, percentage),
-            this._calculateXY(SWIPE_DIRECTION.down.end, percentage),
+            this._calculateXY(SWIPE_DIRECTION.down.end, percentage)
         );
     }
 
@@ -72,7 +81,7 @@ class Gestures {
     static swipeUp(percentage = 1) {
         this.swipeOnPercentage(
             this._calculateXY(SWIPE_DIRECTION.up.start, percentage),
-            this._calculateXY(SWIPE_DIRECTION.up.end, percentage),
+            this._calculateXY(SWIPE_DIRECTION.up.end, percentage)
         );
     }
 
@@ -84,7 +93,7 @@ class Gestures {
     static swipeLeft(percentage = 1) {
         this.swipeOnPercentage(
             this._calculateXY(SWIPE_DIRECTION.left.start, percentage),
-            this._calculateXY(SWIPE_DIRECTION.left.end, percentage),
+            this._calculateXY(SWIPE_DIRECTION.left.end, percentage)
         );
     }
 
@@ -96,27 +105,31 @@ class Gestures {
     static swipeRight(percentage = 1) {
         this.swipeOnPercentage(
             this._calculateXY(SWIPE_DIRECTION.right.start, percentage),
-            this._calculateXY(SWIPE_DIRECTION.right.end, percentage),
+            this._calculateXY(SWIPE_DIRECTION.right.end, percentage)
         );
     }
 
-    static swipeLeftFrom(from, radius) {
-        let to = {x: from.x - radius, y: from.y};
+    // static swipeLeftFrom(from, radius) {
+    //     let to = {x: from.x - radius, y: from.y};
+    //     this.swipe(from, to);
+    // }
+    static swipeLeftFrom(from) {
+        let to = { x: from.x - 200, y: from.y };
         this.swipe(from, to);
     }
 
     static swipeRightFrom(from, radius) {
-        let to = {x: from.x + radius, y: from.y};
+        let to = { x: from.x + radius, y: from.y };
         this.swipe(from, to);
     }
 
     static swipeDownFrom(from) {
-        let to = {x: from.x, y: from.y + 80};
+        let to = { x: from.x, y: from.y + 80 };
         this.swipe(from, to);
     }
 
     static swipeUpFrom(from) {
-        let to = {x: from.x, y: from.y - 80};
+        let to = { x: from.x, y: from.y - 80 };
         this.swipe(from, to);
     }
 
@@ -136,12 +149,15 @@ class Gestures {
      */
     static swipeOnPercentage(from, to) {
         SCREEN_SIZE = SCREEN_SIZE || driver.getWindowRect();
-        const pressOptions = this._getDeviceScreenCoordinates(SCREEN_SIZE, from);
-        const moveToScreenCoordinates = this._getDeviceScreenCoordinates(SCREEN_SIZE, to);
-        this.swipe(
-            pressOptions,
-            moveToScreenCoordinates,
+        const pressOptions = this._getDeviceScreenCoordinates(
+            SCREEN_SIZE,
+            from
         );
+        const moveToScreenCoordinates = this._getDeviceScreenCoordinates(
+            SCREEN_SIZE,
+            to
+        );
+        this.swipe(pressOptions, moveToScreenCoordinates);
     }
 
     /**
@@ -158,20 +174,23 @@ class Gestures {
      * </pre>
      */
     static swipe(from, to) {
-        driver.touchPerform([{
-            action: 'press',
-            options: from,
-        },
+        driver.touchPerform([
             {
-                action: 'wait',
-                options: {ms: 1000},
+                action: "press",
+                options: from
             },
             {
-                action: 'moveTo',
-                options: to,
-            }, {
-                action: 'release',
-            }]);
+                action: "wait",
+                options: { ms: 1000 }
+            },
+            {
+                action: "moveTo",
+                options: to
+            },
+            {
+                action: "release"
+            }
+        ]);
         driver.pause(process.env.DEFAULT_PAUSE_TIME_2000_MILLISECOND);
     }
 
@@ -188,7 +207,7 @@ class Gestures {
     static _getDeviceScreenCoordinates(screenSize, coordinates) {
         return {
             x: Math.round(screenSize.width * (coordinates.x / 100)),
-            y: Math.round(screenSize.height * (coordinates.y / 100)),
+            y: Math.round(screenSize.height * (coordinates.y / 100))
         };
     }
 
@@ -202,10 +221,10 @@ class Gestures {
      *
      * @private
      */
-    static _calculateXY({x, y}, percentage) {
+    static _calculateXY({ x, y }, percentage) {
         return {
             x: x * percentage,
-            y: y * percentage,
+            y: y * percentage
         };
     }
 }

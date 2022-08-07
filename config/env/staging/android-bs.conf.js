@@ -36,7 +36,7 @@ exports.config = merge(main.config, {
         ]
     },
 
-    specFileRetries: 3,
+    specFileRetries: 0,
     specFileRetriesDelay: 60,
     logLevel: 'info', // trace | debug | info | warn | error | silent
 
