@@ -1,133 +1,160 @@
-import AppScreen from './app.screen';
-import NativeAlert from '../utils/native/NativeAlert';
+import AppScreen from "./app.screen";
 
 const SELECTORS = {
-    LOGIN_SCREEN: '~Login-screen',
-    YOUVE_GOT_MAIL_TEXT: `~You’ve got mail`,
-    OPEN_EMAIL_CLIENT_BUTTON: `~Open mail button`,
-    GMAIL_SUBJECT_FIELD: '~com.google.android.gm:id/subject',
-    GMAIL_OPTION: '//hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.ScrollView/android.widget.ListView/android.widget.LinearLayout/android.widget.LinearLayout[3]/android.widget.FrameLayout/android.widget.ImageView',
-    LOGIN_BUTTON: '~button-LOGIN',
-    LOGOUT_LINK: '~Logout link',
-    SIGN_UP_BUTTON: '~button-SIGN UP',
-    CONTINUE_BUTTON: '~Continue button',
-    INPUT: '~Email input',
-    EMAIL_INPUT_FORGOTTEN_PASSWORD: '~Enter your email address input',
-    ERROR_TEXT_EMAIL: '~Email input_Error',
-    ERROR_TEXT_PASSCODE: '//android.widget.TextView[3]',
-    REPEAT_PASSWORD: '~',
-    FORGOTTEN_PASSWORD_LINK: '~Forgotten passcode link',
-    FORGOTTEN_PASSWORD_NEXT_BUTTON: `~Next button`,
-    FORGOTTEN_PASSWORD_OPEN_EMAIL_BUTTON: `~Open mail app button content`,
-    FORGOTTEN_PASSWORD_EMAIL_IS_GOOD: `~Next Button`,
-    URL_LINK: `a[id='hay-app-link']`,
-    NO_EMAIL_RECEIVED_LINK: `//android.view.ViewGroup[@content-desc="I haven’t got the email link"]`,
-    RESEND_SMS_LINK: '~Resend SMS link',
-    PHONE_CHANGED_LINK: '~Phone Changed link',
-    CHAT_BUTTON: `~Chat Button text`,
-    RESEND_EMAIL_BUTTON: `~Resend email button content`
-
+    ANDROID: {
+        LOGIN_SCREEN: "id=app.mytoyota.toyota.com.mytoyota:id/Login_Content",
+        TITLE: "id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_TitleText",
+        DESCRIPTION:
+            "id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_DescriptionText",
+        SWITCH_ENV_BUTTON:
+            "id=app.mytoyota.toyota.com.mytoyota:id/hiddenPreferencesButton",
+        PREVIEW_ENV:
+            '(//android.widget.RelativeLayout[@resource-id="app.mytoyota.toyota.com.mytoyota:id/EnvironmentItemBackend_Container"])[2]',
+        SAVE_ENV_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/DebugPreferences_SaveButton",
+        EMAIL_LABEL:
+            '(//android.widget.TextView[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_hint"])[1]',
+        EMAIL_INPUT:
+            '(//android.widget.EditText[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_edit_text"])[1]',
+        CLEAR_EMAIL_INPUT:
+            '(//android.widget.ImageButton[@resource-id="app.mytoyota.toyota.com.mytoyota:id/text_input_end_icon"])[1]',
+        PASSWORD_LABEL:
+            '(//android.widget.TextView[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_hint"])[2]',
+        PASSWORD_INPUT:
+            '(//android.widget.EditText[@resource-id="app.mytoyota.toyota.com.mytoyota:id/sil_edit_text"])[2]',
+        SHOW_PASSWORD_INPUT:
+            '(//android.widget.ImageButton[@resource-id="app.mytoyota.toyota.com.mytoyota:id/text_input_end_icon"])[2]',
+        FORGOT_PASSWORD_BUTTON:
+            "id=app.mytoyota.toyota.com.mytoyota:id/LoginScreen_ForgotPasswordButton",
+        FORGOT_PASSWORD_TEXT:
+            "id=app.mytoyota.toyota.com.mytoyota:id/S_TextView",
+        LOGIN_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/S_CardView",
+        LOGIN_TEXT: "id=app.mytoyota.toyota.com.mytoyota:id/S_TextView",
+        SIGN_UP_BUTTON:
+            "id=app.mytoyota.toyota.com.mytoyota:id/S_TextViwContainer",
+        SIGN_UP_TEXT: "id=app.mytoyota.toyota.com.mytoyota:id/S_TextView",
+        SIGN_UP_ICON_BUTTON:
+            "id=app.mytoyota.toyota.com.mytoyota:id/S_ImageView",
+        ISSUE_MODAL_BUTTON:
+            "id=app.mytoyota.toyota.com.mytoyota:id/Dialog_Action_Positive",
+        APP_VERSION: "id=app.mytoyota.toyota.com.mytoyota:id/Text_Version",
+        YES_ENABLE_BIOMETRICS_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/S_CardView",
+        NO_ENABLE_BIOMETRICS_BUTTON: "id=Dialog_Action_Negative",
+    },
+    IOS: {
+        LOGIN_SCREEN: "id=MyServices_Toyota.LoginView",
+        TITLE: "id=Login.TitleLabel",
+        DESCRIPTION: "id=Login.SubtitleLabel",
+        PREVIEW_ENV:
+            "id=app.mytoyota.toyota.com.mytoyota:id/EnvironmentItemBackend_Container",
+        SAVE_ENV_BUTTON: "id=app.mytoyota.toyota.com.mytoyota:id/S_CardView",
+        EMAIL_LABEL: "id=Email",
+        EMAIL_INPUT:
+            '(//XCUIElementTypeTextField[@type="XCUIElementTypeTextField" ])[1]',
+        CLEAR_EMAIL_INPUT: "id=SmallCross",
+        PASSWORD_LABEL: "id=Password",
+        PASSWORD_INPUT: "(//XCUIElementTypeSecureTextField)",
+        SHOW_PASSWORD_INPUT: "Login.PasswordToggle",
+        FORGOT_PASSWORD_BUTTON: "id=Login.ForgotPasswordButton",
+        FORGOT_PASSWORD_TEXT: "(//XCUIElementTypeStaticText)",
+        LOGIN_BUTTON: "id=Login.LoginButton",
+        LOGIN_TEXT: "id=Log in",
+        SIGN_UP_BUTTON: "id=Login.RegisterButton",
+        SIGN_UP_TEXT: "",
+        SIGN_UP_ICON_BUTTON: "id=Login.RegisterButton",
+        ISSUE_MODAL_BUTTON: "id=PopUp.Button.0",
+        APP_VERSION: "id=Login.VersionLabel"
+    }
 };
-
+const OS = driver.isAndroid ? "ANDROID" : "IOS";
 class LoginScreen extends AppScreen {
     constructor() {
-        super(SELECTORS.LOGIN_SCREEN);
+        super(SELECTORS[OS].LOGIN_SCREEN);
     }
 
-    get gmailSubjectField() {
-        return $(SELECTORS.GMAIL_SUBJECT_FIELD);
+    get title() {
+        return $(SELECTORS[OS].TITLE);
     }
 
-    get openEmailClientButton() {
-        return $(SELECTORS.OPEN_EMAIL_CLIENT_BUTTON);
+    get description() {
+        return $(SELECTORS[OS].DESCRIPTION);
     }
 
-    get youHaveGotMailText() {
-        return $(SELECTORS.YOUVE_GOT_MAIL_TEXT);
-    }
-
-    get loginButton() {
-        return $(SELECTORS.LOGIN_BUTTON);
-    }
-
-    get logoutLink() {
-        return $(SELECTORS.LOGOUT_LINK);
-    }
-
-    get signUpButton() {
-        return $(SELECTORS.SIGN_UP_BUTTON);
-    }
-
-    get continueButton() {
-        return $(SELECTORS.CONTINUE_BUTTON);
+    get emailLabel() {
+        return $(SELECTORS[OS].EMAIL_LABEL);
     }
 
     get emailInput() {
-        return $(SELECTORS.INPUT);
+        return $(SELECTORS[OS].EMAIL_INPUT);
     }
 
-    get emailInputForgottenPassword() {
-        return $(SELECTORS.EMAIL_INPUT_FORGOTTEN_PASSWORD);
+    get clearEmailInput() {
+        return $(SELECTORS[OS].CLEAR_EMAIL_INPUT);
     }
 
-    get gmailOption() {
-        return $(SELECTORS.GMAIL_OPTION);
+    get passwordLabel() {
+        return $(SELECTORS[OS].PASSWORD_LABEL);
     }
 
-    get emailErrorText() {
-        return $(SELECTORS.ERROR_TEXT_EMAIL);
+    get passwordInput() {
+        return $(SELECTORS[OS].PASSWORD_INPUT);
     }
 
-    get passcodeErrorText() {
-        return $(SELECTORS.ERROR_TEXT_PASSCODE);
+    get showPasswordInput() {
+        return $(SELECTORS[OS].SHOW_PASSWORD_INPUT);
     }
 
-    get repeatPassword() {
-        return $(SELECTORS.REPEAT_PASSWORD);
+    get forgotPasswordButton() {
+        return $(SELECTORS[OS].FORGOT_PASSWORD_BUTTON);
     }
 
-    get urlLink() {
-        return $(SELECTORS.URL_LINK);
+    get forgotPasswordText() {
+        return $(SELECTORS[OS].FORGOT_PASSWORD_TEXT);
     }
 
-    get alert() {
-        return NativeAlert;
+    get loginButton() {
+        return $(SELECTORS[OS].LOGIN_BUTTON);
     }
 
-    get forgottenPasswordLink() {
-        return $(SELECTORS.FORGOTTEN_PASSWORD_LINK);
+    get yesEnableBiometricsButton() {
+        return $(SELECTORS[OS].YES_ENABLE_BIOMETRICS_BUTTON);
+    }
+    get noEnableBiometricsButton() {
+        return $(SELECTORS[OS].NO_ENABLE_BIOMETRICS_BUTTON);
+    }
+    get loginText() {
+        return $(SELECTORS[OS].LOGIN_TEXT);
     }
 
-    get forgottenPasswordNextButton() {
-        return $(SELECTORS.FORGOTTEN_PASSWORD_NEXT_BUTTON);
+    get signUpButton() {
+        return $(SELECTORS[OS].SIGN_UP_BUTTON);
     }
 
-    get forgottenPasswordOpenEmail() {
-        return $(SELECTORS.FORGOTTEN_PASSWORD_OPEN_EMAIL_BUTTON);
+    get signUpText() {
+        return $(SELECTORS[OS].SIGN_UP_TEXT);
     }
 
-    get forgottenPasswordEmailButton() {
-        return $(SELECTORS.FORGOTTEN_PASSWORD_EMAIL_IS_GOOD);
+    get signUpIconButton() {
+        return $(SELECTORS[OS].SIGN_UP_ICON_BUTTON);
     }
 
-    get noEmailReceivedLink() {
-        return $(SELECTORS.NO_EMAIL_RECEIVED_LINK);
+    get apiVersion() {
+        return $(SELECTORS[OS].APP_VERSION);
     }
 
-    get resendSmsLink() {
-        return $(SELECTORS.RESEND_SMS_LINK);
+    get switchEnvButton() {
+        return $(SELECTORS[OS].SWITCH_ENV_BUTTON);
     }
 
-    get phoneChangedLink() {
-        return $(SELECTORS.PHONE_CHANGED_LINK);
+    get getPreviewEnv() {
+        return $(SELECTORS[OS].PREVIEW_ENV);
     }
 
-    get startChatButton() {
-        return $(SELECTORS.CHAT_BUTTON);
+    get saveEnvSelectionButton() {
+        return $(SELECTORS[OS].SAVE_ENV_BUTTON);
     }
 
-    get resendEmailButton() {
-        return $(SELECTORS.RESEND_EMAIL_BUTTON);
+    get issueModalButton() {
+        return $(SELECTORS[OS].ISSUE_MODAL_BUTTON);
     }
 }
 

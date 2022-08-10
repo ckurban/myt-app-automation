@@ -99,7 +99,6 @@
     "expect": "^26.4.2",
     "expect-webdriverio": "^1.2.0",
     "faker": "^5.2.0",
-    "fs": "0.0.1-security",
     "gmail-tester": "1.1.5",
     "googleapis": "^47.0.0",
     "graphql": "^14.6.0",

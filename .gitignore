@@ -8,13 +8,9 @@
 *.iml
 .tmp
 .env
-.env*
-.env.staging
-.env.development
 .github
 
-# node.js
-#
+# node.js#
 node_modules/
 npm-debug.log
 
@@ -31,4 +27,8 @@ test-report/junitReport
 test-report/appium-logs
 /local.log
 /wdio-appium.log
+/.env*
 /.env.test
+/.env.development
+/.env.staging
+/allure-results/

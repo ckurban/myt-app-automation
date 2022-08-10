@@ -1,36 +1,49 @@
-import AppScreen from './app.screen';
+import AppScreen from "./app.screen";
 
 const SELECTORS = {
-    HOME_TAB: '~Tab Home button',
-    PAYMENTS_TAB: '~Tab Payments button',
-    INSIGHTS_TAB: '~Tab Insights button',
-    SETTINGS_TAB: '~Tab Settings button',
-    ACCOUNTS_TAB: '~Tab Accounts button',
+    ANDROID: {
+        HOME_TAB: "~Tab Home button",
+        SERVICES_TAB: "~Tab List button",
+        NOTIFICATION_TAB: "~Tab Notification button",
+        CHAT_TAB: "~Tab Chat button",
+        ACCOUNT_TAB:
+            '(//androidx.appcompat.widget.LinearLayoutCompat[@resource-id="app.mytoyota.toyota.com.mytoyota:id/BottomNavigation_Container"])[5]'
+    },
+
+    IOS: {
+        HOME_TAB: "id=TabBar.Button.0",
+        SERVICES_TAB: "id=TabBar.Button.1",
+        NOTIFICATION_TAB: "id=TabBar.Button.2",
+        CHAT_TAB: "id=TabBar.Button.3",
+        ACCOUNT_TAB: "id=TabBar.Button.4"
+    }
 };
+
+const OS = driver.isAndroid ? "ANDROID" : "IOS";
 
 class NavigationScreen extends AppScreen {
     constructor() {
-        super(SELECTORS.HOME_SCREEN);
+        super(SELECTORS[OS].HOME_TAB);
     }
 
-    get homeTab() {
-        return $(SELECTORS.HOME_TAB);
+    get car() {
+        return $(SELECTORS[OS].HOME_TAB);
     }
 
-    get paymentsTab() {
-        return $(SELECTORS.PAYMENTS_TAB);
+    get services() {
+        return $(SELECTORS[OS].SERVICES_TAB);
     }
 
-    get insightsTab() {
-        return $(SELECTORS.INSIGHTS_TAB);
+    get notification() {
+        return $(SELECTORS[OS].NOTIFICATION_TAB);
     }
 
-    get settingsTab() {
-        return $(SELECTORS.SETTINGS_TAB);
+    get chat() {
+        return $(SELECTORS[OS].CHAT_TAB);
     }
 
-    get accountsTab() {
-        return $(SELECTORS.ACCOUNTS_TAB);
+    get account() {
+        return $(SELECTORS[OS].ACCOUNT_TAB);
     }
 }
 

@@ -19,57 +19,27 @@ exports.config = merge(main.config, {
     // ============ Specs ============
     specs: [
         './tests/features/*.feature',
-        // './tests/features/onboarding.feature',
-        // './tests/features/login.feature',
-        // './tests/features/passcodeReset.feature',
-        // './tests/features/homeScreen.feature',
-        // './tests/features/notifications.feature',
-        // './tests/features/settingsScreen.feature',
-        // './tests/features/paymentsScreen.feature',
-        // './tests/features/inviteFriends.feature',
-        // './tests/features/eWallet.feature',
-        // './tests/features/helpScreen.feature',
-        // './tests/features/insightScreen.feature',
-        // './tests/features/hayStack.feature',
-        // './tests/features/onboarding-negative.feature',
-        // './tests/features/login-negative.feature',
-        // './tests/features/paymentsScreen-negative.feature',
-        // './tests/features/passcodeReset-negative.feature',
-        // './tests/features/bpay.feature',
     ],
 
     suites: {
         positive1: [
             './tests/features/login.feature',
-            './tests/features/onboarding.feature',
-            './tests/features/hayStack.feature',
-            './tests/features/insightScreen.feature',
-            './tests/features/bpay.feature',
+            // './tests/features/account-creation.feature',
         ],
         positive2: [
-            './tests/features/helpScreen.feature',
-            './tests/features/eWallet.feature',
-            './tests/features/paymentsScreen.feature',
-            './tests/features/passcodeReset.feature',
+            './tests/features/login.feature',
         ],
         positive3: [
-            './tests/features/notifications.feature',
-            './tests/features/inviteFriends.feature',
-            './tests/features/settingsScreen.feature',
-            './tests/features/homeScreen.feature',
+            './tests/features/login.feature',
         ],
         negative: [
-            './tests/features/onboarding-negative.feature',
             './tests/features/login-negative.feature',
-            './tests/features/passcodeReset-negative.feature',
-            './tests/features/paymentsScreen-negative.feature',
-            './tests/features/bpay-negative.feature',
         ]
     },
 
-    specFileRetries: 5,
+    specFileRetries: 0,
     specFileRetriesDelay: 60,
-    logLevel: 'error', // trace | debug | info | warn | error | silent
+    logLevel: 'info', // trace | debug | info | warn | error | silent
 
     // ============ Capabilities ============
 
@@ -77,14 +47,14 @@ exports.config = merge(main.config, {
         {
             // 'device': device,
             // 'os_version': `${androidVersion}`,
-            'device': 'Samsung Galaxy S10',
-            'os_version': '9.0',
+            'device': 'Samsung Galaxy S22',
+            'os_version': '12.0',
             'real_mobile': 'true',
             'project': 'Mobile',
             'build': 'Android',
-            'name': `Staging Regression`,
+            'name': `Login`,
             'noReset': false,
-            'fullReset': true,
+            'fullReset': false,
             'clearSystemFiles': true,
             'autoGrantPermissions': true,
             'disableAnimations': true,
@@ -99,6 +69,7 @@ exports.config = merge(main.config, {
             'browserstack.networkLogs': false,
             'browserstack.localIdentifier': localIdentifier,
             'browserstack.idleTimeout': '6000',
+            'browserstack.enableBiometric': true,
             'app': APP_BS_URL,
             maxInstances: 5,
 
@@ -109,6 +80,12 @@ exports.config = merge(main.config, {
     key: process.env.BROWSERSTACK_HAYKEY,
 
     services: ['browserstack'],
+
+    // reporters: ['spec', ['allure', {
+    //     outputDir: 'allure-results',
+    //     disableWebdriverStepsReporting: true,
+    //     disableWebdriverScreenshotsReporting: true,
+    // }]],
 
     // The options
     // nativeAppCompare: {
