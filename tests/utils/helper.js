@@ -772,6 +772,16 @@ class Helper {
         gesture.swipe(offsetFromLocation, toLocation);
     }
 
+    scrollUpFromToOffset(from, offset) {
+        let fromLocation = from.getLocation();
+        let offsetFromLocation = {
+            x: fromLocation.x,
+            y: fromLocation.y + offset
+        };
+        let toLocation = from.getLocation();
+        gesture.swipe(offsetFromLocation, toLocation);
+    }
+
     swipeUpFrom(from) {
         let fromLocation = from.getLocation();
         gesture.swipeUpFrom(fromLocation);

@@ -103,21 +103,27 @@ When(
 
 When(/^I allow location permission if shows up for (.*)$/, os => {
     if ((driver.isIOS && os === "IOS") || (!driver.isIOS && os === "ANDROID")) {
+        driver.pause(20000);
+        // driver.pause(20000)
         if (HomeScreen.allowLocationPermissionButton.isDisplayed()) {
             helper.click(HomeScreen.allowLocationPermissionButton);
         }
     }
 });
 
-When(/^I allow precise location permission if shows up$/, () => {
-    if (HomeScreen.allowPreciseLocationPermissionButton.isDisplayed()) {
-        helper.click(HomeScreen.allowPreciseLocationPermissionButton);
+When(/^I allow precise location permission if shows up for IOS$/, () => {
+    if (driver.isIOS) {
+        if (HomeScreen.allowPreciseLocationPermissionButton.isDisplayed()) {
+            helper.click(HomeScreen.allowPreciseLocationPermissionButton);
+        }
     }
 });
 
-When(/^I allow notification permission if shows up$/, () => {
-    if (HomeScreen.allowNotificationPermissionButton.isDisplayed()) {
-        helper.click(HomeScreen.allowNotificationPermissionButton);
+When(/^I allow notification permission if shows up for IOS$/, () => {
+    if (driver.isIOS) {
+        if (HomeScreen.allowNotificationPermissionButton.isDisplayed()) {
+            helper.click(HomeScreen.allowNotificationPermissionButton);
+        }
     }
 });
 

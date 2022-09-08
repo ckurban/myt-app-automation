@@ -22,12 +22,13 @@ Feature: Add Car
         When I enter Full VIN on xx screen
         And I tap on Continue button on xx screen
         Then Car found screen is displayed
-        # And I add the car to my account
-        # And I approve T&C for IOS
-        # And  I allow precise location permission if shows up
-        # And  I allow notification permission if shows up
-        # Then I validate that the car is added successfully
-        # When I select the car section in the home screen 
-        # And I select the car settings
-        # Then I can delete my Car
-        # And I validate that the car is deleted successfully
+        And I add the car to my account
+        And I approve T&C for IOS
+        And  I allow precise location permission if shows up for IOS
+        And  I allow notification permission if shows up for IOS
+        And I skip the car activation page if shows up
+        Then I validate that the car is added successfully
+        When I select the car section in the home screen 
+        And I select the car settings
+        Then I can delete my Car
+        And I validate that the car is deleted successfully

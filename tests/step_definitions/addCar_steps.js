@@ -61,14 +61,21 @@ Then(/^I approve T&C if is shown$/, () => {
     helper.click(AddCarScreen.addCarFoundTAndCSkipButton);
 });
 
+Then(/^I skip the car activation page if shows up$/, () => {
+    if (!driver.isIOS) {
+        if (HomeScreen.carActivationPage.isDisplayed()) {
+            helper.click(HomeScreen.carActivationSkipButton);
+        }
+    }
+});
+
 Then(/^I validate that the car is added successfully$/, () => {
     driver.pause(10000);
     helper.waitForIsShown(HomeScreen.carSection);
 });
 
 Then(/^I select the car section in the home screen$/, () => {
-    helper.swipeLeftFrom(HomeScreen.carSection);
-    // helper.click(HomeScreen.carSection);
+    helper.click(HomeScreen.scrollableCarSection);
 });
 
 Then(/^I select the car settings$/, () => {
@@ -76,10 +83,11 @@ Then(/^I select the car settings$/, () => {
 });
 
 Then(/^I can delete my Car$/, () => {
-    helper.click(AddCarScreen.vehicleSettingRemoveButton);
+    helper.waitForIsShown(HomeScreen.vehicleSettingRemoveButton);
+    helper.click(HomeScreen.vehicleSettingRemoveButton);
     helper.waitForIsShown(HomeScreen.vehicleDeleteTitle);
-    driver.touchScroll(10, 400, HomeScreen.vehicleDeleteTitle);
-    helper.click(AddCarScreen.vehicleDeleteButton);
+    helper.scrollUpFromToOffset(HomeScreen.vehicleDeleteScrollContainer, 900);
+    helper.click(HomeScreen.vehicleDeleteButton);
 });
 
 Then(/^I validate that the car is deleted successfully$/, () => {

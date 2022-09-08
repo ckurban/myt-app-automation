@@ -64,7 +64,7 @@ exports.config = merge(main.config, {
             'browserstack.key': `${process.env.BROWSERSTACK_HAYKEY}`,
             'browserName': 'Android',
             'browserstack.timezone': 'London',
-            'browserstack.debug': true,
+            'browserstack.debug': false,
             'browserstack.networkLogs': false,
             'browserstack.localIdentifier': localIdentifier,
             'browserstack.idleTimeout': '6000',
